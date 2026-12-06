@@ -73,17 +73,17 @@
   <header id="main-navbar" class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
-          <!-- Chip SVG Icon -->
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="4" y="4" width="16" height="16" rx="2" />
-            <rect x="9" y="9" width="6" height="6" />
-            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-          </svg>
+        <div class="w-11 h-11 rounded-xl bg-white p-1 shadow-sm flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="https://mnu.menofia.education/_next/image/?url=%2Fimages%2Flogo.png&w=256&q=75"
+            onerror="this.onerror=null; this.src='https://placehold.co/96x96/ffffff/0f172a?text=MNU';"
+            alt="شعار جامعة المنوفية الأهلية"
+            class="w-full h-full object-contain"
+          />
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold leading-tight">مقدمة إنترنت الأشياء (Introduction to IoT)</h1>
-          <p class="text-xs text-slate-400 font-en" dir="ltr">Introduction to IoT • Arduino & Raspberry Pi Quiz</p>
+          <p class="text-xs text-slate-300">كلية علوم الحاسب والذكاء الاصطناعي • جامعة المنوفية الأهلية</p>
         </div>
       </div>
 
@@ -92,11 +92,11 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span>متصل</span>
         </span>
-        <button id="btn-open-instructor" onclick="openInstructorModal()" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-xl transition flex items-center gap-1.5 font-semibold">
+        <button id="btn-open-instructor" onclick="openInstructorModal()" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 font-bold font-en" dir="ltr">
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span>لوحة المعيد</span>
+          <span>Admin</span>
         </button>
       </div>
     </div>
@@ -114,12 +114,22 @@
     <section id="view-login" class="max-w-xl mx-auto">
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
         <!-- Header Banner -->
-        <div class="bg-gradient-to-l from-slate-900 to-slate-800 p-6 text-white">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold mb-3">
-            <span>الفرقة الثانية • حاسبات ومعلومات</span>
+        <div class="bg-gradient-to-l from-slate-900 to-slate-800 p-6 text-white flex items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold mb-3">
+              <span>الفرقة الثانية • كلية علوم الحاسب والذكاء الاصطناعي</span>
+            </div>
+            <h2 class="text-2xl font-extrabold mb-1">كويز مقدمة إنترنت الأشياء (5 درجات)</h2>
+            <p class="text-slate-300 text-sm">يتم تعيين نموذج مختلف تلقائياً لكل طالب بناءً على الرقم الأكاديمي</p>
           </div>
-          <h2 class="text-2xl font-extrabold mb-1">كويز مقدمة إنترنت الأشياء (5 درجات)</h2>
-          <p class="text-slate-300 text-sm">يتم تعيين نموذج مختلف تلقائياً لكل طالب بناءً على الرقم الأكاديمي</p>
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+            <img
+              src="https://mnu.menofia.education/_next/image/?url=%2Fimages%2Flogo.png&w=256&q=75"
+              onerror="this.onerror=null; this.src='https://placehold.co/96x96/ffffff/0f172a?text=MNU';"
+              alt="شعار جامعة المنوفية الأهلية"
+              class="w-full h-full object-contain"
+            />
+          </div>
         </div>
 
         <div class="p-6 space-y-5">
@@ -332,13 +342,13 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- VIEW 4: INSTRUCTOR DASHBOARD                              -->
+    <!-- VIEW 4: ADMIN DASHBOARD                                   -->
     <!-- ========================================================= -->
     <section id="view-instructor" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div>
-          <h2 class="text-xl font-extrabold text-slate-900">لوحة تحكم المعيد / الدكتور</h2>
-          <p class="text-xs sm:text-sm text-slate-500">متابعة الدرجات الحية، رصد مخالفات الغش، وتصدير كشف Excel</p>
+          <h2 class="text-xl font-extrabold text-slate-900">لوحة تحكم <span class="font-en">Admin</span></h2>
+          <p class="text-xs sm:text-sm text-slate-500">كلية علوم الحاسب والذكاء الاصطناعي • متابعة الدرجات وتصدير كشف Excel</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
@@ -383,11 +393,11 @@
 
         <div class="flex flex-wrap items-center gap-3">
           <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
-            <input type="password" id="new-instructor-pin" placeholder="رمز سري جديد" autocomplete="off"
-              class="w-28 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono text-center outline-none focus:border-slate-700" dir="ltr" />
+            <input type="password" id="new-instructor-pin" placeholder="كلمة مرور Admin جديدة" autocomplete="off"
+              class="w-36 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono text-center outline-none focus:border-slate-700" dir="ltr" />
             <button type="button" onclick="updateInstructorPin()"
               class="text-xs bg-slate-800 hover:bg-slate-700 text-white font-bold px-2.5 py-1 rounded-lg transition">
-              تغيير الرمز
+              تحديث كلمة المرور
             </button>
           </div>
 
@@ -427,38 +437,6 @@
   <!-- ========================================================= -->
   <!-- OVERLAY 1: MANUAL SUBMIT CONFIRMATION MODAL               -->
   <!-- ========================================================= -->
-  <!-- OVERLAY 1: FULLSCREEN / TAB-SWITCH VIOLATION LOCK MODAL   -->
-  <!-- ========================================================= -->
-  <div id="lockdown-warning-overlay" class="fixed inset-0 bg-red-950/95 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-white rounded-2xl p-6 sm:p-8 text-center shadow-2xl border-4 border-red-600 space-y-5">
-      <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center animate-bounce">
-        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-        </svg>
-      </div>
-
-      <div>
-        <h3 class="text-xl font-extrabold text-red-700">تحذير أمني: تم رصد مخالفة!</h3>
-        <p id="lockdown-reason-text" class="text-sm text-slate-700 mt-2 font-semibold">
-          تم رصد محاولة مغادرة صفحة الامتحان أو الخروج من وضع ملء الشاشة!
-        </p>
-      </div>
-
-      <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-sm text-red-900 font-bold">
-        عدد المخالفات المسجلة: <span id="modal-violation-count" class="font-mono text-lg">1</span> من <span id="modal-max-strikes" class="font-mono">3</span>
-        <p class="text-xs font-normal text-red-700 mt-1">عند الوصول للحد الأقصى سيتم إغلاق الامتحان وتسليمه تلقائياً.</p>
-      </div>
-
-      <button type="button" onclick="resumeFullscreenAndDismiss()"
-        class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition">
-        العودة لوضع ملء الشاشة واستكمال الاختبار
-      </button>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- OVERLAY 2: MANUAL SUBMIT CONFIRMATION MODAL               -->
-  <!-- ========================================================= -->
   <div id="confirm-submit-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
     <div class="max-w-sm w-full bg-white rounded-2xl p-6 text-center shadow-xl space-y-4">
       <h3 class="text-lg font-extrabold text-slate-900">تأكيد تسليم الاختبار</h3>
@@ -475,28 +453,28 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- OVERLAY 3: INSTRUCTOR PIN MODAL                           -->
+  <!-- OVERLAY 2: ADMIN PIN MODAL                                -->
   <!-- ========================================================= -->
   <div id="instructor-pin-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
     <div class="max-w-sm w-full bg-white rounded-2xl p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-extrabold text-slate-900">دخول لوحة المعيد / الدكتور</h3>
+        <h3 class="text-lg font-extrabold text-slate-900">دخول لوحة <span class="font-en">Admin</span></h3>
         <button onclick="closeInstructorModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
       </div>
-      <p class="text-xs text-slate-500">أدخل الرمز السري للوصول إلى سجل الدرجات وإعدادات المراقبة.</p>
+      <p class="text-xs text-slate-500">أدخل كلمة مرور Admin للوصول إلى سجل الدرجات وإعدادات المراقبة.</p>
       <form id="instructor-pin-form" class="space-y-3">
         <input type="password" id="instructor-pin-input" placeholder="••••••••" autocomplete="off" required
           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest outline-none focus:border-slate-800" dir="ltr" />
-        <div id="pin-error-msg" class="hidden text-xs text-red-600 font-bold text-center">الرمز السري غير صحيح!</div>
-        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl transition">
-          دخول
+        <div id="pin-error-msg" class="hidden text-xs text-red-600 font-bold text-center">كلمة مرور Admin غير صحيحة!</div>
+        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl transition font-en">
+          Login as Admin
         </button>
       </form>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- OVERLAY 4: SUBMISSION DETAILS MODAL (INSTRUCTOR)          -->
+  <!-- OVERLAY 3: SUBMISSION DETAILS MODAL (ADMIN)               -->
   <!-- ========================================================= -->
   <div id="submission-details-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
     <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
@@ -1061,9 +1039,8 @@
     let auth = null;
     let currentUser = null;
     let appId = typeof __app_id !== "undefined" ? __app_id : "iot-intro-quiz-2026";
-    let submissionsCache = {}; // keyed by academicId
+    let submissionsCache = {};
 
-    // Load local submissions initially
     try {
       submissionsCache = JSON.parse(localStorage.getItem(LOCAL_SUBMISSIONS_KEY) || "{}");
     } catch (e) {
@@ -1086,7 +1063,6 @@
           currentUser = cred.user;
         }
 
-        // Listen to public submissions collection for real-time updates
         const colRef = collection(db, "artifacts", appId, "public", "data", "submissions");
         onSnapshot(
           colRef,
@@ -1128,7 +1104,7 @@
     }
 
     // ---------------------------------------------------------
-    // 4. ZERO-TOLERANCE ANTI-CHEATING LOCKDOWN ENGINE (MOBILE & DESKTOP)
+    // 4. ZERO-TOLERANCE ANTI-CHEATING LOCKDOWN ENGINE
     // ---------------------------------------------------------
     let examState = {
       active: false,
@@ -1138,13 +1114,12 @@
       model: null,
       violations: 0,
       violationReason: "",
-      timeLeftSeconds: 10 * 60, // 10 minutes
+      timeLeftSeconds: 10 * 60,
       timerInterval: null,
       hasEnteredFullscreen: false,
       graceUntil: 0
     };
 
-    // Subtle Web Audio API Warning Beep
     function playWarningBeep() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1178,7 +1153,6 @@
       }, 3500);
     }
 
-    // Immediate Zero-Tolerance Termination on First Exit Attempt
     function triggerZeroToleranceTermination(reasonText) {
       if (!examState.active || examState.submitted) return;
       if (Date.now() < examState.graceUntil) return;
@@ -1189,22 +1163,18 @@
       executeExamSubmit(`مُغلق تلقائياً لمخالفة الخروج (${reasonText})`);
     }
 
-    // 1) Page Visibility Change (App switch, Home button, Recent apps, Screen lock on Android & iOS)
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && examState.active && !examState.submitted) {
         triggerZeroToleranceTermination("مغادرة الصفحة أو تبديل التطبيق أو قفل الشاشة");
       }
     });
 
-    // 2) Safari / iOS Pagehide (Mobile Safari tab switch / backgrounding)
     window.addEventListener("pagehide", () => {
       if (examState.active && !examState.submitted) {
         triggerZeroToleranceTermination("مغادرة المتصفح أو إخفاء الصفحة (Safari/iOS)");
       }
     });
 
-    // 3) Window Blur (Notification shade pull-down, Floating window, Split-screen, Alt+Tab)
-    // Delayed 150ms + !document.hasFocus() check so virtual mobile keyboard opening doesn't false-trigger
     window.addEventListener("blur", () => {
       if (!examState.active || examState.submitted) return;
       setTimeout(() => {
@@ -1214,7 +1184,6 @@
       }, 150);
     });
 
-    // 4) Fullscreen Exit Detection (If browser entered fullscreen and user exited it)
     document.addEventListener("fullscreenchange", () => {
       if (!examState.active || examState.submitted) return;
       if (document.fullscreenElement) {
@@ -1224,7 +1193,6 @@
       }
     });
 
-    // 5) Block Mobile & Browser Back Button via History API
     window.addEventListener("popstate", () => {
       if (examState.active && !examState.submitted) {
         window.history.pushState({ examLock: true }, "", window.location.href);
@@ -1232,7 +1200,6 @@
       }
     });
 
-    // Block Right-Click, Copy/Paste, DevTools, Print, View-Source during exam
     document.addEventListener("contextmenu", (e) => {
       if (examState.active && !examState.submitted) {
         e.preventDefault();
@@ -1281,7 +1248,6 @@
         return;
       }
 
-      // Check One-Attempt Lock (Firestore + localStorage)
       let alreadySubmitted = submissionsCache[idInput] || null;
       if (!alreadySubmitted && db && currentUser) {
         try {
@@ -1296,115 +1262,93 @@
       }
 
       if (alreadySubmitted) {
-        errorBox.innerHTML = `عفواً، تم تسجيل محاولة سابقة لهذا الرقم الأكاديمي (${idInput}) بدرجة <strong>${alreadySubmitted.score} / 5</strong> (${escapeHTML(alreadySubmitted.status)}). لا يُسمح بإعادة الاختبار إلا بموافقة المعيد.`;
+        errorBox.innerHTML = `عفواً، تم تسجيل محاولة سابقة لهذا الرقم الأكاديمي (${idInput}) بدرجة <strong>${alreadySubmitted.score} / 5</strong> (${escapeHTML(alreadySubmitted.status)}). لا يُسمح بإعادة الاختبار إلا بموافقة Admin.`;
         errorBox.classList.remove("hidden");
         return;
       }
 
-      // Push history state to trap back button on mobile/desktop
-      try {
-        window.history.pushState({ examLock: true }, "", window.location.href);
-      } catch (err) {}
+      const modelIndex = getDeterministicModelIndex(idInput);
+      const assignedModel = QUIZ_MODELS[modelIndex];
 
-      // Request Fullscreen immediately on user gesture (supported on desktop & Android Chrome)
-      let enteredFS = false;
+      examState.active = true;
+      examState.submitted = false;
+      examState.studentName = nameInput;
+      examState.academicId = idInput;
+      examState.model = assignedModel;
+      examState.violations = 0;
+      examState.violationReason = "";
+      examState.timeLeftSeconds = 10 * 60;
+      examState.hasEnteredFullscreen = false;
+      examState.graceUntil = Date.now() + 2000;
+
+      window.history.pushState({ examLock: true }, "", window.location.href);
+
       try {
         if (document.documentElement.requestFullscreen) {
           await document.documentElement.requestFullscreen();
-          enteredFS = Boolean(document.fullscreenElement);
+          examState.hasEnteredFullscreen = true;
         }
-      } catch (err) {
-        enteredFS = false;
-      }
-
-      // Assign Deterministic Model
-      const modelIdx = getDeterministicModelIndex(idInput);
-      const assignedModel = QUIZ_MODELS[modelIdx];
-
-      examState = {
-        active: true,
-        submitted: false,
-        studentName: nameInput,
-        academicId: idInput,
-        model: assignedModel,
-        violations: 0,
-        violationReason: "",
-        timeLeftSeconds: 10 * 60,
-        timerInterval: null,
-        hasEnteredFullscreen: enteredFS,
-        graceUntil: Date.now() + 800 // 800ms grace for fullscreen transition animation
-      };
+      } catch (err) {}
 
       renderExamView();
-      startCountdownTimer();
+      startExamTimer();
     });
-
-    function escapeHTML(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-    }
 
     function renderExamView() {
       const m = examState.model;
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-result").classList.add("hidden");
+      document.getElementById("view-instructor").classList.add("hidden");
+      document.getElementById("view-exam").classList.remove("hidden");
+      document.getElementById("btn-open-instructor").classList.add("hidden");
+
       document.getElementById("exam-model-badge").textContent = m.id;
       document.getElementById("exam-student-display").textContent = examState.studentName;
       document.getElementById("exam-id-display").textContent = examState.academicId;
 
-      // Render Q1A
-      const q1aContainer = document.getElementById("q1a-list");
-      q1aContainer.innerHTML = m.q1a.map((item, idx) => `
-        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <label class="block text-sm font-semibold text-slate-800 mb-2">${escapeHTML(item.prompt)}</label>
-          <input type="text" id="ans-q1a-${idx}" autocomplete="off" spellcheck="false"
-            placeholder="Your answer..."
-            class="w-full sm:w-72 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none" />
+      // Render Q1 Part A
+      const q1aList = document.getElementById("q1a-list");
+      q1aList.innerHTML = m.q1a.map((item, idx) => `
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+          <label for="ans-q1a-${idx}" class="block text-sm font-semibold text-slate-800">${escapeHTML(item.prompt)}</label>
+          <input type="text" id="ans-q1a-${idx}" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(item.placeholder)}"
+            class="w-full sm:w-80 px-3.5 py-2 rounded-lg border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none font-mono text-sm bg-white" />
         </div>
       `).join("");
 
-      // Render Q1B Code Block with Inline Inputs
-      const q1bContainer = document.getElementById("q1b-block");
+      // Render Q1 Part B
+      const q1bBlock = document.getElementById("q1b-block");
       let codeHtml = m.q1b.lines.map((line) => escapeHTML(line)).join("\n");
       m.q1b.blanks.forEach((blank, idx) => {
-        const inputTag = `<input type="text" id="ans-q1b-${idx}" autocomplete="off" spellcheck="false" placeholder="Blank #${idx + 1}" class="inline-block w-36 sm:w-44 px-2.5 py-1 mx-1 my-0.5 rounded bg-slate-800 text-emerald-300 border border-emerald-500/60 focus:border-emerald-400 focus:bg-slate-950 font-mono text-xs sm:text-sm outline-none" />`;
+        const inputTag = `<input type="text" id="ans-q1b-${idx}" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(blank.placeholder)}" class="inline-block w-36 sm:w-44 px-2 py-0.5 mx-1 rounded bg-slate-800 border border-amber-400/70 text-amber-300 font-mono text-xs sm:text-sm focus:border-emerald-400 outline-none" />`;
         codeHtml = codeHtml.replace(`{{B${idx}}}`, inputTag);
       });
-      q1bContainer.innerHTML = `<pre class="whitespace-pre-wrap leading-7">${codeHtml}</pre>`;
+      q1bBlock.innerHTML = `<pre class="whitespace-pre-wrap leading-7">${codeHtml}</pre>`;
 
-      // Render Q2A
-      const q2aContainer = document.getElementById("q2a-list");
-      q2aContainer.innerHTML = m.q2a.map((item, idx) => `
-        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <label class="block text-sm font-semibold text-slate-800 mb-2">${escapeHTML(item.prompt)}</label>
-          <input type="text" id="ans-q2a-${idx}" autocomplete="off" spellcheck="false"
-            placeholder="Your answer..."
-            class="w-full sm:w-72 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none" />
+      // Render Q2 Part A
+      const q2aList = document.getElementById("q2a-list");
+      q2aList.innerHTML = m.q2a.map((item, idx) => `
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+          <label for="ans-q2a-${idx}" class="block text-sm font-semibold text-slate-800">${escapeHTML(item.prompt)}</label>
+          <input type="text" id="ans-q2a-${idx}" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(item.placeholder)}"
+            class="w-full sm:w-80 px-3.5 py-2 rounded-lg border border-slate-300 focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none font-mono text-sm bg-white" />
         </div>
       `).join("");
 
-      // Render Q2B
-      const q2bContainer = document.getElementById("q2b-list");
-      q2bContainer.innerHTML = m.q2b.map((item, idx) => `
+      // Render Q2 Part B
+      const q2bList = document.getElementById("q2b-list");
+      q2bList.innerHTML = m.q2b.map((item, idx) => `
         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
-          <label class="block text-sm font-semibold text-slate-800">${escapeHTML(item.label)}</label>
+          <label for="ans-q2b-${idx}" class="block text-sm font-semibold text-slate-800">${escapeHTML(item.label)}</label>
           <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg font-mono text-xs sm:text-sm overflow-x-auto">${escapeHTML(item.code)}</pre>
-          <input type="text" id="ans-q2b-${idx}" autocomplete="off" spellcheck="false"
-            placeholder="Write corrected code / missing line..."
-            class="w-full sm:w-96 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none" />
+          <input type="text" id="ans-q2b-${idx}" autocomplete="off" spellcheck="false" placeholder="${escapeHTML(item.placeholder)}"
+            class="w-full sm:w-96 px-3.5 py-2 rounded-lg border border-slate-300 focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none font-mono text-sm bg-white" />
         </div>
       `).join("");
-
-      // Switch visible view
-      document.getElementById("view-login").classList.add("hidden");
-      document.getElementById("view-instructor").classList.add("hidden");
-      document.getElementById("view-result").classList.add("hidden");
-      document.getElementById("view-exam").classList.remove("hidden");
-      document.getElementById("btn-open-instructor").classList.add("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function startCountdownTimer() {
+    function startExamTimer() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
       const timerEl = document.getElementById("exam-timer");
       const timerBox = document.getElementById("timer-box");
 
@@ -1413,10 +1357,9 @@
           clearInterval(examState.timerInterval);
           return;
         }
-
-        examState.timeLeftSeconds -= 1;
-        const mins = Math.floor(Math.max(0, examState.timeLeftSeconds) / 60);
-        const secs = Math.max(0, examState.timeLeftSeconds) % 60;
+        examState.timeLeftSeconds--;
+        const mins = Math.max(0, Math.floor(examState.timeLeftSeconds / 60));
+        const secs = Math.max(0, examState.timeLeftSeconds % 60);
         timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 
         if (examState.timeLeftSeconds <= 60) {
@@ -1426,33 +1369,26 @@
 
         if (examState.timeLeftSeconds <= 0) {
           clearInterval(examState.timerInterval);
-          executeExamSubmit("AUTO-SUBMITTED (TIME EXPIRED)");
+          executeExamSubmit("انتهاء الوقت المحدد (10 دقائق)");
         }
       }, 1000);
     }
 
     // ---------------------------------------------------------
-    // 6. NORMALIZED AUTO-GRADING & SUBMISSION
+    // 6. AUTO-GRADING & SUBMISSION PERSISTENCE
     // ---------------------------------------------------------
     function normalizeAnswer(str) {
       return String(str || "")
-        .toLowerCase()
         .trim()
-        .replace(/;+$/g, "")        // remove trailing semicolons
-        .replace(/\s+/g, "")        // remove internal spaces for code/units comparison
-        .replace(/°c|°/g, "c");     // normalize degree symbol
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/;+$/g, "");
     }
 
-    function checkAnswerMatch(studentRaw, acceptedList) {
-      const normStudent = normalizeAnswer(studentRaw);
-      if (!normStudent) return false;
-      return acceptedList.some((acc) => {
-        const normAcc = normalizeAnswer(acc);
-        // Also allow matching without trailing () for method names if student omitted parentheses
-        const normAccNoParens = normAcc.replace(/\(\)$/, "");
-        const normStudentNoParens = normStudent.replace(/\(\)$/, "");
-        return normStudent === normAcc || normStudentNoParens === normAccNoParens;
-      });
+    function isAnswerMatch(userRaw, acceptedList) {
+      const userNorm = normalizeAnswer(userRaw);
+      if (!userNorm) return false;
+      return acceptedList.some((acc) => normalizeAnswer(acc) === userNorm);
     }
 
     window.confirmManualSubmit = function () {
@@ -1463,66 +1399,89 @@
       document.getElementById("confirm-submit-modal").classList.add("hidden");
     };
 
-    window.executeExamSubmit = async function (statusReason = "مكتمل (تسليم طبيعي)") {
+    window.executeExamSubmit = async function (statusLabel = "COMPLETED") {
       if (examState.submitted) return;
       examState.submitted = true;
       examState.active = false;
-      clearInterval(examState.timerInterval);
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
 
       document.getElementById("confirm-submit-modal").classList.add("hidden");
 
-      // Exit fullscreen gracefully
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          await document.exitFullscreen();
-        }
-      } catch (e) {}
-
       const m = examState.model;
-      let score = 0;
+      let totalScore = 0;
       const breakdown = [];
 
-      // Grade Q1A (3 × 0.5)
+      // Grade Q1 Part A (3 x 0.5 = 1.5)
       m.q1a.forEach((q, idx) => {
-        const raw = document.getElementById(`ans-q1a-${idx}`)?.value || "";
-        const correct = checkAnswerMatch(raw, q.answers);
-        if (correct) score += 0.5;
-        breakdown.push({ section: `Q1-A.${idx + 1}`, prompt: q.prompt, student: raw, expected: q.answers[0], correct });
+        const val = document.getElementById(`ans-q1a-${idx}`)?.value || "";
+        const correct = isAnswerMatch(val, q.answers);
+        if (correct) totalScore += 0.5;
+        breakdown.push({
+          section: `Q1-A (${idx + 1})`,
+          prompt: q.prompt,
+          studentAnswer: val || "(Blank)",
+          expected: q.answers[0],
+          correct
+        });
       });
 
-      // Grade Q1B (3 × 0.5)
+      // Grade Q1 Part B (3 x 0.5 = 1.5)
       m.q1b.blanks.forEach((b, idx) => {
-        const raw = document.getElementById(`ans-q1b-${idx}`)?.value || "";
-        const correct = checkAnswerMatch(raw, b.answers);
-        if (correct) score += 0.5;
-        breakdown.push({ section: `Q1-B Blank #${idx + 1}`, prompt: `Code Blank #${idx + 1}`, student: raw, expected: b.answers[0], correct });
+        const val = document.getElementById(`ans-q1b-${idx}`)?.value || "";
+        const correct = isAnswerMatch(val, b.answers);
+        if (correct) totalScore += 0.5;
+        breakdown.push({
+          section: `Q1-B Blank (${idx + 1})`,
+          prompt: `Code blank #${idx + 1}`,
+          studentAnswer: val || "(Blank)",
+          expected: b.answers[0],
+          correct
+        });
       });
 
-      // Grade Q2A (2 × 0.5)
+      // Grade Q2 Part A (2 x 0.5 = 1.0)
       m.q2a.forEach((q, idx) => {
-        const raw = document.getElementById(`ans-q2a-${idx}`)?.value || "";
-        const correct = checkAnswerMatch(raw, q.answers);
-        if (correct) score += 0.5;
-        breakdown.push({ section: `Q2-A.${idx + 1}`, prompt: q.prompt, student: raw, expected: q.answers[0], correct });
+        const val = document.getElementById(`ans-q2a-${idx}`)?.value || "";
+        const correct = isAnswerMatch(val, q.answers);
+        if (correct) totalScore += 0.5;
+        breakdown.push({
+          section: `Q2-A (${idx + 1})`,
+          prompt: q.prompt,
+          studentAnswer: val || "(Blank)",
+          expected: q.answers[0],
+          correct
+        });
       });
 
-      // Grade Q2B (2 × 0.5)
+      // Grade Q2 Part B (2 x 0.5 = 1.0)
       m.q2b.forEach((q, idx) => {
-        const raw = document.getElementById(`ans-q2b-${idx}`)?.value || "";
-        const correct = checkAnswerMatch(raw, q.answers);
-        if (correct) score += 0.5;
-        breakdown.push({ section: `Q2-B.${idx + 1}`, prompt: q.label, student: raw, expected: q.answers[0], correct });
+        const val = document.getElementById(`ans-q2b-${idx}`)?.value || "";
+        const correct = isAnswerMatch(val, q.answers);
+        if (correct) totalScore += 0.5;
+        breakdown.push({
+          section: `Q2-B (${idx + 1})`,
+          prompt: q.label,
+          studentAnswer: val || "(Blank)",
+          expected: q.answers[0],
+          correct
+        });
       });
+
+      const finalScore = Number(totalScore.toFixed(2));
+      const isFlagged = examState.violations > 0;
+      const finalStatus = statusLabel === "COMPLETED" ? "تسليم طبيعي (Clean)" : statusLabel;
+      const submittedAt = new Date().toLocaleString("en-GB", { hour12: true });
 
       const submissionRecord = {
         academicId: examState.academicId,
         studentName: examState.studentName,
         modelId: m.id,
-        score: Number(score.toFixed(1)),
+        score: finalScore,
         violations: examState.violations,
         violationReason: examState.violationReason || "",
-        status: statusReason,
-        submittedAt: new Date().toISOString(),
+        flagged: isFlagged,
+        status: finalStatus,
+        submittedAt,
         breakdown
       };
 
@@ -1530,43 +1489,54 @@
       submissionsCache[examState.academicId] = submissionRecord;
       localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
 
-      // Save to Firestore if available
+      // Save to Firestore if connected
       if (db && currentUser) {
         try {
           const docRef = doc(db, "artifacts", appId, "public", "data", "submissions", examState.academicId);
           await setDoc(docRef, submissionRecord);
         } catch (err) {
-          console.error("Firestore save error:", err);
+          console.warn("Could not sync submission to Firestore:", err);
         }
       }
 
-      // Render Result Receipt
+      // Exit fullscreen safely if active
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (err) {}
+
       renderResultView(submissionRecord);
     };
 
     function renderResultView(record) {
       document.getElementById("view-exam").classList.add("hidden");
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-instructor").classList.add("hidden");
       document.getElementById("view-result").classList.remove("hidden");
       document.getElementById("btn-open-instructor").classList.remove("hidden");
 
-      const isCheatingFlag = record.violations > 0 || String(record.status).includes("مخالفة");
-      const iconWrap = document.getElementById("result-icon-wrapper");
+      const iconWrapper = document.getElementById("result-icon-wrapper");
       const titleEl = document.getElementById("result-title");
       const subtitleEl = document.getElementById("result-subtitle");
       const pillEl = document.getElementById("result-status-pill");
 
-      if (isCheatingFlag) {
-        iconWrap.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-red-100 text-red-600";
-        titleEl.textContent = "تم إغلاق الاختبار وتسليمه تلقائياً!";
-        subtitleEl.textContent = "تم رصد محاولة خروج من صفحة الاختبار وتطبيق نظام الحماية الصفرية.";
+      if (record.flagged) {
+        iconWrapper.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-red-100 text-red-600";
+        iconWrapper.innerHTML = `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
+        titleEl.textContent = "تم إغلاق الاختبار تلقائياً لمخالفة الخروج!";
+        titleEl.className = "text-2xl font-extrabold text-red-700";
+        subtitleEl.textContent = "تم رصد محاولة مغادرة صفحة الاختبار وتسليم الإجابات تلقائياً.";
         pillEl.className = "inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800";
         pillEl.textContent = record.status;
       } else {
-        iconWrap.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-emerald-100 text-emerald-600";
+        iconWrapper.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-emerald-100 text-emerald-600";
+        iconWrapper.innerHTML = `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
         titleEl.textContent = "تم استلام إجاباتك بنجاح!";
-        subtitleEl.textContent = "تم حفظ النتيجة وتوثيق المحاولة في سجل درجات مادة مقدمة إنترنت الأشياء.";
+        titleEl.className = "text-2xl font-extrabold text-slate-900";
+        subtitleEl.textContent = "تم حفظ النتيجة وتوثيق المحاولة في سجل الدرجات.";
         pillEl.className = "inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
-        pillEl.textContent = `الحالة: ${record.status}`;
+        pillEl.textContent = record.status;
       }
 
       document.getElementById("result-score").textContent = record.score;
@@ -1574,34 +1544,36 @@
       document.getElementById("receipt-id").textContent = record.academicId;
       document.getElementById("receipt-model").textContent = `Model #${record.modelId}`;
       document.getElementById("receipt-violations").textContent = record.status;
-      document.getElementById("receipt-time").textContent = new Date(record.submittedAt).toLocaleString("en-GB");
+      document.getElementById("receipt-time").textContent = record.submittedAt;
     }
 
     // ---------------------------------------------------------
-    // 7. INSTRUCTOR DASHBOARD, RESET ATTEMPT & CSV EXPORT
+    // 7. ADMIN DASHBOARD, PASSWORD CONFIG, RESET & CSV EXPORT
     // ---------------------------------------------------------
+    const DEFAULT_ADMIN_PASSWORD = "2026"; // يمكنك تغيير كلمة مرور Admin الافتراضية من هنا مباشرة
     const INSTRUCTOR_PIN_KEY = "iot_intro_instructor_pin_v1";
 
     function getInstructorPin() {
-      return localStorage.getItem(INSTRUCTOR_PIN_KEY) || "2026";
+      return localStorage.getItem(INSTRUCTOR_PIN_KEY) || DEFAULT_ADMIN_PASSWORD;
     }
 
     window.updateInstructorPin = function () {
       const input = document.getElementById("new-instructor-pin");
       const newPin = input.value.trim();
       if (newPin.length < 4) {
-        showToast("يجب أن يتكون الرمز السري الجديد من 4 أحرف أو أرقام على الأقل.", "error");
+        showToast("يجب أن تتكون كلمة مرور Admin الجديدة من 4 أحرف أو أرقام على الأقل.", "error");
         return;
       }
       localStorage.setItem(INSTRUCTOR_PIN_KEY, newPin);
       input.value = "";
-      showToast("تم تحديث الرمز السري للوحة المعيد بنجاح.");
+      showToast("تم تحديث كلمة مرور Admin بنجاح.");
     };
 
     window.openInstructorModal = function () {
-      document.getElementById("instructor-pin-input").value = "";
       document.getElementById("pin-error-msg").classList.add("hidden");
+      document.getElementById("instructor-pin-input").value = "";
       document.getElementById("instructor-pin-modal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("instructor-pin-input").focus(), 100);
     };
 
     window.closeInstructorModal = function () {
@@ -1610,12 +1582,12 @@
 
     document.getElementById("instructor-pin-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const pin = document.getElementById("instructor-pin-input").value.trim();
-      if (pin === getInstructorPin()) {
+      const entered = document.getElementById("instructor-pin-input").value.trim();
+      if (entered === getInstructorPin()) {
         closeInstructorModal();
         document.getElementById("view-login").classList.add("hidden");
-        document.getElementById("view-result").classList.add("hidden");
         document.getElementById("view-exam").classList.add("hidden");
+        document.getElementById("view-result").classList.add("hidden");
         document.getElementById("view-instructor").classList.remove("hidden");
         renderInstructorDashboard();
       } else {
@@ -1628,31 +1600,14 @@
       document.getElementById("view-login").classList.remove("hidden");
     };
 
-    window.resetStudentAttempt = async function (academicId) {
-      delete submissionsCache[academicId];
-      localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
-
-      if (db && currentUser) {
-        try {
-          const docRef = doc(db, "artifacts", appId, "public", "data", "submissions", academicId);
-          await deleteDoc(docRef);
-        } catch (err) {
-          console.error("Error deleting submission:", err);
-        }
-      }
-
-      showToast(`تمت إعادة تفعيل الاختبار للرقم الأكاديمي (${academicId}).`);
-      renderInstructorDashboard();
-    };
-
     function renderInstructorDashboard() {
       const list = Object.values(submissionsCache);
       const total = list.length;
-      const avg = total > 0 ? (list.reduce((acc, s) => acc + Number(s.score || 0), 0) / total).toFixed(2) : "0.00";
-      const flagged = list.filter((s) => s.violations > 0 || String(s.status).includes("مخالفة")).length;
+      const avg = total > 0 ? (list.reduce((sum, r) => sum + Number(r.score || 0), 0) / total) : 0;
+      const flagged = list.filter((r) => r.flagged).length;
 
       document.getElementById("stat-total").textContent = total;
-      document.getElementById("stat-avg").textContent = avg;
+      document.getElementById("stat-avg").textContent = avg.toFixed(2);
       document.getElementById("stat-flagged").textContent = flagged;
 
       renderSubmissionsTable();
@@ -1660,55 +1615,50 @@
 
     window.renderSubmissionsTable = function () {
       const tbody = document.getElementById("submissions-tbody");
-      const search = document.getElementById("search-submissions").value.trim().toLowerCase();
-      const filter = document.getElementById("filter-status").value;
+      const query = (document.getElementById("search-submissions").value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("filter-status").value;
 
-      let list = Object.values(submissionsCache).sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
-
-      if (search) {
-        list = list.filter((s) =>
-          String(s.academicId).toLowerCase().includes(search) ||
-          String(s.studentName).toLowerCase().includes(search)
+      let list = Object.values(submissionsCache);
+      if (query) {
+        list = list.filter((r) =>
+          String(r.academicId).toLowerCase().includes(query) ||
+          String(r.studentName).toLowerCase().includes(query)
         );
       }
-
-      if (filter === "clean") {
-        list = list.filter((s) => s.violations === 0 && !String(s.status).includes("مخالفة"));
-      } else if (filter === "flagged") {
-        list = list.filter((s) => s.violations > 0 || String(s.status).includes("مخالفة"));
+      if (statusFilter === "clean") {
+        list = list.filter((r) => !r.flagged);
+      } else if (statusFilter === "flagged") {
+        list = list.filter((r) => r.flagged);
       }
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد نتائج مطابقة.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد نتائج مطابقة للعرض.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = list.map((s) => {
-        const isFlagged = s.violations > 0 || String(s.status).includes("مخالفة");
-        const statusBadge = isFlagged
-          ? `<span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-700">${escapeHTML(s.status)}</span>`
-          : `<span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700">${escapeHTML(s.status)}</span>`;
-
-        return `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="py-3 px-4 font-mono font-bold text-slate-900">${escapeHTML(s.academicId)}</td>
-            <td class="py-3 px-4 font-semibold text-slate-800">${escapeHTML(s.studentName)}</td>
-            <td class="py-3 px-4 font-mono text-xs text-slate-600">Model #${s.modelId}</td>
-            <td class="py-3 px-4 font-mono font-extrabold text-slate-900">${s.score} / 5</td>
-            <td class="py-3 px-4">${statusBadge}</td>
-            <td class="py-3 px-4">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="viewSubmissionDetails('${escapeHTML(s.academicId)}')" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg font-semibold">
-                  الإجابات
-                </button>
-                <button onclick="resetStudentAttempt('${escapeHTML(s.academicId)}')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-2.5 py-1.5 rounded-lg font-semibold">
-                  إعادة تفعيل
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
+      tbody.innerHTML = list.map((r) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3.5 px-4 font-mono font-bold text-slate-800" dir="ltr">${escapeHTML(r.academicId)}</td>
+          <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHTML(r.studentName)}</td>
+          <td class="py-3.5 px-4 font-mono text-xs text-slate-600" dir="ltr">Model #${r.modelId}</td>
+          <td class="py-3.5 px-4 font-mono font-extrabold text-emerald-700" dir="ltr">${r.score} / 5</td>
+          <td class="py-3.5 px-4">
+            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${r.flagged ? "bg-red-100 text-red-800" : "bg-emerald-100 text-emerald-800"}">
+              ${escapeHTML(r.status)}
+            </span>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-2">
+              <button onclick="viewSubmissionDetails('${escapeHTML(r.academicId)}')" class="text-xs bg-slate-800 hover:bg-slate-700 text-white font-bold px-3 py-1.5 rounded-lg transition">
+                الإجابات
+              </button>
+              <button onclick="resetStudentAttempt('${escapeHTML(r.academicId)}')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded-lg transition">
+                إعادة تفعيل
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
     };
 
     window.viewSubmissionDetails = function (academicId) {
@@ -1716,27 +1666,20 @@
       if (!record) return;
 
       document.getElementById("detail-student-name").textContent = record.studentName;
-      document.getElementById("detail-student-meta").textContent = `ID: ${record.academicId} | Model #${record.modelId} | Score: ${record.score}/5 | ${record.status}`;
+      document.getElementById("detail-student-meta").textContent = `ID: ${record.academicId} | Model #${record.modelId} | Score: ${record.score}/5 | ${record.submittedAt}`;
 
       const body = document.getElementById("detail-answers-body");
       body.innerHTML = (record.breakdown || []).map((item) => `
-        <div class="p-3.5 rounded-xl border ${item.correct ? "bg-emerald-50/60 border-emerald-200" : "bg-red-50/60 border-red-200"}">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-bold text-xs uppercase text-slate-700">${escapeHTML(item.section)}</span>
-            <span class="text-xs font-bold ${item.correct ? "text-emerald-700" : "text-red-700"}">
-              ${item.correct ? "+0.5 Mark (Correct)" : "0.0 Mark (Incorrect)"}
-            </span>
+        <div class="p-3.5 rounded-xl border ${item.correct ? "bg-emerald-50/70 border-emerald-200" : "bg-red-50/70 border-red-200"} space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs uppercase tracking-wider text-slate-700">${escapeHTML(item.section)}</span>
+            <span class="text-xs font-bold ${item.correct ? "text-emerald-700" : "text-red-700"}">${item.correct ? "+0.5 Correct" : "0.0 Incorrect"}</span>
           </div>
-          <p class="text-xs text-slate-600 mb-2">${escapeHTML(item.prompt)}</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
-            <div class="bg-white p-2 rounded border border-slate-200">
-              <span class="text-slate-400 block">Student Answer:</span>
-              <span class="font-bold text-slate-900">${escapeHTML(item.student || "(Empty)")}</span>
-            </div>
-            <div class="bg-white p-2 rounded border border-slate-200">
-              <span class="text-slate-400 block">Model Answer:</span>
-              <span class="font-bold text-emerald-700">${escapeHTML(item.expected)}</span>
-            </div>
+          <div class="text-xs text-slate-600">${escapeHTML(item.prompt)}</div>
+          <div class="text-xs font-mono pt-1">
+            <span class="text-slate-500">Student:</span> <strong class="text-slate-900">${escapeHTML(item.studentAnswer)}</strong>
+            <span class="mx-2 text-slate-300">|</span>
+            <span class="text-slate-500">Key:</span> <strong class="text-emerald-700">${escapeHTML(item.expected)}</strong>
           </div>
         </div>
       `).join("");
@@ -1748,6 +1691,20 @@
       document.getElementById("submission-details-modal").classList.add("hidden");
     };
 
+    window.resetStudentAttempt = async function (academicId) {
+      delete submissionsCache[academicId];
+      localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
+
+      if (db && currentUser) {
+        try {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "submissions", academicId));
+        } catch (err) {}
+      }
+
+      renderInstructorDashboard();
+      showToast(`تم إعادة تفعيل الاختبار للطالب صاحب الرقم الأكاديمي ${academicId}.`);
+    };
+
     window.exportCSV = function () {
       const list = Object.values(submissionsCache);
       if (list.length === 0) {
@@ -1755,28 +1712,36 @@
         return;
       }
 
-      const headers = ["Academic ID", "Student Name", "Assigned Model", "Score (out of 5)", "Submission Status & Exit Reason", "Timestamp"];
-      const rows = list.map((s) => [
-        `"${s.academicId}"`,
-        `"${String(s.studentName).replace(/"/g, '""')}"`,
-        `"Model #${s.modelId}"`,
-        s.score,
-        `"${String(s.status).replace(/"/g, '""')}"`,
-        `"${s.submittedAt}"`
+      const headers = ["Academic ID", "Student Name", "Model", "Score (out of 5)", "Status", "Submitted At"];
+      const rows = list.map((r) => [
+        `"${String(r.academicId).replace(/"/g, '""')}"`,
+        `"${String(r.studentName).replace(/"/g, '""')}"`,
+        `"Model #${r.modelId}"`,
+        `"${r.score}"`,
+        `"${String(r.status).replace(/"/g, '""')}"`,
+        `"${String(r.submittedAt).replace(/"/g, '""')}"`
       ]);
 
-      // UTF-8 BOM so Excel opens Arabic names properly
-      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((e) => e.join(","))].join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Intro_to_IoT_Quiz_Grades_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `IoT_Intro_Quiz_Grades_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
       URL.revokeObjectURL(url);
     };
+
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
   </script>
 </body>
 </html>
