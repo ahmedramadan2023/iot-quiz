@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مقدمة إنترنت الأشياء (Introduction to IoT) | بوابة الاختبارات</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for Arabic & JetBrains Mono for Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Prevent pull-to-refresh and overscroll bounce on mobile */
+    html, body {
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Prevent text selection during active exam */
+    .exam-lockdown {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .exam-lockdown input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.03); }
+    }
+    .timer-urgent {
+      animation: pulse-fast 1s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header id="main-navbar" class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+          <!-- Chip SVG Icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <rect x="9" y="9" width="6" height="6" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">مقدمة إنترنت الأشياء (Introduction to IoT)</h1>
+          <p class="text-xs text-slate-400 font-en" dir="ltr">Introduction to IoT • Arduino & Raspberry Pi Quiz</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="connection-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>متصل</span>
+        </span>
+        <button id="btn-open-instructor" onclick="openInstructorModal()" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-xl transition flex items-center gap-1.5 font-semibold">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>لوحة المعيد</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Inline Alert Banner -->
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: STUDENT LOGIN & EXAM RULES                        -->
+    <!-- ========================================================= -->
+    <section id="view-login" class="max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-l from-slate-900 to-slate-800 p-6 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold mb-3">
+            <span>الفرقة الثانية • حاسبات ومعلومات</span>
+          </div>
+          <h2 class="text-2xl font-extrabold mb-1">كويز مقدمة إنترنت الأشياء (5 درجات)</h2>
+          <p class="text-slate-300 text-sm">يتم تعيين نموذج مختلف تلقائياً لكل طالب بناءً على الرقم الأكاديمي</p>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <!-- Zero-Tolerance Security Instructions -->
+          <div class="bg-red-50 border-2 border-red-300 rounded-xl p-4 text-sm text-red-950 space-y-2">
+            <div class="font-extrabold flex items-center gap-2 text-red-700">
+              <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <span>تنبيه صارم — حماية صفرية (0 محاولات خروج):</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-red-800 leading-relaxed">
+              النظام يعمل بحماية صفرية (0 محاولات خروج) — أي محاولة لتبديل التطبيق، فتح صفحة أخرى، سحب شريط الإشعارات، تقسيم الشاشة، أو قفل شاشة الموبايل ستؤدي لإغلاق الاختبار وتسليمه تلقائياً فوراً.
+            </p>
+            <ul class="list-disc list-inside space-y-1 text-xs text-red-900/90 pr-1 pt-1 border-t border-red-200">
+              <li>مدة الاختبار <strong>10 دقائق</strong> فقط ويُغلق تلقائياً عند انتهاء الوقت.</li>
+              <li>تم تعطيل زر الرجوع (Back) والسحب للتحديث والنسخ واللصق طوال فترة الاختبار.</li>
+              <li>يُسمح بمحاولة واحدة فقط لكل رقم أكاديمي.</li>
+            </ul>
+          </div>
+
+          <!-- Login Form -->
+          <form id="student-login-form" class="space-y-4">
+            <div>
+              <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">الاسم بالكامل (رباعي)</label>
+              <input type="text" id="student-name" required placeholder="مثال: أحمد محمد محمود علي"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition text-slate-900" />
+            </div>
+
+            <div>
+              <label for="student-id" class="block text-sm font-bold text-slate-700 mb-1.5">الرقم الأكاديمي (أرقام فقط)</label>
+              <input type="text" id="student-id" inputmode="numeric" pattern="[0-9]{4,15}" required placeholder="مثال: 20240158"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition font-mono text-left" dir="ltr" />
+              <p class="text-xs text-slate-500 mt-1">أدخل رقمك الأكاديمي بدقة (4 أرقام على الأقل).</p>
+            </div>
+
+            <div id="login-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-semibold"></div>
+
+            <button type="submit" id="btn-start-exam"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-base">
+              <span>ابدأ الاختبار الآن (Start Exam)</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ACTIVE LOCKDOWN EXAM INTERFACE                    -->
+    <!-- ========================================================= -->
+    <section id="view-exam" class="hidden exam-lockdown">
+      <!-- Sticky Exam Status & Timer Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 mb-6 sticky top-16 z-20 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="bg-slate-900 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold font-en" dir="ltr">
+            Model #<span id="exam-model-badge">1</span>
+          </div>
+          <div>
+            <div id="exam-student-display" class="font-bold text-slate-800 text-sm sm:text-base"></div>
+            <div class="text-xs text-slate-500 font-mono" dir="ltr">ID: <span id="exam-id-display"></span></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-5 mr-auto">
+          <!-- Zero-Tolerance Shield Badge -->
+          <div class="flex items-center gap-1.5 bg-red-50 px-3 py-1.5 rounded-xl border border-red-200">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+            <span class="text-xs text-red-700 font-extrabold">حماية صفرية (0 محاولات)</span>
+          </div>
+
+          <!-- Countdown Timer -->
+          <div id="timer-box" class="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-xl font-mono text-lg font-bold shadow-sm">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span id="exam-timer">10:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Container (LTR Technical Content inside RTL Page) -->
+      <div id="exam-questions-container" class="space-y-6">
+        <!-- Question 1: Arduino Interfacing (3 Marks) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-teal-700 text-white px-6 py-4 flex items-center justify-between" dir="ltr">
+            <div>
+              <h3 class="font-en font-bold text-lg">Question 1: Arduino Interfacing & Code Completion</h3>
+              <p class="font-en text-xs text-teal-100">Sensors, PWM, Buzzer, and 16x2 LCD</p>
+            </div>
+            <span class="bg-white/20 px-3 py-1 rounded-lg font-en font-bold text-sm">3 Marks</span>
+          </div>
+
+          <div class="p-6 space-y-6 font-en" dir="ltr">
+            <!-- Part A -->
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                Part A: Short Technical Questions (1.5 Marks — 0.5 each)
+              </h4>
+              <div id="q1a-list" class="space-y-4"></div>
+            </div>
+
+            <!-- Part B -->
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                Part B: Complete the Missing Code Blanks (1.5 Marks — 0.5 each)
+              </h4>
+              <div id="q1b-block" class="bg-slate-900 text-slate-100 rounded-xl p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 2: Raspberry Pi & GPIO (2 Marks) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-rose-700 text-white px-6 py-4 flex items-center justify-between" dir="ltr">
+            <div>
+              <h3 class="font-en font-bold text-lg">Question 2: Raspberry Pi & GPIO Control</h3>
+              <p class="font-en text-xs text-rose-100">Architecture, Pin Numbering (BOARD/BCM), RPi.GPIO & gpiozero</p>
+            </div>
+            <span class="bg-white/20 px-3 py-1 rounded-lg font-en font-bold text-sm">2 Marks</span>
+          </div>
+
+          <div class="p-6 space-y-6 font-en" dir="ltr">
+            <!-- Part A -->
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                Part A: Short Conceptual Questions (1.0 Mark — 0.5 each)
+              </h4>
+              <div id="q2a-list" class="space-y-4"></div>
+            </div>
+
+            <!-- Part B -->
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                Part B: Code Debugging & Completion (1.0 Mark — 0.5 each)
+              </h4>
+              <div id="q2b-list" class="space-y-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Action Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-sm text-slate-600">تأكد من مراجعة جميع إجاباتك قبل الضغط على زر التسليم النهائي.</p>
+          <button type="button" onclick="confirmManualSubmit()"
+            class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+            <span>تسليم الإجابات وإنهاء الاختبار</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: SUBMISSION RECEIPT & INSTANT SCORE                -->
+    <!-- ========================================================= -->
+    <section id="view-result" class="hidden max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden text-center p-6 sm:p-8 space-y-6">
+        <div id="result-icon-wrapper" class="w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-emerald-100 text-emerald-600">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <div>
+          <h2 id="result-title" class="text-2xl font-extrabold text-slate-900">تم استلام إجاباتك بنجاح!</h2>
+          <p id="result-subtitle" class="text-sm text-slate-500 mt-1">تم حفظ النتيجة وتوثيق المحاولة في سجل الدرجات.</p>
+        </div>
+
+        <!-- Score Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">الدرجة المستحقة</div>
+          <div class="text-4xl font-extrabold text-slate-900 font-mono" dir="ltr">
+            <span id="result-score">0</span> <span class="text-xl text-slate-400">/ 5</span>
+          </div>
+          <div id="result-status-pill" class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            حالة التسليم: طبيعي (Clean)
+          </div>
+        </div>
+
+        <!-- Student Receipt Details -->
+        <div class="text-right bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-2">
+          <div class="flex justify-between">
+            <span class="text-slate-500">اسم الطالب:</span>
+            <span id="receipt-name" class="font-bold text-slate-800"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">الرقم الأكاديمي:</span>
+            <span id="receipt-id" class="font-mono font-bold text-slate-800"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">رقم النموذج:</span>
+            <span id="receipt-model" class="font-mono font-bold text-slate-800"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">سبب / حالة الإغلاق:</span>
+            <span id="receipt-violations" class="font-bold text-slate-800 text-left"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">وقت التسليم:</span>
+            <span id="receipt-time" class="font-mono text-xs text-slate-700" dir="ltr"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: INSTRUCTOR DASHBOARD                              -->
+    <!-- ========================================================= -->
+    <section id="view-instructor" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">لوحة تحكم المعيد / الدكتور</h2>
+          <p class="text-xs sm:text-sm text-slate-500">متابعة الدرجات الحية، رصد مخالفات الغش، وتصدير كشف Excel</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>تصدير الدرجات Excel (CSV)</span>
+          </button>
+          <button onclick="exitInstructorDashboard()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+            العودة لبوابة الطالب
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">إجمالي الطلاب الممتحنين</div>
+          <div id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1 font-mono">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">متوسط الدرجات (من 5)</div>
+          <div id="stat-avg" class="text-3xl font-extrabold text-emerald-600 mt-1 font-mono">0.00</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">حالات مخالفة / غش مرصودة</div>
+          <div id="stat-flagged" class="text-3xl font-extrabold text-rose-600 mt-1 font-mono">0</div>
+        </div>
+      </div>
+
+      <!-- Anti-Cheating Settings & Filters -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <input type="text" id="search-submissions" oninput="renderSubmissionsTable()" placeholder="بحث بالاسم أو الرقم الأكاديمي..."
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-slate-600 outline-none w-full sm:w-64" />
+          <select id="filter-status" onchange="renderSubmissionsTable()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none">
+            <option value="all">جميع الحالات</option>
+            <option value="clean">تسليم طبيعي فقط</option>
+            <option value="flagged">حالات الإغلاق لمخالفة فقط</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+            <input type="password" id="new-instructor-pin" placeholder="رمز سري جديد" autocomplete="off"
+              class="w-28 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono text-center outline-none focus:border-slate-700" dir="ltr" />
+            <button type="button" onclick="updateInstructorPin()"
+              class="text-xs bg-slate-800 hover:bg-slate-700 text-white font-bold px-2.5 py-1 rounded-lg transition">
+              تغيير الرمز
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 bg-red-50 px-3.5 py-2 rounded-xl border border-red-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+            <span class="text-xs font-extrabold text-red-800">وضع الحماية الصفرية مُفعّل (0 محاولات خروج)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submissions Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                <th class="py-3.5 px-4 font-bold">الرقم الأكاديمي</th>
+                <th class="py-3.5 px-4 font-bold">اسم الطالب</th>
+                <th class="py-3.5 px-4 font-bold">النموذج</th>
+                <th class="py-3.5 px-4 font-bold">الدرجة</th>
+                <th class="py-3.5 px-4 font-bold">الحالة وسبب الإغلاق</th>
+                <th class="py-3.5 px-4 font-bold">الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-tbody" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="6" class="py-8 text-center text-slate-400">لا توجد تسليمات مسجلة حتى الآن.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY 1: MANUAL SUBMIT CONFIRMATION MODAL               -->
+  <!-- ========================================================= -->
+  <!-- OVERLAY 1: FULLSCREEN / TAB-SWITCH VIOLATION LOCK MODAL   -->
+  <!-- ========================================================= -->
+  <div id="lockdown-warning-overlay" class="fixed inset-0 bg-red-950/95 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl p-6 sm:p-8 text-center shadow-2xl border-4 border-red-600 space-y-5">
+      <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center animate-bounce">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-extrabold text-red-700">تحذير أمني: تم رصد مخالفة!</h3>
+        <p id="lockdown-reason-text" class="text-sm text-slate-700 mt-2 font-semibold">
+          تم رصد محاولة مغادرة صفحة الامتحان أو الخروج من وضع ملء الشاشة!
+        </p>
+      </div>
+
+      <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-sm text-red-900 font-bold">
+        عدد المخالفات المسجلة: <span id="modal-violation-count" class="font-mono text-lg">1</span> من <span id="modal-max-strikes" class="font-mono">3</span>
+        <p class="text-xs font-normal text-red-700 mt-1">عند الوصول للحد الأقصى سيتم إغلاق الامتحان وتسليمه تلقائياً.</p>
+      </div>
+
+      <button type="button" onclick="resumeFullscreenAndDismiss()"
+        class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition">
+        العودة لوضع ملء الشاشة واستكمال الاختبار
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY 2: MANUAL SUBMIT CONFIRMATION MODAL               -->
+  <!-- ========================================================= -->
+  <div id="confirm-submit-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white rounded-2xl p-6 text-center shadow-xl space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">تأكيد تسليم الاختبار</h3>
+      <p class="text-sm text-slate-600">هل أنت متأكد من رغبتك في تسليم إجاباتك الآن؟ لن تتمكن من التعديل أو الدخول مرة أخرى.</p>
+      <div class="flex items-center gap-3 pt-2">
+        <button type="button" onclick="closeConfirmSubmitModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl transition">
+          تراجع
+        </button>
+        <button type="button" onclick="executeExamSubmit('COMPLETED')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition">
+          نعم، تسليم نهائي
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY 3: INSTRUCTOR PIN MODAL                           -->
+  <!-- ========================================================= -->
+  <div id="instructor-pin-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">دخول لوحة المعيد / الدكتور</h3>
+        <button onclick="closeInstructorModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500">أدخل الرمز السري للوصول إلى سجل الدرجات وإعدادات المراقبة.</p>
+      <form id="instructor-pin-form" class="space-y-3">
+        <input type="password" id="instructor-pin-input" placeholder="••••••••" autocomplete="off" required
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest outline-none focus:border-slate-800" dir="ltr" />
+        <div id="pin-error-msg" class="hidden text-xs text-red-600 font-bold text-center">الرمز السري غير صحيح!</div>
+        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl transition">
+          دخول
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY 4: SUBMISSION DETAILS MODAL (INSTRUCTOR)          -->
+  <!-- ========================================================= -->
+  <div id="submission-details-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="detail-student-name" class="font-bold text-base"></h3>
+          <p id="detail-student-meta" class="text-xs text-slate-300 font-mono" dir="ltr"></p>
+        </div>
+        <button onclick="closeDetailsModal()" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div id="detail-answers-body" class="p-6 overflow-y-auto space-y-3 font-en text-sm" dir="ltr"></div>
+      <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end">
+        <button onclick="closeDetailsModal()" class="bg-slate-800 text-white text-sm font-bold px-5 py-2 rounded-xl">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & FIREBASE INTEGRATION                  -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ---------------------------------------------------------
+    // 1. ALL 12 PARALLEL QUIZ MODELS (5 MARKS EACH)
+    // ---------------------------------------------------------
+    const QUIZ_MODELS = [
+      // MODEL 1
+      {
+        id: 1,
+        q1a: [
+          { prompt: "1) An Ultrasonic sensor returns a pulse duration of 1000 µs. Calculate the distance in cm (speed of sound = 0.034 cm/µs):", placeholder: "e.g., 17", answers: ["17", "17.0", "17cm"] },
+          { prompt: "2) How many PWM-capable digital pins are available on an Arduino Uno?", placeholder: "e.g., 6", answers: ["6"] },
+          { prompt: "3) An LM35 temperature sensor outputs 250 mV (0.25 V). What is the temperature in °C?", placeholder: "e.g., 25", answers: ["25", "25.0", "25c"] }
+        ],
+        q1b: {
+          lines: [
+            "#include <LiquidCrystal.h>",
+            "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+            "void setup() {",
+            "  {{B0}}(16, 2); // 1. Initialize 16x2 LCD",
+            "  pinMode(9, OUTPUT);",
+            "  pinMode(8, OUTPUT);",
+            "}",
+            "void loop() {",
+            "  {{B1}}(9, 128); // 2. Set LED on pin 9 to 50% PWM brightness",
+            "  {{B2}}(8, HIGH); // 3. Turn ON digital buzzer on pin 8",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "lcd.begin", answers: ["lcd.begin"] },
+            { placeholder: "analogWrite", answers: ["analogwrite"] },
+            { placeholder: "digitalWrite", answers: ["digitalwrite"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) Is the Arduino Uno classified as a Microcontroller or a Microprocessor?", placeholder: "Microcontroller / Microprocessor", answers: ["microcontroller", "mcu"] },
+          { prompt: "2) Which RPi.GPIO numbering mode uses the physical header pin numbers (1 to 40)?", placeholder: "e.g., GPIO.BOARD", answers: ["gpio.board", "board"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: The LED is wired to BCM GPIO 17 (Physical Pin 11), but the mode is wrong. Write the corrected mode constant:",
+            code: "import RPi.GPIO as GPIO\nGPIO.setmode(GPIO.BOARD)  # <-- Replace wrong constant\nGPIO.setup(17, GPIO.OUT)",
+            placeholder: "e.g., GPIO.BCM",
+            answers: ["gpio.bcm", "bcm"]
+          },
+          {
+            label: "2) Complete the missing gpiozero method call to turn the LED ON:",
+            code: "from gpiozero import LED\nled = LED(17)\n________________  # Turn ON the LED",
+            placeholder: "e.g., led.on()",
+            answers: ["led.on()", "led.on"]
+          }
+        ]
+      },
+
+      // MODEL 2
+      {
+        id: 2,
+        q1a: [
+          { prompt: "1) An object is 34 cm away from an Ultrasonic sensor. What is the round-trip Echo pulse duration in µs?", placeholder: "e.g., 2000", answers: ["2000", "2000us"] },
+          { prompt: "2) What is the maximum integer value that can be passed to analogWrite() on Arduino Uno?", placeholder: "e.g., 255", answers: ["255"] },
+          { prompt: "3) What is the linear scale factor (sensitivity) of the LM35 sensor in mV/°C?", placeholder: "e.g., 10", answers: ["10", "10mv", "10mv/c"] }
+        ],
+        q1b: {
+          lines: [
+            "void setup() {",
+            "  {{B0}}(trigPin, OUTPUT); // 1. Configure trigPin as output",
+            "  pinMode(echoPin, INPUT);",
+            "}",
+            "void loop() {",
+            "  long duration = {{B1}}(echoPin, HIGH); // 2. Measure HIGH pulse duration",
+            "  lcd.{{B2}}(0, 1); // 3. Move LCD cursor to column 0, row 1",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "pinMode", answers: ["pinmode"] },
+            { placeholder: "pulseIn", answers: ["pulsein"] },
+            { placeholder: "setCursor", answers: ["setcursor", "lcd.setcursor"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) Which board runs a full Linux operating system: Arduino or Raspberry Pi?", placeholder: "Arduino / Raspberry Pi", answers: ["raspberry pi", "raspberry", "rpi"] },
+          { prompt: "2) Which RPi.GPIO numbering mode uses Broadcom processor GPIO channel numbers?", placeholder: "e.g., GPIO.BCM", answers: ["gpio.bcm", "bcm"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Fix the capitalization error in the gpiozero class name:",
+            code: "from gpiozero import Led  # <-- Write the correct class name\nled = LED(18)",
+            placeholder: "e.g., LED",
+            answers: ["led"]
+          },
+          {
+            label: "2) Complete the RPi.GPIO statement to turn OFF an LED on GPIO 18:",
+            code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(18, GPIO.OUT)\n________________  # Set GPIO 18 LOW",
+            placeholder: "e.g., GPIO.output(18, GPIO.LOW)",
+            answers: ["gpio.output(18,gpio.low)", "gpio.output(18,low)", "gpio.output(18,0)", "gpio.output(18,false)"]
+          }
+        ]
+      },
+
+      // MODEL 3
+      {
+        id: 3,
+        q1a: [
+          { prompt: "1) An Ultrasonic sensor measures a pulse duration of 500 µs. Calculate the distance in cm:", placeholder: "e.g., 8.5", answers: ["8.5", "8.5cm"] },
+          { prompt: "2) What integer value passed to analogWrite() produces approximately 25% PWM brightness?", placeholder: "e.g., 64", answers: ["64", "63"] },
+          { prompt: "3) If the ambient temperature is 32°C, what voltage in millivolts (mV) does an LM35 output?", placeholder: "e.g., 320", answers: ["320", "320mv"] }
+        ],
+        q1b: {
+          lines: [
+            "#include <LiquidCrystal.h>",
+            "{{B0}} lcd(12, 11, 5, 4, 3, 2); // 1. Declare LCD object type",
+            "void loop() {",
+            "  int val = {{B1}}(A0); // 2. Read analog voltage from pin A0",
+            "  lcd.{{B2}}(\"ALERT!\"); // 3. Display text on LCD",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "LiquidCrystal", answers: ["liquidcrystal"] },
+            { placeholder: "analogRead", answers: ["analogread"] },
+            { placeholder: "print", answers: ["print", "lcd.print"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) What is the physical header pin number (1–40) corresponding to BCM GPIO 17 on Raspberry Pi?", placeholder: "e.g., 11", answers: ["11"] },
+          { prompt: "2) True or False: An Arduino Uno board has a built-in HDMI port for monitors.", placeholder: "True / False", answers: ["false", "f"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Fix the pin direction constant to drive an LED on GPIO 17:",
+            code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(17, GPIO.IN)  # <-- Replace wrong direction constant",
+            placeholder: "e.g., GPIO.OUT",
+            answers: ["gpio.out", "out"]
+          },
+          {
+            label: "2) Complete the gpiozero command to turn OFF the LED:",
+            code: "from gpiozero import LED\nled = LED(17)\n________________  # Turn OFF the LED",
+            placeholder: "e.g., led.off()",
+            answers: ["led.off()", "led.off"]
+          }
+        ]
+      },
+
+      // MODEL 4
+      {
+        id: 4,
+        q1a: [
+          { prompt: "1) An Ultrasonic sensor returns a pulse duration of 2500 µs. Calculate the distance in cm:", placeholder: "e.g., 42.5", answers: ["42.5", "42.5cm"] },
+          { prompt: "2) What is the resolution (in bits) of the Arduino Uno Analog-to-Digital Converter (ADC)?", placeholder: "e.g., 10", answers: ["10", "10bit", "10bits"] },
+          { prompt: "3) An LM35 outputs 0.40 V. What is the temperature in °C?", placeholder: "e.g., 40", answers: ["40", "40.0", "40c"] }
+        ],
+        q1b: {
+          lines: [
+            "void triggerSensor() {",
+            "  digitalWrite(trigPin, {{B0}}); // 1. Start ultrasonic trigger pulse",
+            "  {{B1}}(10); // 2. Wait 10 microseconds",
+            "  digitalWrite(trigPin, {{B2}}); // 3. End ultrasonic trigger pulse",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "HIGH", answers: ["high", "1"] },
+            { placeholder: "delayMicroseconds", answers: ["delaymicroseconds"] },
+            { placeholder: "LOW", answers: ["low", "0"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) How many total pins are on the standard Raspberry Pi 3/4 GPIO header?", placeholder: "e.g., 40", answers: ["40"] },
+          { prompt: "2) Which RPi.GPIO mode (BOARD or BCM) maps directly to Broadcom chip channels?", placeholder: "BOARD / BCM", answers: ["bcm", "gpio.bcm"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Replace the invalid method name used to turn ON an LED in gpiozero:",
+            code: "from gpiozero import LED\nled = LED(17)\nled.start()  # <-- Write the valid method call",
+            placeholder: "e.g., led.on()",
+            answers: ["led.on()", "led.on", "on()", "on"]
+          },
+          {
+            label: "2) Complete the RPi.GPIO statement to enable Broadcom channel numbering:",
+            code: "import RPi.GPIO as GPIO\n________________  # Enable BCM mode",
+            placeholder: "e.g., GPIO.setmode(GPIO.BCM)",
+            answers: ["gpio.setmode(gpio.bcm)"]
+          }
+        ]
+      },
+
+      // MODEL 5
+      {
+        id: 5,
+        q1a: [
+          { prompt: "1) An object is 10 cm from an Ultrasonic sensor. Calculate the Echo duration in µs (round to nearest integer):", placeholder: "e.g., 588", answers: ["588", "588.2", "588.24"] },
+          { prompt: "2) What is the PWM duty cycle percentage when calling analogWrite(9, 0)?", placeholder: "e.g., 0", answers: ["0", "0%"] },
+          { prompt: "3) Which pinMode() constant is required to drive an active buzzer on pin 8?", placeholder: "INPUT / OUTPUT", answers: ["output"] }
+        ],
+        q1b: {
+          lines: [
+            "void loop() {",
+            "  int raw = analogRead(A0);",
+            "  float v = raw * (5.0 / {{B0}}); // 1. ADC total steps",
+            "  float temp = v * {{B1}}; // 2. Convert Volts to Celsius for LM35",
+            "  lcd.{{B2}}(); // 3. Clear all text from LCD",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "1024.0", answers: ["1024.0", "1024", "1023.0", "1023"] },
+            { placeholder: "100.0", answers: ["100.0", "100"] },
+            { placeholder: "clear", answers: ["clear", "lcd.clear"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) Which board provides deterministic bare-metal real-time hardware control without OS scheduling delays?", placeholder: "Arduino / Raspberry Pi", answers: ["arduino"] },
+          { prompt: "2) Physical pin 12 in BOARD mode corresponds to which BCM GPIO channel number?", placeholder: "e.g., 18", answers: ["18", "gpio18"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Replace the invalid logic level constant in RPi.GPIO:",
+            code: "GPIO.output(17, ON)  # <-- Write the valid HIGH constant",
+            placeholder: "e.g., GPIO.HIGH",
+            answers: ["gpio.high", "high", "1", "true"]
+          },
+          {
+            label: "2) Complete the gpiozero method call to invert/flip the current state of the LED:",
+            code: "from gpiozero import LED\nled = LED(17)\n________________  # Toggle LED state",
+            placeholder: "e.g., led.toggle()",
+            answers: ["led.toggle()", "led.toggle"]
+          }
+        ]
+      },
+
+      // MODEL 6
+      {
+        id: 6,
+        q1a: [
+          { prompt: "1) An Ultrasonic sensor returns a pulse duration of 1500 µs. Calculate the distance in cm:", placeholder: "e.g., 25.5", answers: ["25.5", "25.5cm"] },
+          { prompt: "2) What integer value passed to analogWrite() produces approximately 75% PWM duty cycle?", placeholder: "e.g., 191", answers: ["191", "192"] },
+          { prompt: "3) An LM35 outputs 180 mV. What is the temperature in °C?", placeholder: "e.g., 18", answers: ["18", "18.0", "18c"] }
+        ],
+        q1b: {
+          lines: [
+            "void setup() {",
+            "  {{B0}}(9, OUTPUT); // 1. Configure pin 9 as output",
+            "}",
+            "void loop() {",
+            "  {{B1}}(9, 191); // 2. Output 75% PWM signal on pin 9",
+            "  {{B2}}(1000); // 3. Pause program for 1 second (1000 ms)",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "pinMode", answers: ["pinmode"] },
+            { placeholder: "analogWrite", answers: ["analogwrite"] },
+            { placeholder: "delay", answers: ["delay"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) Which RPi.GPIO function is called at the end of a script to reset all used GPIO pins safely?", placeholder: "e.g., GPIO.cleanup()", answers: ["gpio.cleanup()", "gpio.cleanup", "cleanup()"] },
+          { prompt: "2) How many analog input pins (A0–A5) are on an Arduino Uno?", placeholder: "e.g., 6", answers: ["6"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Fix the missing module prefix in GPIO.setmode():",
+            code: "import RPi.GPIO as GPIO\nGPIO.setmode(BCM)  # <-- Write the full constant",
+            placeholder: "e.g., GPIO.BCM",
+            answers: ["gpio.bcm"]
+          },
+          {
+            label: "2) Complete the gpiozero method call to make the LED blink automatically:",
+            code: "from gpiozero import LED\nled = LED(17)\n________________  # Start blinking LED",
+            placeholder: "e.g., led.blink()",
+            answers: ["led.blink()", "led.blink"]
+          }
+        ]
+      },
+
+      // MODEL 7
+      {
+        id: 7,
+        q1a: [
+          { prompt: "1) An Ultrasonic sensor returns a pulse duration of 3000 µs. Calculate the distance in cm:", placeholder: "e.g., 51", answers: ["51", "51.0", "51cm"] },
+          { prompt: "2) Which pin on the HC-SR04 Ultrasonic sensor is configured as INPUT on the Arduino?", placeholder: "Trig / Echo", answers: ["echo", "echopin"] },
+          { prompt: "3) An LM35 sensor outputs 0.15 V. What is the temperature in °C?", placeholder: "e.g., 15", answers: ["15", "15.0", "15c"] }
+        ],
+        q1b: {
+          lines: [
+            "#include <{{B0}}> // 1. Include standard LCD header file",
+            "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+            "void setup() {",
+            "  lcd.{{B1}}(16, 2); // 2. Set LCD dimensions (16 cols, 2 rows)",
+            "  lcd.{{B2}}(0, 0); // 3. Position cursor at top-left",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "LiquidCrystal.h", answers: ["liquidcrystal.h"] },
+            { placeholder: "begin", answers: ["begin", "lcd.begin"] },
+            { placeholder: "setCursor", answers: ["setcursor", "lcd.setcursor"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) What is the nominal GPIO logic voltage level (in Volts) of a Raspberry Pi?", placeholder: "e.g., 3.3", answers: ["3.3", "3.3v"] },
+          { prompt: "2) What is the nominal digital I/O logic voltage level (in Volts) of an Arduino Uno?", placeholder: "e.g., 5", answers: ["5", "5.0", "5v"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Fix the class name capitalization in gpiozero:",
+            code: "import gpiozero\nled = gpiozero.Led(17)  # <-- Write the corrected class name",
+            placeholder: "e.g., LED",
+            answers: ["led", "gpiozero.led(17)", "gpiozero.led"]
+          },
+          {
+            label: "2) Complete the RPi.GPIO statement to configure GPIO 27 as an output pin:",
+            code: "GPIO.setmode(GPIO.BCM)\n________________  # Configure GPIO 27 as OUTPUT",
+            placeholder: "e.g., GPIO.setup(27, GPIO.OUT)",
+            answers: ["gpio.setup(27,gpio.out)"]
+          }
+        ]
+      },
+
+      // MODEL 8
+      {
+        id: 8,
+        q1a: [
+          { prompt: "1) An object is 17 cm from an Ultrasonic sensor. What is the Echo pulse duration in µs?", placeholder: "e.g., 1000", answers: ["1000", "1000us"] },
+          { prompt: "2) What is the maximum raw integer value returned by analogRead(A0) on an Arduino Uno?", placeholder: "e.g., 1023", answers: ["1023"] },
+          { prompt: "3) Which pin on the HC-SR04 Ultrasonic sensor is configured as OUTPUT on the Arduino?", placeholder: "Trig / Echo", answers: ["trig", "trigger", "trigpin"] }
+        ],
+        q1b: {
+          lines: [
+            "void setup() {",
+            "  pinMode(8, {{B0}}); // 1. Set buzzer pin 8 as output",
+            "}",
+            "void loop() {",
+            "  digitalWrite(8, {{B1}}); // 2. Turn buzzer ON",
+            "  delay(200);",
+            "  digitalWrite(8, {{B2}}); // 3. Turn buzzer OFF",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "OUTPUT", answers: ["output"] },
+            { placeholder: "HIGH", answers: ["high", "1"] },
+            { placeholder: "LOW", answers: ["low", "0"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) Which mode in RPi.GPIO (BOARD or BCM) refers to the physical pin numbers on the 40-pin header?", placeholder: "BOARD / BCM", answers: ["board", "gpio.board"] },
+          { prompt: "2) True or False: The gpiozero library uses BCM GPIO numbering by default.", placeholder: "True / False", answers: ["true", "t"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Replace the Arduino constant with the valid RPi.GPIO output constant:",
+            code: "GPIO.setup(17, OUTPUT)  # <-- Write valid RPi.GPIO constant",
+            placeholder: "e.g., GPIO.OUT",
+            answers: ["gpio.out"]
+          },
+          {
+            label: "2) Complete the Python import statement to use LED from gpiozero:",
+            code: "________________  # Import LED class from gpiozero\nled = LED(17)",
+            placeholder: "e.g., from gpiozero import LED",
+            answers: ["from gpiozero import led"]
+          }
+        ]
+      },
+
+      // MODEL 9
+      {
+        id: 9,
+        q1a: [
+          { prompt: "1) An Ultrasonic sensor returns a pulse duration of 200 µs. Calculate the distance in cm:", placeholder: "e.g., 3.4", answers: ["3.4", "3.4cm"] },
+          { prompt: "2) What is the minimum integer value that can be passed to analogWrite()?", placeholder: "e.g., 0", answers: ["0"] },
+          { prompt: "3) An LM35 outputs 450 mV. What is the temperature in °C?", placeholder: "e.g., 45", answers: ["45", "45.0", "45c"] }
+        ],
+        q1b: {
+          lines: [
+            "void loop() {",
+            "  long t = {{B0}}(echoPin, HIGH); // 1. Read Echo pulse duration",
+            "  float d = (t * {{B1}}) / 2.0; // 2. Speed of sound in cm/us",
+            "  lcd.{{B2}}(d); // 3. Display distance on LCD",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "pulseIn", answers: ["pulsein"] },
+            { placeholder: "0.034", answers: ["0.034", ".034"] },
+            { placeholder: "print", answers: ["print", "lcd.print"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) What is the maximum total number of characters that can be displayed at once on a 16x2 LCD?", placeholder: "e.g., 32", answers: ["32"] },
+          { prompt: "2) Which Python library provides simple object-oriented classes like LED(17) on Raspberry Pi?", placeholder: "e.g., gpiozero", answers: ["gpiozero"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: The LED is wired to Physical Pin 11 (BCM GPIO 17). Fix the channel number for BCM mode:",
+            code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(11, GPIO.OUT)  # <-- Write correct BCM GPIO number",
+            placeholder: "e.g., 17",
+            answers: ["17"]
+          },
+          {
+            label: "2) Complete the RPi.GPIO statement to release GPIO resources when the script finishes:",
+            code: "GPIO.output(17, GPIO.LOW)\n________________  # Cleanup GPIO pins",
+            placeholder: "e.g., GPIO.cleanup()",
+            answers: ["gpio.cleanup()", "gpio.cleanup"]
+          }
+        ]
+      },
+
+      // MODEL 10
+      {
+        id: 10,
+        q1a: [
+          { prompt: "1) An Ultrasonic sensor returns a pulse duration of 4000 µs. Calculate the distance in cm:", placeholder: "e.g., 68", answers: ["68", "68.0", "68cm"] },
+          { prompt: "2) What is the PWM duty cycle percentage when calling analogWrite(6, 255)?", placeholder: "e.g., 100", answers: ["100", "100%"] },
+          { prompt: "3) An LM35 outputs 0.28 V. What is the temperature in °C?", placeholder: "e.g., 28", answers: ["28", "28.0", "28c"] }
+        ],
+        q1b: {
+          lines: [
+            "void loop() {",
+            "  int r = {{B0}}(A0); // 1. Read analog sensor on A0",
+            "  {{B1}}(5, 128); // 2. Set PWM output on pin 5 to 50%",
+            "  {{B2}}(7, LOW); // 3. Set digital pin 7 LOW",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "analogRead", answers: ["analogread"] },
+            { placeholder: "analogWrite", answers: ["analogwrite"] },
+            { placeholder: "digitalWrite", answers: ["digitalwrite"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) Physical pin 13 on the Raspberry Pi header corresponds to which BCM GPIO channel number?", placeholder: "e.g., 27", answers: ["27", "gpio27"] },
+          { prompt: "2) Which passive electronic component is connected in series with an LED to limit current?", placeholder: "e.g., Resistor", answers: ["resistor", "resistance"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Replace the invalid method name used to turn ON an LED in gpiozero:",
+            code: "from gpiozero import LED\nled = LED(17)\nled.high()  # <-- Write valid gpiozero method",
+            placeholder: "e.g., led.on()",
+            answers: ["led.on()", "led.on", "on()", "on"]
+          },
+          {
+            label: "2) Complete the RPi.GPIO statement to select physical header pin numbering:",
+            code: "import RPi.GPIO as GPIO\n________________  # Select BOARD numbering mode",
+            placeholder: "e.g., GPIO.setmode(GPIO.BOARD)",
+            answers: ["gpio.setmode(gpio.board)"]
+          }
+        ]
+      },
+
+      // MODEL 11
+      {
+        id: 11,
+        q1a: [
+          { prompt: "1) An Ultrasonic sensor returns a pulse duration of 800 µs. Calculate the distance in cm:", placeholder: "e.g., 13.6", answers: ["13.6", "13.6cm"] },
+          { prompt: "2) What is the approximate PWM duty cycle percentage when calling analogWrite(10, 128)?", placeholder: "e.g., 50", answers: ["50", "50%", "50.2"] },
+          { prompt: "3) An LM35 outputs 370 mV. What is the temperature in °C?", placeholder: "e.g., 37", answers: ["37", "37.0", "37c"] }
+        ],
+        q1b: {
+          lines: [
+            "void setup() {",
+            "  lcd.{{B0}}(16, 2); // 1. Initialize 16x2 LCD",
+            "}",
+            "void loop() {",
+            "  lcd.{{B1}}(0, 1); // 2. Move cursor to second row, first column",
+            "  lcd.{{B2}}(temp); // 3. Print temperature value",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "begin", answers: ["begin", "lcd.begin"] },
+            { placeholder: "setCursor", answers: ["setcursor", "lcd.setcursor"] },
+            { placeholder: "print", answers: ["print", "lcd.print"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) Which mode in RPi.GPIO uses sequential pin numbers from 1 to 40?", placeholder: "e.g., GPIO.BOARD", answers: ["gpio.board", "board"] },
+          { prompt: "2) True or False: Using gpiozero requires calling GPIO.setmode() before creating an LED object.", placeholder: "True / False", answers: ["false", "f"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Fix the case-sensitivity error in RPi.GPIO mode constant:",
+            code: "GPIO.setmode(GPIO.bcm)  # <-- Write properly capitalized constant",
+            placeholder: "e.g., GPIO.BCM",
+            answers: ["gpio.bcm"]
+          },
+          {
+            label: "2) Complete the time function call to pause execution for 1 second in Python:",
+            code: "from gpiozero import LED\nfrom time import sleep\nled = LED(17)\nled.on()\n________________  # Pause for 1 second",
+            placeholder: "e.g., sleep(1)",
+            answers: ["sleep(1)", "time.sleep(1)"]
+          }
+        ]
+      },
+
+      // MODEL 12
+      {
+        id: 12,
+        q1a: [
+          { prompt: "1) An object is 51 cm away from an Ultrasonic sensor. What is the Echo pulse duration in µs?", placeholder: "e.g., 3000", answers: ["3000", "3000us"] },
+          { prompt: "2) How many total digital I/O pins (labeled 0 to 13) exist on an Arduino Uno?", placeholder: "e.g., 14", answers: ["14"] },
+          { prompt: "3) An LM35 sensor outputs 0.50 V. What is the temperature in °C?", placeholder: "e.g., 50", answers: ["50", "50.0", "50c"] }
+        ],
+        q1b: {
+          lines: [
+            "void loop() {",
+            "  digitalWrite(trigPin, HIGH);",
+            "  {{B0}}(10); // 1. Hold trigger HIGH for 10 microseconds",
+            "  digitalWrite(trigPin, LOW);",
+            "  long d = {{B1}}(echoPin, HIGH); // 2. Read echo pulse width",
+            "  {{B2}}(buzzerPin, HIGH); // 3. Activate digital buzzer",
+            "}"
+          ],
+          blanks: [
+            { placeholder: "delayMicroseconds", answers: ["delaymicroseconds"] },
+            { placeholder: "pulseIn", answers: ["pulsein"] },
+            { placeholder: "digitalWrite", answers: ["digitalwrite"] }
+          ]
+        },
+        q2a: [
+          { prompt: "1) Which board is built around an ATmega328P Microcontroller: Arduino Uno or Raspberry Pi?", placeholder: "Arduino / Raspberry Pi", answers: ["arduino", "arduino uno"] },
+          { prompt: "2) Physical pin 15 on the Raspberry Pi header corresponds to which BCM GPIO channel number?", placeholder: "e.g., 22", answers: ["22", "gpio22"] }
+        ],
+        q2b: [
+          {
+            label: "1) Debug & Fix: Replace the invalid method name used to turn ON an LED in gpiozero:",
+            code: "from gpiozero import LED\nled = LED(17)\nled.turn_on()  # <-- Write valid gpiozero method",
+            placeholder: "e.g., led.on()",
+            answers: ["led.on()", "led.on", "on()", "on"]
+          },
+          {
+            label: "2) Complete the RPi.GPIO statement to set GPIO 17 output to HIGH:",
+            code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(17, GPIO.OUT)\n________________  # Set GPIO 17 HIGH",
+            placeholder: "e.g., GPIO.output(17, GPIO.HIGH)",
+            answers: ["gpio.output(17,gpio.high)", "gpio.output(17,high)", "gpio.output(17,1)", "gpio.output(17,true)"]
+          }
+        ]
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. FIREBASE & LOCAL STORAGE PERSISTENCE LAYER
+    // ---------------------------------------------------------
+    const LOCAL_SUBMISSIONS_KEY = "iot_intro_quiz_submissions_v2";
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let appId = typeof __app_id !== "undefined" ? __app_id : "iot-intro-quiz-2026";
+    let submissionsCache = {}; // keyed by academicId
+
+    // Load local submissions initially
+    try {
+      submissionsCache = JSON.parse(localStorage.getItem(LOCAL_SUBMISSIONS_KEY) || "{}");
+    } catch (e) {
+      submissionsCache = {};
+    }
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined" || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        // Listen to public submissions collection for real-time updates
+        const colRef = collection(db, "artifacts", appId, "public", "data", "submissions");
+        onSnapshot(
+          colRef,
+          (snapshot) => {
+            const freshCache = {};
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && data.academicId) {
+                freshCache[data.academicId] = data;
+              }
+            });
+            submissionsCache = { ...submissionsCache, ...freshCache };
+            localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
+            if (!document.getElementById("view-instructor").classList.contains("hidden")) {
+              renderInstructorDashboard();
+            }
+          },
+          (err) => {
+            console.warn("Firestore listener warning:", err);
+          }
+        );
+      } catch (err) {
+        console.warn("Running in local-fallback mode:", err);
+      }
+    }
+    initFirebase();
+
+    // ---------------------------------------------------------
+    // 3. DETERMINISTIC MODEL ASSIGNMENT (HASHING ACADEMIC ID)
+    // ---------------------------------------------------------
+    function getDeterministicModelIndex(academicId) {
+      let hash = 2166136261;
+      const str = String(academicId).trim();
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return Math.abs(hash) % QUIZ_MODELS.length;
+    }
+
+    // ---------------------------------------------------------
+    // 4. ZERO-TOLERANCE ANTI-CHEATING LOCKDOWN ENGINE (MOBILE & DESKTOP)
+    // ---------------------------------------------------------
+    let examState = {
+      active: false,
+      submitted: false,
+      studentName: "",
+      academicId: "",
+      model: null,
+      violations: 0,
+      violationReason: "",
+      timeLeftSeconds: 10 * 60, // 10 minutes
+      timerInterval: null,
+      hasEnteredFullscreen: false,
+      graceUntil: 0
+    };
+
+    // Subtle Web Audio API Warning Beep
+    function playWarningBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.4);
+        gain.gain.setValueAtTime(0.22, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.42);
+      } catch (e) {}
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const colors = type === "error"
+        ? "bg-red-600 text-white border-red-700"
+        : "bg-slate-900 text-white border-slate-700";
+      el.className = `${colors} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold transition-all`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3500);
+    }
+
+    // Immediate Zero-Tolerance Termination on First Exit Attempt
+    function triggerZeroToleranceTermination(reasonText) {
+      if (!examState.active || examState.submitted) return;
+      if (Date.now() < examState.graceUntil) return;
+
+      examState.violations = 1;
+      examState.violationReason = reasonText;
+      playWarningBeep();
+      executeExamSubmit(`مُغلق تلقائياً لمخالفة الخروج (${reasonText})`);
+    }
+
+    // 1) Page Visibility Change (App switch, Home button, Recent apps, Screen lock on Android & iOS)
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examState.active && !examState.submitted) {
+        triggerZeroToleranceTermination("مغادرة الصفحة أو تبديل التطبيق أو قفل الشاشة");
+      }
+    });
+
+    // 2) Safari / iOS Pagehide (Mobile Safari tab switch / backgrounding)
+    window.addEventListener("pagehide", () => {
+      if (examState.active && !examState.submitted) {
+        triggerZeroToleranceTermination("مغادرة المتصفح أو إخفاء الصفحة (Safari/iOS)");
+      }
+    });
+
+    // 3) Window Blur (Notification shade pull-down, Floating window, Split-screen, Alt+Tab)
+    // Delayed 150ms + !document.hasFocus() check so virtual mobile keyboard opening doesn't false-trigger
+    window.addEventListener("blur", () => {
+      if (!examState.active || examState.submitted) return;
+      setTimeout(() => {
+        if (examState.active && !examState.submitted && (!document.hasFocus() || document.hidden)) {
+          triggerZeroToleranceTermination("فقدان التركيز / فتح نافذة عائمة أو شريط الإشعارات");
+        }
+      }, 150);
+    });
+
+    // 4) Fullscreen Exit Detection (If browser entered fullscreen and user exited it)
+    document.addEventListener("fullscreenchange", () => {
+      if (!examState.active || examState.submitted) return;
+      if (document.fullscreenElement) {
+        examState.hasEnteredFullscreen = true;
+      } else if (examState.hasEnteredFullscreen) {
+        triggerZeroToleranceTermination("الخروج من وضع ملء الشاشة (Fullscreen)");
+      }
+    });
+
+    // 5) Block Mobile & Browser Back Button via History API
+    window.addEventListener("popstate", () => {
+      if (examState.active && !examState.submitted) {
+        window.history.pushState({ examLock: true }, "", window.location.href);
+        showToast("زر الرجوع معطّل تماماً أثناء أداء الاختبار!", "error");
+      }
+    });
+
+    // Block Right-Click, Copy/Paste, DevTools, Print, View-Source during exam
+    document.addEventListener("contextmenu", (e) => {
+      if (examState.active && !examState.submitted) {
+        e.preventDefault();
+        showToast("النقر بالزر الأيمن معطّل أثناء الاختبار.", "error");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!examState.active || examState.submitted) return;
+      const key = e.key.toLowerCase();
+      const blockedCtrl = e.ctrlKey && ["c", "v", "x", "u", "p", "s", "a"].includes(key);
+      const blockedDevTools = e.key === "F12" || (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key));
+      if (blockedCtrl || blockedDevTools) {
+        e.preventDefault();
+        showToast("تم حظر اختصارات لوحة المفاتيح والنسخ أثناء الاختبار!", "error");
+      }
+    });
+
+    ["copy", "cut", "paste"].forEach((evt) => {
+      document.addEventListener(evt, (e) => {
+        if (examState.active && !examState.submitted) {
+          e.preventDefault();
+        }
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 5. STUDENT LOGIN & RENDERING ASSIGNED MODEL
+    // ---------------------------------------------------------
+    document.getElementById("student-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("student-name").value.trim();
+      const idInput = document.getElementById("student-id").value.trim();
+      const errorBox = document.getElementById("login-error-box");
+      errorBox.classList.add("hidden");
+
+      if (nameInput.split(/\s+/).length < 2) {
+        errorBox.textContent = "يرجى إدخال الاسم بالكامل بشكل صحيح.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      if (!/^\d{4,15}$/.test(idInput)) {
+        errorBox.textContent = "الرقم الأكاديمي يجب أن يتكون من أرقام فقط (4 أرقام على الأقل).";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      // Check One-Attempt Lock (Firestore + localStorage)
+      let alreadySubmitted = submissionsCache[idInput] || null;
+      if (!alreadySubmitted && db && currentUser) {
+        try {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "submissions", idInput);
+          const snap = await getDoc(docRef);
+          if (snap.exists()) {
+            alreadySubmitted = snap.data();
+            submissionsCache[idInput] = alreadySubmitted;
+            localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
+          }
+        } catch (err) {}
+      }
+
+      if (alreadySubmitted) {
+        errorBox.innerHTML = `عفواً، تم تسجيل محاولة سابقة لهذا الرقم الأكاديمي (${idInput}) بدرجة <strong>${alreadySubmitted.score} / 5</strong> (${escapeHTML(alreadySubmitted.status)}). لا يُسمح بإعادة الاختبار إلا بموافقة المعيد.`;
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      // Push history state to trap back button on mobile/desktop
+      try {
+        window.history.pushState({ examLock: true }, "", window.location.href);
+      } catch (err) {}
+
+      // Request Fullscreen immediately on user gesture (supported on desktop & Android Chrome)
+      let enteredFS = false;
+      try {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+          enteredFS = Boolean(document.fullscreenElement);
+        }
+      } catch (err) {
+        enteredFS = false;
+      }
+
+      // Assign Deterministic Model
+      const modelIdx = getDeterministicModelIndex(idInput);
+      const assignedModel = QUIZ_MODELS[modelIdx];
+
+      examState = {
+        active: true,
+        submitted: false,
+        studentName: nameInput,
+        academicId: idInput,
+        model: assignedModel,
+        violations: 0,
+        violationReason: "",
+        timeLeftSeconds: 10 * 60,
+        timerInterval: null,
+        hasEnteredFullscreen: enteredFS,
+        graceUntil: Date.now() + 800 // 800ms grace for fullscreen transition animation
+      };
+
+      renderExamView();
+      startCountdownTimer();
+    });
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function renderExamView() {
+      const m = examState.model;
+      document.getElementById("exam-model-badge").textContent = m.id;
+      document.getElementById("exam-student-display").textContent = examState.studentName;
+      document.getElementById("exam-id-display").textContent = examState.academicId;
+
+      // Render Q1A
+      const q1aContainer = document.getElementById("q1a-list");
+      q1aContainer.innerHTML = m.q1a.map((item, idx) => `
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <label class="block text-sm font-semibold text-slate-800 mb-2">${escapeHTML(item.prompt)}</label>
+          <input type="text" id="ans-q1a-${idx}" autocomplete="off" spellcheck="false"
+            placeholder="Your answer..."
+            class="w-full sm:w-72 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none" />
+        </div>
+      `).join("");
+
+      // Render Q1B Code Block with Inline Inputs
+      const q1bContainer = document.getElementById("q1b-block");
+      let codeHtml = m.q1b.lines.map((line) => escapeHTML(line)).join("\n");
+      m.q1b.blanks.forEach((blank, idx) => {
+        const inputTag = `<input type="text" id="ans-q1b-${idx}" autocomplete="off" spellcheck="false" placeholder="Blank #${idx + 1}" class="inline-block w-36 sm:w-44 px-2.5 py-1 mx-1 my-0.5 rounded bg-slate-800 text-emerald-300 border border-emerald-500/60 focus:border-emerald-400 focus:bg-slate-950 font-mono text-xs sm:text-sm outline-none" />`;
+        codeHtml = codeHtml.replace(`{{B${idx}}}`, inputTag);
+      });
+      q1bContainer.innerHTML = `<pre class="whitespace-pre-wrap leading-7">${codeHtml}</pre>`;
+
+      // Render Q2A
+      const q2aContainer = document.getElementById("q2a-list");
+      q2aContainer.innerHTML = m.q2a.map((item, idx) => `
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <label class="block text-sm font-semibold text-slate-800 mb-2">${escapeHTML(item.prompt)}</label>
+          <input type="text" id="ans-q2a-${idx}" autocomplete="off" spellcheck="false"
+            placeholder="Your answer..."
+            class="w-full sm:w-72 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none" />
+        </div>
+      `).join("");
+
+      // Render Q2B
+      const q2bContainer = document.getElementById("q2b-list");
+      q2bContainer.innerHTML = m.q2b.map((item, idx) => `
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2.5">
+          <label class="block text-sm font-semibold text-slate-800">${escapeHTML(item.label)}</label>
+          <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg font-mono text-xs sm:text-sm overflow-x-auto">${escapeHTML(item.code)}</pre>
+          <input type="text" id="ans-q2b-${idx}" autocomplete="off" spellcheck="false"
+            placeholder="Write corrected code / missing line..."
+            class="w-full sm:w-96 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none" />
+        </div>
+      `).join("");
+
+      // Switch visible view
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-instructor").classList.add("hidden");
+      document.getElementById("view-result").classList.add("hidden");
+      document.getElementById("view-exam").classList.remove("hidden");
+      document.getElementById("btn-open-instructor").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startCountdownTimer() {
+      const timerEl = document.getElementById("exam-timer");
+      const timerBox = document.getElementById("timer-box");
+
+      examState.timerInterval = setInterval(() => {
+        if (!examState.active || examState.submitted) {
+          clearInterval(examState.timerInterval);
+          return;
+        }
+
+        examState.timeLeftSeconds -= 1;
+        const mins = Math.floor(Math.max(0, examState.timeLeftSeconds) / 60);
+        const secs = Math.max(0, examState.timeLeftSeconds) % 60;
+        timerEl.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+        if (examState.timeLeftSeconds <= 60) {
+          timerBox.classList.remove("bg-slate-900");
+          timerBox.classList.add("bg-red-600", "timer-urgent");
+        }
+
+        if (examState.timeLeftSeconds <= 0) {
+          clearInterval(examState.timerInterval);
+          executeExamSubmit("AUTO-SUBMITTED (TIME EXPIRED)");
+        }
+      }, 1000);
+    }
+
+    // ---------------------------------------------------------
+    // 6. NORMALIZED AUTO-GRADING & SUBMISSION
+    // ---------------------------------------------------------
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/;+$/g, "")        // remove trailing semicolons
+        .replace(/\s+/g, "")        // remove internal spaces for code/units comparison
+        .replace(/°c|°/g, "c");     // normalize degree symbol
+    }
+
+    function checkAnswerMatch(studentRaw, acceptedList) {
+      const normStudent = normalizeAnswer(studentRaw);
+      if (!normStudent) return false;
+      return acceptedList.some((acc) => {
+        const normAcc = normalizeAnswer(acc);
+        // Also allow matching without trailing () for method names if student omitted parentheses
+        const normAccNoParens = normAcc.replace(/\(\)$/, "");
+        const normStudentNoParens = normStudent.replace(/\(\)$/, "");
+        return normStudent === normAcc || normStudentNoParens === normAccNoParens;
+      });
+    }
+
+    window.confirmManualSubmit = function () {
+      document.getElementById("confirm-submit-modal").classList.remove("hidden");
+    };
+
+    window.closeConfirmSubmitModal = function () {
+      document.getElementById("confirm-submit-modal").classList.add("hidden");
+    };
+
+    window.executeExamSubmit = async function (statusReason = "مكتمل (تسليم طبيعي)") {
+      if (examState.submitted) return;
+      examState.submitted = true;
+      examState.active = false;
+      clearInterval(examState.timerInterval);
+
+      document.getElementById("confirm-submit-modal").classList.add("hidden");
+
+      // Exit fullscreen gracefully
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (e) {}
+
+      const m = examState.model;
+      let score = 0;
+      const breakdown = [];
+
+      // Grade Q1A (3 × 0.5)
+      m.q1a.forEach((q, idx) => {
+        const raw = document.getElementById(`ans-q1a-${idx}`)?.value || "";
+        const correct = checkAnswerMatch(raw, q.answers);
+        if (correct) score += 0.5;
+        breakdown.push({ section: `Q1-A.${idx + 1}`, prompt: q.prompt, student: raw, expected: q.answers[0], correct });
+      });
+
+      // Grade Q1B (3 × 0.5)
+      m.q1b.blanks.forEach((b, idx) => {
+        const raw = document.getElementById(`ans-q1b-${idx}`)?.value || "";
+        const correct = checkAnswerMatch(raw, b.answers);
+        if (correct) score += 0.5;
+        breakdown.push({ section: `Q1-B Blank #${idx + 1}`, prompt: `Code Blank #${idx + 1}`, student: raw, expected: b.answers[0], correct });
+      });
+
+      // Grade Q2A (2 × 0.5)
+      m.q2a.forEach((q, idx) => {
+        const raw = document.getElementById(`ans-q2a-${idx}`)?.value || "";
+        const correct = checkAnswerMatch(raw, q.answers);
+        if (correct) score += 0.5;
+        breakdown.push({ section: `Q2-A.${idx + 1}`, prompt: q.prompt, student: raw, expected: q.answers[0], correct });
+      });
+
+      // Grade Q2B (2 × 0.5)
+      m.q2b.forEach((q, idx) => {
+        const raw = document.getElementById(`ans-q2b-${idx}`)?.value || "";
+        const correct = checkAnswerMatch(raw, q.answers);
+        if (correct) score += 0.5;
+        breakdown.push({ section: `Q2-B.${idx + 1}`, prompt: q.label, student: raw, expected: q.answers[0], correct });
+      });
+
+      const submissionRecord = {
+        academicId: examState.academicId,
+        studentName: examState.studentName,
+        modelId: m.id,
+        score: Number(score.toFixed(1)),
+        violations: examState.violations,
+        violationReason: examState.violationReason || "",
+        status: statusReason,
+        submittedAt: new Date().toISOString(),
+        breakdown
+      };
+
+      // Save to localStorage immediately
+      submissionsCache[examState.academicId] = submissionRecord;
+      localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
+
+      // Save to Firestore if available
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "submissions", examState.academicId);
+          await setDoc(docRef, submissionRecord);
+        } catch (err) {
+          console.error("Firestore save error:", err);
+        }
+      }
+
+      // Render Result Receipt
+      renderResultView(submissionRecord);
+    };
+
+    function renderResultView(record) {
+      document.getElementById("view-exam").classList.add("hidden");
+      document.getElementById("view-result").classList.remove("hidden");
+      document.getElementById("btn-open-instructor").classList.remove("hidden");
+
+      const isCheatingFlag = record.violations > 0 || String(record.status).includes("مخالفة");
+      const iconWrap = document.getElementById("result-icon-wrapper");
+      const titleEl = document.getElementById("result-title");
+      const subtitleEl = document.getElementById("result-subtitle");
+      const pillEl = document.getElementById("result-status-pill");
+
+      if (isCheatingFlag) {
+        iconWrap.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-red-100 text-red-600";
+        titleEl.textContent = "تم إغلاق الاختبار وتسليمه تلقائياً!";
+        subtitleEl.textContent = "تم رصد محاولة خروج من صفحة الاختبار وتطبيق نظام الحماية الصفرية.";
+        pillEl.className = "inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800";
+        pillEl.textContent = record.status;
+      } else {
+        iconWrap.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-emerald-100 text-emerald-600";
+        titleEl.textContent = "تم استلام إجاباتك بنجاح!";
+        subtitleEl.textContent = "تم حفظ النتيجة وتوثيق المحاولة في سجل درجات مادة مقدمة إنترنت الأشياء.";
+        pillEl.className = "inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+        pillEl.textContent = `الحالة: ${record.status}`;
+      }
+
+      document.getElementById("result-score").textContent = record.score;
+      document.getElementById("receipt-name").textContent = record.studentName;
+      document.getElementById("receipt-id").textContent = record.academicId;
+      document.getElementById("receipt-model").textContent = `Model #${record.modelId}`;
+      document.getElementById("receipt-violations").textContent = record.status;
+      document.getElementById("receipt-time").textContent = new Date(record.submittedAt).toLocaleString("en-GB");
+    }
+
+    // ---------------------------------------------------------
+    // 7. INSTRUCTOR DASHBOARD, RESET ATTEMPT & CSV EXPORT
+    // ---------------------------------------------------------
+    const INSTRUCTOR_PIN_KEY = "iot_intro_instructor_pin_v1";
+
+    function getInstructorPin() {
+      return localStorage.getItem(INSTRUCTOR_PIN_KEY) || "2026";
+    }
+
+    window.updateInstructorPin = function () {
+      const input = document.getElementById("new-instructor-pin");
+      const newPin = input.value.trim();
+      if (newPin.length < 4) {
+        showToast("يجب أن يتكون الرمز السري الجديد من 4 أحرف أو أرقام على الأقل.", "error");
+        return;
+      }
+      localStorage.setItem(INSTRUCTOR_PIN_KEY, newPin);
+      input.value = "";
+      showToast("تم تحديث الرمز السري للوحة المعيد بنجاح.");
+    };
+
+    window.openInstructorModal = function () {
+      document.getElementById("instructor-pin-input").value = "";
+      document.getElementById("pin-error-msg").classList.add("hidden");
+      document.getElementById("instructor-pin-modal").classList.remove("hidden");
+    };
+
+    window.closeInstructorModal = function () {
+      document.getElementById("instructor-pin-modal").classList.add("hidden");
+    };
+
+    document.getElementById("instructor-pin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pin = document.getElementById("instructor-pin-input").value.trim();
+      if (pin === getInstructorPin()) {
+        closeInstructorModal();
+        document.getElementById("view-login").classList.add("hidden");
+        document.getElementById("view-result").classList.add("hidden");
+        document.getElementById("view-exam").classList.add("hidden");
+        document.getElementById("view-instructor").classList.remove("hidden");
+        renderInstructorDashboard();
+      } else {
+        document.getElementById("pin-error-msg").classList.remove("hidden");
+      }
+    });
+
+    window.exitInstructorDashboard = function () {
+      document.getElementById("view-instructor").classList.add("hidden");
+      document.getElementById("view-login").classList.remove("hidden");
+    };
+
+    window.resetStudentAttempt = async function (academicId) {
+      delete submissionsCache[academicId];
+      localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
+
+      if (db && currentUser) {
+        try {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "submissions", academicId);
+          await deleteDoc(docRef);
+        } catch (err) {
+          console.error("Error deleting submission:", err);
+        }
+      }
+
+      showToast(`تمت إعادة تفعيل الاختبار للرقم الأكاديمي (${academicId}).`);
+      renderInstructorDashboard();
+    };
+
+    function renderInstructorDashboard() {
+      const list = Object.values(submissionsCache);
+      const total = list.length;
+      const avg = total > 0 ? (list.reduce((acc, s) => acc + Number(s.score || 0), 0) / total).toFixed(2) : "0.00";
+      const flagged = list.filter((s) => s.violations > 0 || String(s.status).includes("مخالفة")).length;
+
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-avg").textContent = avg;
+      document.getElementById("stat-flagged").textContent = flagged;
+
+      renderSubmissionsTable();
+    }
+
+    window.renderSubmissionsTable = function () {
+      const tbody = document.getElementById("submissions-tbody");
+      const search = document.getElementById("search-submissions").value.trim().toLowerCase();
+      const filter = document.getElementById("filter-status").value;
+
+      let list = Object.values(submissionsCache).sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+
+      if (search) {
+        list = list.filter((s) =>
+          String(s.academicId).toLowerCase().includes(search) ||
+          String(s.studentName).toLowerCase().includes(search)
+        );
+      }
+
+      if (filter === "clean") {
+        list = list.filter((s) => s.violations === 0 && !String(s.status).includes("مخالفة"));
+      } else if (filter === "flagged") {
+        list = list.filter((s) => s.violations > 0 || String(s.status).includes("مخالفة"));
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد نتائج مطابقة.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((s) => {
+        const isFlagged = s.violations > 0 || String(s.status).includes("مخالفة");
+        const statusBadge = isFlagged
+          ? `<span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-red-100 text-red-700">${escapeHTML(s.status)}</span>`
+          : `<span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-700">${escapeHTML(s.status)}</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-4 font-mono font-bold text-slate-900">${escapeHTML(s.academicId)}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${escapeHTML(s.studentName)}</td>
+            <td class="py-3 px-4 font-mono text-xs text-slate-600">Model #${s.modelId}</td>
+            <td class="py-3 px-4 font-mono font-extrabold text-slate-900">${s.score} / 5</td>
+            <td class="py-3 px-4">${statusBadge}</td>
+            <td class="py-3 px-4">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="viewSubmissionDetails('${escapeHTML(s.academicId)}')" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg font-semibold">
+                  الإجابات
+                </button>
+                <button onclick="resetStudentAttempt('${escapeHTML(s.academicId)}')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 px-2.5 py-1.5 rounded-lg font-semibold">
+                  إعادة تفعيل
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    window.viewSubmissionDetails = function (academicId) {
+      const record = submissionsCache[academicId];
+      if (!record) return;
+
+      document.getElementById("detail-student-name").textContent = record.studentName;
+      document.getElementById("detail-student-meta").textContent = `ID: ${record.academicId} | Model #${record.modelId} | Score: ${record.score}/5 | ${record.status}`;
+
+      const body = document.getElementById("detail-answers-body");
+      body.innerHTML = (record.breakdown || []).map((item) => `
+        <div class="p-3.5 rounded-xl border ${item.correct ? "bg-emerald-50/60 border-emerald-200" : "bg-red-50/60 border-red-200"}">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-bold text-xs uppercase text-slate-700">${escapeHTML(item.section)}</span>
+            <span class="text-xs font-bold ${item.correct ? "text-emerald-700" : "text-red-700"}">
+              ${item.correct ? "+0.5 Mark (Correct)" : "0.0 Mark (Incorrect)"}
+            </span>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">${escapeHTML(item.prompt)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+            <div class="bg-white p-2 rounded border border-slate-200">
+              <span class="text-slate-400 block">Student Answer:</span>
+              <span class="font-bold text-slate-900">${escapeHTML(item.student || "(Empty)")}</span>
+            </div>
+            <div class="bg-white p-2 rounded border border-slate-200">
+              <span class="text-slate-400 block">Model Answer:</span>
+              <span class="font-bold text-emerald-700">${escapeHTML(item.expected)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("submission-details-modal").classList.remove("hidden");
+    };
+
+    window.closeDetailsModal = function () {
+      document.getElementById("submission-details-modal").classList.add("hidden");
+    };
+
+    window.exportCSV = function () {
+      const list = Object.values(submissionsCache);
+      if (list.length === 0) {
+        showToast("لا توجد درجات لتصديرها حالياً.", "error");
+        return;
+      }
+
+      const headers = ["Academic ID", "Student Name", "Assigned Model", "Score (out of 5)", "Submission Status & Exit Reason", "Timestamp"];
+      const rows = list.map((s) => [
+        `"${s.academicId}"`,
+        `"${String(s.studentName).replace(/"/g, '""')}"`,
+        `"Model #${s.modelId}"`,
+        s.score,
+        `"${String(s.status).replace(/"/g, '""')}"`,
+        `"${s.submittedAt}"`
+      ]);
+
+      // UTF-8 BOM so Excel opens Arabic names properly
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Intro_to_IoT_Quiz_Grades_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+  </script>
+</body>
+</html>
