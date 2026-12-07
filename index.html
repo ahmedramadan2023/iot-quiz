@@ -177,7 +177,7 @@
               النظام يعمل بحماية صفرية (0 محاولات خروج) — أي محاولة لتبديل التطبيق، فتح صفحة أخرى، سحب شريط الإشعارات، تقسيم الشاشة، أو قفل شاشة الموبايل ستؤدي لإغلاق الاختبار وتسليمه تلقائياً فوراً.
             </p>
             <ul class="list-disc list-inside space-y-1 text-xs text-red-900/90 pr-1 pt-1 border-t border-red-200">
-              <li>مدة الاختبار <strong>8 دقائق</strong> فقط ويُغلق تلقائياً عند انتهاء الوقت.</li>
+              <li>مدة الاختبار <strong>5 دقائق</strong> فقط ويُغلق تلقائياً عند انتهاء الوقت.</li>
               <li>تم تعطيل زر الرجوع (Back) والسحب للتحديث والنسخ واللصق طوال فترة الاختبار.</li>
               <li>يُسمح بمحاولة واحدة فقط لكل رقم أكاديمي.</li>
             </ul>
@@ -237,13 +237,13 @@
             <span class="text-xs text-red-700 font-extrabold">حماية صفرية (0 محاولات)</span>
           </div>
 
-          <!-- Countdown Timer (8 Minutes) -->
+          <!-- Countdown Timer (5 Minutes) -->
           <div id="timer-box" class="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-xl font-mono text-lg font-bold shadow-sm">
             <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 16 14" />
             </svg>
-            <span id="exam-timer">08:00</span>
+            <span id="exam-timer">05:00</span>
           </div>
         </div>
       </div>
@@ -700,16 +700,38 @@
         submissionsCache = {};
       }
 
-      // 12 Parallel Models Bank (Supporting Full & Short/Abbreviated Answers)
+      // 12 Parallel Models Bank with Semantic Dependency Tags (requires / exposes)
+      // Ensures NO question or code block leaks the answer to any other question in the exam
       const RAW_MODELS_DATA = [
         {
           id: 1,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 1000 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["17", "17cm", "17.0"] },
-            { prompt: "2) State the analogWrite() value for 50% LED brightness on Arduino Uno:", answers: ["128", "127", "127.5"] },
-            { prompt: "3) LM35 outputs 250 mV (0.25 V). What is the temperature in Celsius?", answers: ["25", "25c", "25.0"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 1000 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["17", "17cm", "17.0"],
+              topic: "us_calc_1000",
+              requires: ["ans_us_17"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) State the analogWrite() value for 50% LED brightness on Arduino Uno:",
+              answers: ["128", "127", "127.5"],
+              topic: "pwm_val_50",
+              requires: ["val_pwm_50"],
+              exposes: ["fn_analogWrite"]
+            },
+            {
+              prompt: "3) LM35 outputs 250 mV (0.25 V). What is the temperature in Celsius?",
+              answers: ["25", "25c", "25.0"],
+              topic: "lm35_250mv",
+              requires: ["ans_lm35_25"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m1",
+            requires: ["fn_lcd_begin", "fn_analogWrite", "fn_digitalWrite"],
+            exposes: ["lib_LiquidCrystal", "fn_pinMode", "const_OUTPUT", "fn_analogRead", "val_adc_1024", "val_lm35_100", "val_pwm_50", "const_HIGH"],
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -733,30 +755,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) Is Arduino classified as a Microcontroller (MCU) or Single-Board Computer (SBC)?", answers: ["microcontroller", "mcu", "micro-controller"] },
-            { prompt: "2) Which RPi.GPIO mode uses physical header pin numbers (1 to 40)?", answers: ["gpio.board", "board"] }
+            {
+              prompt: "1) Is Arduino classified as a Microcontroller (MCU) or Single-Board Computer (SBC)?",
+              answers: ["microcontroller", "mcu", "micro-controller"],
+              topic: "rpi_arch_mcu",
+              requires: ["ans_mcu"],
+              exposes: []
+            },
+            {
+              prompt: "2) Which RPi.GPIO mode uses physical header pin numbers (1 to 40)?",
+              answers: ["gpio.board", "board"],
+              topic: "rpi_mode_board",
+              requires: ["mode_board"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the error to control GPIO 17 (Physical Pin 11) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BOARD)\nGPIO.setup(17, GPIO.OUT)\nGPIO.output(17, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(11,gpio.out)", "gpio.bcm", "bcm", "11"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(11,gpio.out)", "gpio.bcm", "bcm", "11"],
+              topic: "rpi_debug_board_vs_bcm",
+              requires: ["mode_bcm"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to turn ON an LED using gpiozero:",
               code: "from gpiozero import LED\nled = LED(17)\n# Turn ON LED:",
-              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"]
+              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"],
+              topic: "gpiozero_on",
+              requires: ["fn_led_on"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 2,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 2000 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["34", "34cm", "34.0"] },
-            { prompt: "2) State the analogWrite() value for 25% LED brightness on Arduino Uno:", answers: ["64", "63", "63.75"] },
-            { prompt: "3) LM35 outputs 320 mV (0.32 V). What is the temperature in Celsius?", answers: ["32", "32c", "32.0"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 2000 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["34", "34cm", "34.0"],
+              topic: "us_calc_2000",
+              requires: ["ans_us_34"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) State the analogWrite() value for 25% LED brightness on Arduino Uno:",
+              answers: ["64", "63", "63.75"],
+              topic: "pwm_val_25",
+              requires: ["val_pwm_25"],
+              exposes: ["fn_analogWrite"]
+            },
+            {
+              prompt: "3) LM35 outputs 320 mV (0.32 V). What is the temperature in Celsius?",
+              answers: ["32", "32c", "32.0"],
+              topic: "lm35_320mv",
+              requires: ["ans_lm35_32"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m2",
+            requires: ["fn_pinMode", "fn_analogRead", "fn_lcd_setCursor"],
+            exposes: ["lib_LiquidCrystal", "fn_lcd_begin", "const_OUTPUT", "val_adc_1024", "val_lm35_100", "fn_lcd_print"],
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -777,30 +838,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) Is Raspberry Pi classified as a Microcontroller (MCU) or Single-Board Computer (SBC)?", answers: ["sbc", "single-boardcomputer", "singleboardcomputer", "microprocessor", "mpu", "computer"] },
-            { prompt: "2) Which RPi.GPIO mode uses Broadcom chip GPIO channel numbers?", answers: ["gpio.bcm", "bcm"] }
+            {
+              prompt: "1) Is Raspberry Pi classified as a Microcontroller (MCU) or Single-Board Computer (SBC)?",
+              answers: ["sbc", "single-boardcomputer", "singleboardcomputer", "microprocessor", "mpu", "computer"],
+              topic: "rpi_arch_sbc",
+              requires: ["ans_sbc"],
+              exposes: []
+            },
+            {
+              prompt: "2) Which RPi.GPIO mode uses Broadcom chip GPIO channel numbers?",
+              answers: ["gpio.bcm", "bcm"],
+              topic: "rpi_mode_bcm",
+              requires: ["mode_bcm"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the error to control Physical Pin 13 (GPIO 27) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(13, GPIO.OUT)\nGPIO.output(13, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.board)", "gpio.setup(27,gpio.out)", "gpio.board", "board", "27"]
+              answers: ["gpio.setmode(gpio.board)", "gpio.setup(27,gpio.out)", "gpio.board", "board", "27"],
+              topic: "rpi_debug_bcm_vs_board",
+              requires: ["mode_board"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to turn OFF an LED using gpiozero:",
               code: "from gpiozero import LED\nled = LED(27)\n# Turn OFF LED:",
-              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"]
+              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"],
+              topic: "gpiozero_off",
+              requires: ["fn_led_off"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 3,
           q1a: [
-            { prompt: "1) How many microseconds (us) must the HC-SR04 Trig pin stay HIGH to trigger a measurement?", answers: ["10", "10us"] },
-            { prompt: "2) State the analogWrite() value for 100% duty cycle (full brightness) on Arduino Uno:", answers: ["255"] },
-            { prompt: "3) LM35 measures 40 C. What is its output voltage in millivolts (mV)?", answers: ["400", "400mv"] }
+            {
+              prompt: "1) How many microseconds (us) must the HC-SR04 Trig pin stay HIGH to trigger a measurement?",
+              answers: ["10", "10us"],
+              topic: "us_trig_time",
+              requires: ["val_trig_10us"],
+              exposes: []
+            },
+            {
+              prompt: "2) State the analogWrite() value for 100% duty cycle (full brightness) on Arduino Uno:",
+              answers: ["255"],
+              topic: "pwm_val_100",
+              requires: ["val_pwm_100"],
+              exposes: ["fn_analogWrite"]
+            },
+            {
+              prompt: "3) LM35 measures 40 C. What is its output voltage in millivolts (mV)?",
+              answers: ["400", "400mv"],
+              topic: "lm35_40c",
+              requires: ["ans_lm35_400mv"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m3",
+            requires: ["const_INPUT", "fn_pulseIn", "val_us_div2"],
+            exposes: ["fn_pinMode", "const_OUTPUT", "fn_digitalWrite", "const_HIGH", "fn_delayMicroseconds", "val_trig_10us", "const_LOW", "val_sound_0034"],
             lines: [
               "const int trigPin = 9;",
               "const int echoPin = 10;",
@@ -823,30 +923,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) Which board requires a full Operating System (such as Linux) to run: Arduino or Raspberry Pi?", answers: ["raspberrypi", "rpi", "raspberry", "pi"] },
-            { prompt: "2) What is the default pin numbering mode used by gpiozero (BCM or BOARD)?", answers: ["bcm", "gpio.bcm"] }
+            {
+              prompt: "1) Which board requires a full Operating System (such as Linux) to run: Arduino or Raspberry Pi?",
+              answers: ["raspberrypi", "rpi", "raspberry", "pi"],
+              topic: "rpi_os_linux",
+              requires: ["ans_rpi"],
+              exposes: []
+            },
+            {
+              prompt: "2) What is the default pin numbering mode used by gpiozero (BCM or BOARD)?",
+              answers: ["bcm", "gpio.bcm"],
+              topic: "gpiozero_default_bcm",
+              requires: ["mode_bcm"],
+              exposes: ["lib_gpiozero"]
+            }
           ],
           q2b: [
             {
               label: "1) Fix the logical order error in this RPi.GPIO snippet (what must be called first?):",
               code: "import RPi.GPIO as GPIO\nGPIO.setup(18, GPIO.OUT)\nGPIO.setmode(GPIO.BCM)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setmode", "setmode"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setmode", "setmode"],
+              topic: "rpi_debug_order",
+              requires: ["fn_gpio_setmode"],
+              exposes: ["const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to make an LED blink automatically using gpiozero:",
               code: "from gpiozero import LED\nled = LED(18)\n# Blink LED:",
-              answers: ["led.blink()", "led.blink", "blink()", "blink"]
+              answers: ["led.blink()", "led.blink", "blink()", "blink"],
+              topic: "gpiozero_blink",
+              requires: ["fn_led_blink"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 4,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 1500 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["25.5", "25.5cm"] },
-            { prompt: "2) What is the resolution (number of discrete levels) of the Arduino Uno 10-bit ADC?", answers: ["1024", "10bit", "10-bit"] },
-            { prompt: "3) What is the scale factor of LM35 in mV per degree Celsius?", answers: ["10", "10mv", "10mv/c"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 1500 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["25.5", "25.5cm"],
+              topic: "us_calc_1500",
+              requires: ["ans_us_25_5"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) What is the resolution (number of discrete levels) of the Arduino Uno 10-bit ADC?",
+              answers: ["1024", "10bit", "10-bit"],
+              topic: "adc_res_1024",
+              requires: ["val_adc_1024"],
+              exposes: []
+            },
+            {
+              prompt: "3) What is the scale factor of LM35 in mV per degree Celsius?",
+              answers: ["10", "10mv", "10mv/c"],
+              topic: "lm35_scale",
+              requires: ["ans_lm35_scale"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m4",
+            requires: ["lib_LiquidCrystal", "fn_lcd_print", "fn_analogWrite"],
+            exposes: ["fn_lcd_begin"],
             lines: [
               "#include <{{B0}}.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -865,30 +1004,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) Which board is better suited for strict real-time hardware control without OS jitter: Arduino or Raspberry Pi?", answers: ["arduino", "arduinouno", "uno"] },
-            { prompt: "2) Which RPi.GPIO function resets used GPIO pins back to a safe default state at program exit?", answers: ["gpio.cleanup()", "gpio.cleanup", "cleanup()", "cleanup"] }
+            {
+              prompt: "1) Which board is better suited for strict real-time hardware control without OS jitter: Arduino or Raspberry Pi?",
+              answers: ["arduino", "arduinouno", "uno"],
+              topic: "rpi_realtime_arduino",
+              requires: ["ans_arduino"],
+              exposes: []
+            },
+            {
+              prompt: "2) Which RPi.GPIO function resets used GPIO pins back to a safe default state at program exit?",
+              answers: ["gpio.cleanup()", "gpio.cleanup", "cleanup()", "cleanup"],
+              topic: "rpi_fn_cleanup",
+              requires: ["fn_gpio_cleanup"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the error to control GPIO 22 (Physical Pin 15) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BOARD)\nGPIO.setup(22, GPIO.OUT)\nGPIO.output(22, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(15,gpio.out)", "gpio.bcm", "bcm", "15"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(15,gpio.out)", "gpio.bcm", "bcm", "15"],
+              topic: "rpi_debug_board_vs_bcm",
+              requires: ["mode_bcm"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the missing library name in the import statement:",
               code: "from ________ import LED\nled = LED(22)\nled.on()",
-              answers: ["gpiozero"]
+              answers: ["gpiozero"],
+              topic: "gpiozero_import",
+              requires: ["lib_gpiozero"],
+              exposes: ["fn_led_on"]
             }
           ]
         },
         {
           id: 5,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 500 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["8.5", "8.5cm"] },
-            { prompt: "2) Does Arduino Uno digital pin 4 support hardware PWM (Yes or No)?", answers: ["no", "n", "false"] },
-            { prompt: "3) LM35 outputs 180 mV (0.18 V). What is the temperature in Celsius?", answers: ["18", "18c", "18.0"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 500 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["8.5", "8.5cm"],
+              topic: "us_calc_500",
+              requires: ["ans_us_8_5"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) Does Arduino Uno digital pin 4 support hardware PWM (Yes or No)?",
+              answers: ["no", "n", "false"],
+              topic: "pwm_pin_4",
+              requires: ["ans_pwm_pin4"],
+              exposes: []
+            },
+            {
+              prompt: "3) LM35 outputs 180 mV (0.18 V). What is the temperature in Celsius?",
+              answers: ["18", "18c", "18.0"],
+              topic: "lm35_180mv",
+              requires: ["ans_lm35_18"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m5",
+            requires: ["fn_analogRead", "fn_lcd_clear", "fn_analogWrite"],
+            exposes: ["lib_LiquidCrystal", "fn_lcd_begin", "fn_pinMode", "const_OUTPUT", "val_pwm_25"],
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -909,30 +1087,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) Does Raspberry Pi have built-in Analog Input pins like Arduino A0-A5 (Yes or No)?", answers: ["no", "n", "false"] },
-            { prompt: "2) What does GPIO stand for?", answers: ["generalpurposeinputoutput", "general-purposeinput/output", "generalpurposeinput/output", "generalpurposeio"] }
+            {
+              prompt: "1) Does Raspberry Pi have built-in Analog Input pins like Arduino A0-A5 (Yes or No)?",
+              answers: ["no", "n", "false"],
+              topic: "rpi_no_adc",
+              requires: ["ans_no"],
+              exposes: []
+            },
+            {
+              prompt: "2) What does GPIO stand for?",
+              answers: ["generalpurposeinputoutput", "general-purposeinput/output", "generalpurposeinput/output", "generalpurposeio"],
+              topic: "rpi_gpio_acronym",
+              requires: ["ans_gpio_acronym"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the pin direction error so pin 23 can drive an LED — write the corrected line or constant:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(23, GPIO.IN)\nGPIO.output(23, GPIO.HIGH)",
-              answers: ["gpio.setup(23,gpio.out)", "gpio.out", "out"]
+              answers: ["gpio.setup(23,gpio.out)", "gpio.out", "out"],
+              topic: "rpi_debug_dir",
+              requires: ["const_gpio_out"],
+              exposes: ["fn_gpio_setmode", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to toggle (invert) the LED state using gpiozero:",
               code: "from gpiozero import LED\nled = LED(23)\n# Toggle LED:",
-              answers: ["led.toggle()", "led.toggle", "toggle()", "toggle"]
+              answers: ["led.toggle()", "led.toggle", "toggle()", "toggle"],
+              topic: "gpiozero_toggle",
+              requires: ["fn_led_toggle"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 6,
           q1a: [
-            { prompt: "1) An object is 17 cm away from an HC-SR04 sensor. What is the Echo pulse duration in us?", answers: ["1000", "1000us"] },
-            { prompt: "2) State the analogWrite() value for 0% duty cycle (OFF) on Arduino Uno:", answers: ["0"] },
-            { prompt: "3) How many total character cells are on a 16x2 LCD?", answers: ["32"] }
+            {
+              prompt: "1) An object is 17 cm away from an HC-SR04 sensor. What is the Echo pulse duration in us?",
+              answers: ["1000", "1000us"],
+              topic: "us_rev_17",
+              requires: ["ans_us_1000"],
+              exposes: []
+            },
+            {
+              prompt: "2) State the analogWrite() value for 0% duty cycle (OFF) on Arduino Uno:",
+              answers: ["0"],
+              topic: "pwm_val_0",
+              requires: ["val_pwm_0"],
+              exposes: ["fn_analogWrite"]
+            },
+            {
+              prompt: "3) How many total character cells are on a 16x2 LCD?",
+              answers: ["32"],
+              topic: "lcd_cells_32",
+              requires: ["ans_lcd_32"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m6",
+            requires: ["const_OUTPUT", "const_LOW", "fn_analogWrite"],
+            exposes: ["fn_pinMode", "fn_digitalWrite", "val_pwm_100"],
             lines: [
               "const int buzzerPin = 7;",
               "const int ledPin = 5;",
@@ -952,30 +1169,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) If an LED is on Physical Pin 7 (GPIO 4), what pin number is passed to GPIO.setup() in GPIO.BCM mode?", answers: ["4"] },
-            { prompt: "2) Which library offers a simpler, higher-level object-oriented API on Raspberry Pi: RPi.GPIO or gpiozero?", answers: ["gpiozero"] }
+            {
+              prompt: "1) If an LED is on Physical Pin 7 (GPIO 4), what pin number is passed to GPIO.setup() in GPIO.BCM mode?",
+              answers: ["4"],
+              topic: "rpi_pin_map_4",
+              requires: ["ans_pin_4"],
+              exposes: ["mode_bcm"]
+            },
+            {
+              prompt: "2) Which library offers a simpler, higher-level object-oriented API on Raspberry Pi: RPi.GPIO or gpiozero?",
+              answers: ["gpiozero"],
+              topic: "rpi_api_gpiozero",
+              requires: ["lib_gpiozero"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the invalid constant in GPIO.output() to turn OFF GPIO 4:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(4, GPIO.OUT)\nGPIO.output(4, GPIO.OFF)",
-              answers: ["gpio.output(4,gpio.low)", "gpio.output(4,0)", "gpio.low", "low", "0", "false"]
+              answers: ["gpio.output(4,gpio.low)", "gpio.output(4,0)", "gpio.low", "low", "0", "false"],
+              topic: "rpi_debug_low",
+              requires: ["const_gpio_low"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to turn ON an LED on GPIO 4 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(4)\n# Turn ON LED:",
-              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"]
+              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"],
+              topic: "gpiozero_on",
+              requires: ["fn_led_on"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 7,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 3000 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["51", "51cm", "51.0"] },
-            { prompt: "2) Does Arduino Uno digital pin 9 support PWM (Yes or No)?", answers: ["yes", "y", "true"] },
-            { prompt: "3) LM35 outputs 0.45 V. What is the temperature in Celsius?", answers: ["45", "45c", "45.0"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 3000 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["51", "51cm", "51.0"],
+              topic: "us_calc_3000",
+              requires: ["ans_us_51"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) Does Arduino Uno digital pin 9 support PWM (Yes or No)?",
+              answers: ["yes", "y", "true"],
+              topic: "pwm_pin_9",
+              requires: ["ans_pwm_pin9"],
+              exposes: []
+            },
+            {
+              prompt: "3) LM35 outputs 0.45 V. What is the temperature in Celsius?",
+              answers: ["45", "45c", "45.0"],
+              topic: "lm35_045v",
+              requires: ["ans_lm35_45"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m7",
+            requires: ["fn_lcd_begin", "val_vref_5", "val_pwm_50"],
+            exposes: ["lib_LiquidCrystal", "fn_pinMode", "const_OUTPUT", "fn_analogRead", "val_adc_1024", "val_lm35_100", "fn_analogWrite"],
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -997,30 +1253,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) Which board consumes much less power and is ideal for battery-powered sensor nodes: Arduino or Raspberry Pi?", answers: ["arduino", "arduinouno", "uno"] },
-            { prompt: "2) How many GPIO header pins are on a modern Raspberry Pi (e.g., Pi 3 / Pi 4 / Pi 5)?", answers: ["40"] }
+            {
+              prompt: "1) Which board consumes much less power and is ideal for battery-powered sensor nodes: Arduino or Raspberry Pi?",
+              answers: ["arduino", "arduinouno", "uno"],
+              topic: "rpi_power_arduino",
+              requires: ["ans_arduino"],
+              exposes: []
+            },
+            {
+              prompt: "2) How many GPIO header pins are on a modern Raspberry Pi (e.g., Pi 3 / Pi 4 / Pi 5)?",
+              answers: ["40"],
+              topic: "rpi_header_40",
+              requires: ["ans_40_pins"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the error to control Physical Pin 12 (GPIO 18) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(12, GPIO.OUT)\nGPIO.output(12, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.board)", "gpio.setup(18,gpio.out)", "gpio.board", "board", "18"]
+              answers: ["gpio.setmode(gpio.board)", "gpio.setup(18,gpio.out)", "gpio.board", "board", "18"],
+              topic: "rpi_debug_bcm_vs_board",
+              requires: ["mode_board"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to turn OFF an LED on GPIO 18 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(18)\n# Turn OFF LED:",
-              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"]
+              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"],
+              topic: "gpiozero_off",
+              requires: ["fn_led_off"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 8,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 400 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["6.8", "6.8cm"] },
-            { prompt: "2) Which Arduino function generates a PWM signal on PWM-capable pins?", answers: ["analogwrite", "analogwrite()"] },
-            { prompt: "3) LM35 outputs 100 mV (0.1 V). What is the temperature in Celsius?", answers: ["10", "10c", "10.0"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 400 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["6.8", "6.8cm"],
+              topic: "us_calc_400",
+              requires: ["ans_us_6_8"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) Which Arduino function generates a PWM signal on PWM-capable pins?",
+              answers: ["analogwrite", "analogwrite()"],
+              topic: "pwm_fn_name",
+              requires: ["fn_analogWrite"],
+              exposes: []
+            },
+            {
+              prompt: "3) LM35 outputs 100 mV (0.1 V). What is the temperature in Celsius?",
+              answers: ["10", "10c", "10.0"],
+              topic: "lm35_100mv",
+              requires: ["ans_lm35_10"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m8",
+            requires: ["fn_lcd_setCursor", "fn_lcd_print", "const_HIGH"],
+            exposes: ["lib_LiquidCrystal", "fn_lcd_begin", "fn_pinMode", "const_OUTPUT", "fn_digitalWrite"],
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -1041,30 +1336,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) What is the primary programming language used with RPi.GPIO and gpiozero on Raspberry Pi?", answers: ["python", "py", "python3"] },
-            { prompt: "2) What does BCM stand for in GPIO.BCM?", answers: ["broadcom", "broadcomsocchannel", "broadcomchip"] }
+            {
+              prompt: "1) What is the primary programming language used with RPi.GPIO and gpiozero on Raspberry Pi?",
+              answers: ["python", "py", "python3"],
+              topic: "rpi_lang_python",
+              requires: ["ans_python"],
+              exposes: ["lib_gpiozero"]
+            },
+            {
+              prompt: "2) What does BCM stand for in GPIO.BCM?",
+              answers: ["broadcom", "broadcomsocchannel", "broadcomchip"],
+              topic: "rpi_bcm_acronym",
+              requires: ["ans_bcm_acronym"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the error to control GPIO 24 (Physical Pin 18) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BOARD)\nGPIO.setup(24, GPIO.OUT)\nGPIO.output(24, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(18,gpio.out)", "gpio.bcm", "bcm", "18"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(18,gpio.out)", "gpio.bcm", "bcm", "18"],
+              topic: "rpi_debug_board_vs_bcm",
+              requires: ["mode_bcm"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to blink an LED on GPIO 24 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(24)\n# Blink LED:",
-              answers: ["led.blink()", "led.blink", "blink()", "blink"]
+              answers: ["led.blink()", "led.blink", "blink()", "blink"],
+              topic: "gpiozero_blink",
+              requires: ["fn_led_blink"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 9,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 2500 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["42.5", "42.5cm"] },
-            { prompt: "2) Does Arduino Uno digital pin 7 support PWM (Yes or No)?", answers: ["no", "n", "false"] },
-            { prompt: "3) LM35 measures 28 C. What is its output voltage in Volts (V)?", answers: ["0.28", "0.28v", ".28"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 2500 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["42.5", "42.5cm"],
+              topic: "us_calc_2500",
+              requires: ["ans_us_42_5"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) Does Arduino Uno digital pin 7 support PWM (Yes or No)?",
+              answers: ["no", "n", "false"],
+              topic: "pwm_pin_7",
+              requires: ["ans_pwm_pin7"],
+              exposes: []
+            },
+            {
+              prompt: "3) LM35 measures 28 C. What is its output voltage in Volts (V)?",
+              answers: ["0.28", "0.28v", ".28"],
+              topic: "lm35_28c",
+              requires: ["ans_lm35_028v"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m9",
+            requires: ["const_OUTPUT", "fn_delayMicroseconds", "val_sound_0034"],
+            exposes: ["fn_pinMode", "const_INPUT", "fn_digitalWrite", "const_HIGH", "val_trig_10us", "const_LOW", "fn_pulseIn"],
             lines: [
               "const int trig = 6;",
               "const int echo = 7;",
@@ -1087,30 +1421,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) Which board has built-in analog-to-digital converters (ADC) on pins A0-A5: Arduino Uno or Raspberry Pi?", answers: ["arduino", "arduinouno", "uno"] },
-            { prompt: "2) In RPi.GPIO, which mode numbers pins sequentially from 1 to 40 based on physical location?", answers: ["gpio.board", "board"] }
+            {
+              prompt: "1) Which board has built-in analog-to-digital converters (ADC) on pins A0-A5: Arduino Uno or Raspberry Pi?",
+              answers: ["arduino", "arduinouno", "uno"],
+              topic: "rpi_has_adc",
+              requires: ["ans_arduino"],
+              exposes: []
+            },
+            {
+              prompt: "2) In RPi.GPIO, which mode numbers pins sequentially from 1 to 40 based on physical location?",
+              answers: ["gpio.board", "board"],
+              topic: "rpi_mode_board",
+              requires: ["mode_board"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the invalid mode constant in GPIO.setup() on line 2:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(25, GPIO.OUTPUT)\nGPIO.output(25, GPIO.HIGH)",
-              answers: ["gpio.setup(25,gpio.out)", "gpio.out", "out"]
+              answers: ["gpio.setup(25,gpio.out)", "gpio.out", "out"],
+              topic: "rpi_debug_out_const",
+              requires: ["const_gpio_out"],
+              exposes: ["fn_gpio_setmode", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to turn ON an LED on GPIO 25 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(25)\n# Turn ON LED:",
-              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"]
+              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"],
+              topic: "gpiozero_on",
+              requires: ["fn_led_on"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 10,
           q1a: [
-            { prompt: "1) Which Arduino function measures the duration of the HIGH pulse on the Ultrasonic Echo pin?", answers: ["pulsein", "pulsein()"] },
-            { prompt: "2) If analogRead(A0) returns 512 on a 5V Arduino Uno, what is the input voltage in Volts (V)?", answers: ["2.5", "2.5v"] },
-            { prompt: "3) What does PWM stand for?", answers: ["pulsewidthmodulation", "pulse-widthmodulation"] }
+            {
+              prompt: "1) Which Arduino function measures the duration of the HIGH pulse on the Ultrasonic Echo pin?",
+              answers: ["pulsein", "pulsein()"],
+              topic: "us_fn_pulsein",
+              requires: ["fn_pulseIn"],
+              exposes: []
+            },
+            {
+              prompt: "2) If analogRead(A0) returns 512 on a 5V Arduino Uno, what is the input voltage in Volts (V)?",
+              answers: ["2.5", "2.5v"],
+              topic: "adc_volt_512",
+              requires: ["ans_adc_2_5"],
+              exposes: ["fn_analogRead"]
+            },
+            {
+              prompt: "3) What does PWM stand for?",
+              answers: ["pulsewidthmodulation", "pulse-widthmodulation"],
+              topic: "pwm_acronym",
+              requires: ["ans_pwm_acronym"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m10",
+            requires: ["val_lm35_100", "fn_analogWrite", "fn_delay"],
+            exposes: ["lib_LiquidCrystal", "fn_lcd_begin", "fn_pinMode", "const_OUTPUT", "fn_analogRead", "val_adc_1024", "val_pwm_50"],
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -1131,30 +1504,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) Can Raspberry Pi run multiple applications simultaneously (multitasking) via an OS (Yes or No)?", answers: ["yes", "y", "true"] },
-            { prompt: "2) In gpiozero, does LED(17) refer to BCM or BOARD pin numbering?", answers: ["bcm", "gpio.bcm"] }
+            {
+              prompt: "1) Can Raspberry Pi run multiple applications simultaneously (multitasking) via an OS (Yes or No)?",
+              answers: ["yes", "y", "true"],
+              topic: "rpi_multitasking",
+              requires: ["ans_yes"],
+              exposes: []
+            },
+            {
+              prompt: "2) In gpiozero, does LED(17) refer to BCM or BOARD pin numbering?",
+              answers: ["bcm", "gpio.bcm"],
+              topic: "gpiozero_default_bcm",
+              requires: ["mode_bcm"],
+              exposes: ["lib_gpiozero"]
+            }
           ],
           q2b: [
             {
               label: "1) Fix the error to control GPIO 5 (Physical Pin 29) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BOARD)\nGPIO.setup(5, GPIO.OUT)\nGPIO.output(5, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(29,gpio.out)", "gpio.bcm", "bcm", "29"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(29,gpio.out)", "gpio.bcm", "bcm", "29"],
+              topic: "rpi_debug_board_vs_bcm",
+              requires: ["mode_bcm"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to turn OFF an LED on GPIO 5 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(5)\n# Turn OFF LED:",
-              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"]
+              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"],
+              topic: "gpiozero_off",
+              requires: ["fn_led_off"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 11,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 800 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["13.6", "13.6cm"] },
-            { prompt: "2) Does Arduino Uno digital pin 6 support PWM (Yes or No)?", answers: ["yes", "y", "true"] },
-            { prompt: "3) LM35 outputs 300 mV (0.3 V). What is the temperature in Celsius?", answers: ["30", "30c", "30.0"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 800 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["13.6", "13.6cm"],
+              topic: "us_calc_800",
+              requires: ["ans_us_13_6"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) Does Arduino Uno digital pin 6 support PWM (Yes or No)?",
+              answers: ["yes", "y", "true"],
+              topic: "pwm_pin_6",
+              requires: ["ans_pwm_pin6"],
+              exposes: []
+            },
+            {
+              prompt: "3) LM35 outputs 300 mV (0.3 V). What is the temperature in Celsius?",
+              answers: ["30", "30c", "30.0"],
+              topic: "lm35_300mv",
+              requires: ["ans_lm35_30"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m11",
+            requires: ["const_OUTPUT", "fn_lcd_setCursor", "const_LOW"],
+            exposes: ["lib_LiquidCrystal", "fn_lcd_begin", "fn_pinMode", "fn_lcd_print", "fn_digitalWrite"],
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -1175,30 +1587,69 @@
             ]
           },
           q2a: [
-            { prompt: "1) What is the logic HIGH voltage level of Raspberry Pi GPIO pins (3.3V or 5V)?", answers: ["3.3v", "3.3"] },
-            { prompt: "2) Which RPi.GPIO mode corresponds directly to the Broadcom chip GPIO labels (e.g., GPIO17, GPIO27)?", answers: ["gpio.bcm", "bcm"] }
+            {
+              prompt: "1) What is the logic HIGH voltage level of Raspberry Pi GPIO pins (3.3V or 5V)?",
+              answers: ["3.3v", "3.3"],
+              topic: "rpi_voltage_3v3",
+              requires: ["ans_3v3"],
+              exposes: []
+            },
+            {
+              prompt: "2) Which RPi.GPIO mode corresponds directly to the Broadcom chip GPIO labels (e.g., GPIO17, GPIO27)?",
+              answers: ["gpio.bcm", "bcm"],
+              topic: "rpi_mode_bcm",
+              requires: ["mode_bcm"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the wrong function name used to write HIGH to GPIO 6 on line 3:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(6, GPIO.OUT)\nGPIO.write(6, GPIO.HIGH)",
-              answers: ["gpio.output(6,gpio.high)", "gpio.output(6,1)", "gpio.output", "output"]
+              answers: ["gpio.output(6,gpio.high)", "gpio.output(6,1)", "gpio.output", "output"],
+              topic: "rpi_debug_write_fn",
+              requires: ["fn_gpio_output"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out"]
             },
             {
               label: "2) Complete the line to toggle an LED on GPIO 6 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(6)\n# Toggle LED:",
-              answers: ["led.toggle()", "led.toggle", "toggle()", "toggle"]
+              answers: ["led.toggle()", "led.toggle", "toggle()", "toggle"],
+              topic: "gpiozero_toggle",
+              requires: ["fn_led_toggle"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         },
         {
           id: 12,
           q1a: [
-            { prompt: "1) Ultrasonic sensor returns pulse duration = 1200 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["20.4", "20.4cm"] },
-            { prompt: "2) Does Arduino Uno digital pin 11 support PWM (Yes or No)?", answers: ["yes", "y", "true"] },
-            { prompt: "3) LM35 outputs 220 mV (0.22 V). What is the temperature in Celsius?", answers: ["22", "22c", "22.0"] }
+            {
+              prompt: "1) Ultrasonic sensor returns pulse duration = 1200 us. Calculate distance in cm (speed = 0.034 cm/us):",
+              answers: ["20.4", "20.4cm"],
+              topic: "us_calc_1200",
+              requires: ["ans_us_20_4"],
+              exposes: ["val_sound_0034"]
+            },
+            {
+              prompt: "2) Does Arduino Uno digital pin 11 support PWM (Yes or No)?",
+              answers: ["yes", "y", "true"],
+              topic: "pwm_pin_11",
+              requires: ["ans_pwm_pin11"],
+              exposes: []
+            },
+            {
+              prompt: "3) LM35 outputs 220 mV (0.22 V). What is the temperature in Celsius?",
+              answers: ["22", "22c", "22.0"],
+              topic: "lm35_220mv",
+              requires: ["ans_lm35_22"],
+              exposes: []
+            }
           ],
           q1b: {
+            topic: "code_m12",
+            requires: ["lib_LiquidCrystal", "fn_analogRead", "val_pwm_50"],
+            exposes: ["fn_lcd_begin", "fn_pinMode", "const_OUTPUT", "fn_analogWrite"],
             lines: [
               "#include <LiquidCrystal.h>",
               "{{B0}} lcd(12, 11, 5, 4, 3, 2);",
@@ -1218,19 +1669,37 @@
             ]
           },
           q2a: [
-            { prompt: "1) Which board boots directly into user firmware loop() without an Operating System: Arduino or Raspberry Pi?", answers: ["arduino", "arduinouno", "uno"] },
-            { prompt: "2) In RPi.GPIO, if you use Physical Pin 11, which setmode must be selected?", answers: ["gpio.board", "board"] }
+            {
+              prompt: "1) Which board boots directly into user firmware loop() without an Operating System: Arduino or Raspberry Pi?",
+              answers: ["arduino", "arduinouno", "uno"],
+              topic: "rpi_baremetal_arduino",
+              requires: ["ans_arduino"],
+              exposes: []
+            },
+            {
+              prompt: "2) In RPi.GPIO, if you use Physical Pin 11, which setmode must be selected?",
+              answers: ["gpio.board", "board"],
+              topic: "rpi_mode_board",
+              requires: ["mode_board"],
+              exposes: []
+            }
           ],
           q2b: [
             {
               label: "1) Fix the error to control Physical Pin 16 (GPIO 23) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(16, GPIO.OUT)\nGPIO.output(16, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.board)", "gpio.setup(23,gpio.out)", "gpio.board", "board", "23"]
+              answers: ["gpio.setmode(gpio.board)", "gpio.setup(23,gpio.out)", "gpio.board", "board", "23"],
+              topic: "rpi_debug_bcm_vs_board",
+              requires: ["mode_board"],
+              exposes: ["fn_gpio_setmode", "const_gpio_out", "fn_gpio_output"]
             },
             {
               label: "2) Complete the line to turn ON an LED on GPIO 23 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(23)\n# Turn ON LED:",
-              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"]
+              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"],
+              topic: "gpiozero_on",
+              requires: ["fn_led_on"],
+              exposes: ["lib_gpiozero"]
             }
           ]
         }
@@ -1245,7 +1714,7 @@
       }
 
       // ---------------------------------------------------------
-      // 2. TRUE RANDOM QUESTION MIX ACROSS ALL 12 MODELS
+      // 2. CONFLICT-FREE RANDOM QUESTION MIX ACROSS ALL 12 MODELS
       // ---------------------------------------------------------
       function getCryptoRandomInt(max, salt = 0) {
         if (max <= 1) return 0;
@@ -1274,19 +1743,74 @@
         return String(text || "").replace(/^\s*\d+\)\s*/, "").trim();
       }
 
+      function isSelectionConflictFree(selectedItems) {
+        const usedTopics = new Set();
+        const allRequired = new Set();
+        const allExposed = new Set();
+
+        for (const item of selectedItems) {
+          if (item.topic) {
+            if (usedTopics.has(item.topic)) return false;
+            usedTopics.add(item.topic);
+          }
+          for (const req of (item.requires || [])) {
+            // Prevent two questions in the same exam from asking for the exact same answer
+            if (allRequired.has(req)) return false;
+            allRequired.add(req);
+          }
+          for (const exp of (item.exposes || [])) {
+            allExposed.add(exp);
+          }
+        }
+
+        // Ensure NO question or code snippet leaks the answer to ANY other question
+        for (const req of allRequired) {
+          if (allExposed.has(req)) return false;
+        }
+        return true;
+      }
+
       function buildRandomizedExamMix(academicId) {
         const models = getDecryptedQuizModels();
         const mCount = models.length;
         const seedSalt = String(academicId || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
 
-        const iQ1A_0 = getCryptoRandomInt(mCount, seedSalt + 1);
-        const iQ1A_1 = getCryptoRandomInt(mCount, seedSalt + 2);
-        const iQ1A_2 = getCryptoRandomInt(mCount, seedSalt + 3);
-        const iQ1B   = getCryptoRandomInt(mCount, seedSalt + 4);
-        const iQ2A_0 = getCryptoRandomInt(mCount, seedSalt + 5);
-        const iQ2A_1 = getCryptoRandomInt(mCount, seedSalt + 6);
-        const iQ2B_0 = getCryptoRandomInt(mCount, seedSalt + 7);
-        const iQ2B_1 = getCryptoRandomInt(mCount, seedSalt + 8);
+        let chosen = null;
+
+        for (let attempt = 0; attempt < 300; attempt++) {
+          const step = attempt * 13;
+          const iQ1A_0 = getCryptoRandomInt(mCount, seedSalt + step + 1);
+          const iQ1A_1 = getCryptoRandomInt(mCount, seedSalt + step + 2);
+          const iQ1A_2 = getCryptoRandomInt(mCount, seedSalt + step + 3);
+          const iQ1B   = getCryptoRandomInt(mCount, seedSalt + step + 4);
+          const iQ2A_0 = getCryptoRandomInt(mCount, seedSalt + step + 5);
+          const iQ2A_1 = getCryptoRandomInt(mCount, seedSalt + step + 6);
+          const iQ2B_0 = getCryptoRandomInt(mCount, seedSalt + step + 7);
+          const iQ2B_1 = getCryptoRandomInt(mCount, seedSalt + step + 8);
+
+          const candidateItems = [
+            models[iQ1A_0].q1a[0],
+            models[iQ1A_1].q1a[1],
+            models[iQ1A_2].q1a[2],
+            models[iQ1B].q1b,
+            models[iQ2A_0].q2a[0],
+            models[iQ2A_1].q2a[1],
+            models[iQ2B_0].q2b[0],
+            models[iQ2B_1].q2b[1]
+          ];
+
+          if (isSelectionConflictFree(candidateItems)) {
+            chosen = { iQ1A_0, iQ1A_1, iQ1A_2, iQ1B, iQ2A_0, iQ2A_1, iQ2B_0, iQ2B_1 };
+            break;
+          }
+        }
+
+        // Guaranteed conflict-free fallback tuple
+        if (!chosen) {
+          chosen = { iQ1A_0: 0, iQ1A_1: 3, iQ1A_2: 0, iQ1B: 7, iQ2A_0: 0, iQ2A_1: 1, iQ2B_0: 4, iQ2B_1: 0 };
+        }
+
+        const { iQ1A_0, iQ1A_1, iQ1A_2, iQ1B, iQ2A_0, iQ2A_1, iQ2B_0, iQ2B_1 } = chosen;
 
         const rawQ1A = [
           { ...models[iQ1A_0].q1a[0], srcModel: models[iQ1A_0].id },
@@ -1330,7 +1854,7 @@
       // ---------------------------------------------------------
       // 3. ZERO-TOLERANCE ANTI-CHEATING LOCKDOWN ENGINE
       // ---------------------------------------------------------
-      const EXAM_DURATION_SECONDS = 8 * 60; // 8 Minutes
+      const EXAM_DURATION_SECONDS = 5 * 60; // 5 Minutes
 
       let examState = {
         active: false,
@@ -1506,7 +2030,7 @@
 
         const timerEl = document.getElementById("exam-timer");
         const timerBox = document.getElementById("timer-box");
-        timerEl.textContent = "08:00";
+        timerEl.textContent = "05:00";
         timerBox.classList.remove("bg-red-600", "timer-urgent");
         timerBox.classList.add("bg-slate-900");
 
@@ -1569,7 +2093,7 @@
 
           if (examState.timeLeftSeconds <= 0) {
             clearInterval(examState.timerInterval);
-            executeExamSubmit("انتهاء الوقت المحدد (8 دقائق)");
+            executeExamSubmit("انتهاء الوقت المحدد (5 دقائق)");
           }
         }, 1000);
       }
