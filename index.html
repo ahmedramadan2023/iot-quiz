@@ -177,7 +177,7 @@
               النظام يعمل بحماية صفرية (0 محاولات خروج) — أي محاولة لتبديل التطبيق، فتح صفحة أخرى، سحب شريط الإشعارات، تقسيم الشاشة، أو قفل شاشة الموبايل ستؤدي لإغلاق الاختبار وتسليمه تلقائياً فوراً.
             </p>
             <ul class="list-disc list-inside space-y-1 text-xs text-red-900/90 pr-1 pt-1 border-t border-red-200">
-              <li>مدة الاختبار <strong>10 دقائق</strong> فقط ويُغلق تلقائياً عند انتهاء الوقت.</li>
+              <li>مدة الاختبار <strong>8 دقائق</strong> فقط ويُغلق تلقائياً عند انتهاء الوقت.</li>
               <li>تم تعطيل زر الرجوع (Back) والسحب للتحديث والنسخ واللصق طوال فترة الاختبار.</li>
               <li>يُسمح بمحاولة واحدة فقط لكل رقم أكاديمي.</li>
             </ul>
@@ -237,13 +237,13 @@
             <span class="text-xs text-red-700 font-extrabold">حماية صفرية (0 محاولات)</span>
           </div>
 
-          <!-- Countdown Timer -->
+          <!-- Countdown Timer (8 Minutes) -->
           <div id="timer-box" class="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-xl font-mono text-lg font-bold shadow-sm">
             <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 16 14" />
             </svg>
-            <span id="exam-timer">10:00</span>
+            <span id="exam-timer">08:00</span>
           </div>
         </div>
       </div>
@@ -378,7 +378,7 @@
       <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
         <div>
           <h2 class="text-xl font-extrabold text-slate-900">لوحة تحكم <span class="font-en">Admin</span></h2>
-          <p class="text-xs sm:text-sm text-slate-500">كلية علوم الحاسب والذكاء الاصطناعي • متابعة الدرجات وتصدير كشف Excel</p>
+          <p class="text-xs sm:text-sm text-slate-500">كلية علوم الحاسب والذكاء الاصطناعي • متابعة الدرجات وإدارة الطلبة وتصدير كشف Excel</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
@@ -386,6 +386,12 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
             </svg>
             <span>تصدير الدرجات Excel (CSV)</span>
+          </button>
+          <button onclick="openDeleteAllModal()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span>حذف جميع الطلبة</span>
           </button>
           <button onclick="exitInstructorDashboard()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
             العودة لبوابة الطالب
@@ -491,7 +497,7 @@
         <h3 class="text-lg font-extrabold text-slate-900">دخول لوحة <span class="font-en">Admin</span></h3>
         <button onclick="closeInstructorModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
       </div>
-      <p class="text-xs text-slate-500">أدخل كلمة مرور Admin للوصول إلى سجل الدرجات وإعدادات المراقبة.</p>
+      <p class="text-xs text-slate-500">أدخل كلمة مرور Admin للوصول إلى سجل الدرجات وإدارة الطلبة.</p>
       <form id="instructor-pin-form" class="space-y-3">
         <input type="password" id="instructor-pin-input" placeholder="••••••••" autocomplete="off" required
           class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest outline-none focus:border-slate-800" dir="ltr" />
@@ -523,7 +529,28 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- APPLICATION LOGIC & FIREBASE INTEGRATION                  -->
+  <!-- OVERLAY 4: DELETE STUDENT / CLEAR ALL CONFIRMATION MODAL  -->
+  <!-- ========================================================= -->
+  <div id="delete-confirm-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white rounded-2xl p-6 text-center shadow-xl space-y-4">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <h3 id="delete-modal-title" class="text-lg font-extrabold text-slate-900">تأكيد الحذف</h3>
+      <p id="delete-modal-desc" class="text-sm text-slate-600"></p>
+      <div class="flex items-center gap-3 pt-2">
+        <button type="button" onclick="closeDeleteConfirmModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl transition">
+          إلغاء
+        </button>
+        <button type="button" onclick="executeConfirmedDelete()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition">
+          نعم، حذف نهائي
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ========================================================= -->
   <!-- APPLICATION LOGIC & ENCRYPTED QUESTION BANK (IIFE)        -->
   <!-- ========================================================= -->
@@ -673,15 +700,13 @@
         submissionsCache = {};
       }
 
-      // Encrypted 12 Parallel Models Bank (Questions & Answer Keys Encrypted in Memory)
-      const ENCRYPTED_QUIZ_BANK = "GgYAE3A4CAgVBiZ+d08JGgN6J2U2bX1pCxo8T2t3c2d8fWlpZ31/eXV2Vldnfm11f3F9aQ==";
-
+      // 12 Parallel Models Bank (Supporting Full & Short/Abbreviated Answers)
       const RAW_MODELS_DATA = [
         {
           id: 1,
           q1a: [
             { prompt: "1) Ultrasonic sensor returns pulse duration = 1000 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["17", "17cm", "17.0"] },
-            { prompt: "2) State the analogWrite() value for 50% LED brightness on Arduino Uno:", answers: ["128", "127"] },
+            { prompt: "2) State the analogWrite() value for 50% LED brightness on Arduino Uno:", answers: ["128", "127", "127.5"] },
             { prompt: "3) LM35 outputs 250 mV (0.25 V). What is the temperature in Celsius?", answers: ["25", "25c", "25.0"] }
           ],
           q1b: {
@@ -702,25 +727,25 @@
               "}"
             ],
             blanks: [
-              { answers: ["lcd.begin"] },
+              { answers: ["lcd.begin", "begin"] },
               { answers: ["analogWrite"] },
               { answers: ["digitalWrite"] }
             ]
           },
           q2a: [
-            { prompt: "1) Is Arduino classified as a Microcontroller (MCU) or Single-Board Computer (SBC)?", answers: ["microcontroller", "mcu"] },
+            { prompt: "1) Is Arduino classified as a Microcontroller (MCU) or Single-Board Computer (SBC)?", answers: ["microcontroller", "mcu", "micro-controller"] },
             { prompt: "2) Which RPi.GPIO mode uses physical header pin numbers (1 to 40)?", answers: ["gpio.board", "board"] }
           ],
           q2b: [
             {
-              label: "1) Fix the error to control GPIO 17 (Physical Pin 11) — write the corrected line:",
+              label: "1) Fix the error to control GPIO 17 (Physical Pin 11) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BOARD)\nGPIO.setup(17, GPIO.OUT)\nGPIO.output(17, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(11,gpio.out)", "bcm", "11"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(11,gpio.out)", "gpio.bcm", "bcm", "11"]
             },
             {
               label: "2) Complete the line to turn ON an LED using gpiozero:",
               code: "from gpiozero import LED\nled = LED(17)\n# Turn ON LED:",
-              answers: ["led.on()", "led.value=1", "led.value=true"]
+              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"]
             }
           ]
         },
@@ -728,7 +753,7 @@
           id: 2,
           q1a: [
             { prompt: "1) Ultrasonic sensor returns pulse duration = 2000 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["34", "34cm", "34.0"] },
-            { prompt: "2) State the analogWrite() value for 25% LED brightness on Arduino Uno:", answers: ["64", "63"] },
+            { prompt: "2) State the analogWrite() value for 25% LED brightness on Arduino Uno:", answers: ["64", "63", "63.75"] },
             { prompt: "3) LM35 outputs 320 mV (0.32 V). What is the temperature in Celsius?", answers: ["32", "32c", "32.0"] }
           ],
           q1b: {
@@ -748,23 +773,23 @@
             blanks: [
               { answers: ["pinMode"] },
               { answers: ["analogRead"] },
-              { answers: ["setCursor"] }
+              { answers: ["setCursor", "lcd.setCursor"] }
             ]
           },
           q2a: [
-            { prompt: "1) Is Raspberry Pi classified as a Microcontroller (MCU) or Single-Board Computer (SBC)?", answers: ["sbc", "single-boardcomputer", "singleboardcomputer", "microprocessor", "mpu"] },
+            { prompt: "1) Is Raspberry Pi classified as a Microcontroller (MCU) or Single-Board Computer (SBC)?", answers: ["sbc", "single-boardcomputer", "singleboardcomputer", "microprocessor", "mpu", "computer"] },
             { prompt: "2) Which RPi.GPIO mode uses Broadcom chip GPIO channel numbers?", answers: ["gpio.bcm", "bcm"] }
           ],
           q2b: [
             {
-              label: "1) Fix the error to control Physical Pin 13 (GPIO 27) — write the corrected line:",
+              label: "1) Fix the error to control Physical Pin 13 (GPIO 27) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(13, GPIO.OUT)\nGPIO.output(13, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.board)", "gpio.setup(27,gpio.out)", "board", "27"]
+              answers: ["gpio.setmode(gpio.board)", "gpio.setup(27,gpio.out)", "gpio.board", "board", "27"]
             },
             {
               label: "2) Complete the line to turn OFF an LED using gpiozero:",
               code: "from gpiozero import LED\nled = LED(27)\n# Turn OFF LED:",
-              answers: ["led.off()", "led.value=0", "led.value=false"]
+              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"]
             }
           ]
         },
@@ -798,19 +823,19 @@
             ]
           },
           q2a: [
-            { prompt: "1) Which board requires a full Operating System (such as Linux) to run: Arduino or Raspberry Pi?", answers: ["raspberrypi", "rpi", "raspberry"] },
+            { prompt: "1) Which board requires a full Operating System (such as Linux) to run: Arduino or Raspberry Pi?", answers: ["raspberrypi", "rpi", "raspberry", "pi"] },
             { prompt: "2) What is the default pin numbering mode used by gpiozero (BCM or BOARD)?", answers: ["bcm", "gpio.bcm"] }
           ],
           q2b: [
             {
               label: "1) Fix the logical order error in this RPi.GPIO snippet (what must be called first?):",
               code: "import RPi.GPIO as GPIO\nGPIO.setup(18, GPIO.OUT)\nGPIO.setmode(GPIO.BCM)",
-              answers: ["gpio.setmode(gpio.bcm)", "setmode"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setmode", "setmode"]
             },
             {
               label: "2) Complete the line to make an LED blink automatically using gpiozero:",
               code: "from gpiozero import LED\nled = LED(18)\n# Blink LED:",
-              answers: ["led.blink()"]
+              answers: ["led.blink()", "led.blink", "blink()", "blink"]
             }
           ]
         },
@@ -818,7 +843,7 @@
           id: 4,
           q1a: [
             { prompt: "1) Ultrasonic sensor returns pulse duration = 1500 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["25.5", "25.5cm"] },
-            { prompt: "2) What is the resolution (number of discrete levels) of the Arduino Uno 10-bit ADC?", answers: ["1024"] },
+            { prompt: "2) What is the resolution (number of discrete levels) of the Arduino Uno 10-bit ADC?", answers: ["1024", "10bit", "10-bit"] },
             { prompt: "3) What is the scale factor of LM35 in mV per degree Celsius?", answers: ["10", "10mv", "10mv/c"] }
           ],
           q1b: {
@@ -835,19 +860,19 @@
             ],
             blanks: [
               { answers: ["LiquidCrystal"] },
-              { answers: ["print"] },
+              { answers: ["print", "lcd.print"] },
               { answers: ["analogWrite"] }
             ]
           },
           q2a: [
-            { prompt: "1) Which board is better suited for strict real-time hardware control without OS jitter: Arduino or Raspberry Pi?", answers: ["arduino"] },
-            { prompt: "2) Which RPi.GPIO function resets used GPIO pins back to a safe default state at program exit?", answers: ["gpio.cleanup()", "cleanup()", "cleanup"] }
+            { prompt: "1) Which board is better suited for strict real-time hardware control without OS jitter: Arduino or Raspberry Pi?", answers: ["arduino", "arduinouno", "uno"] },
+            { prompt: "2) Which RPi.GPIO function resets used GPIO pins back to a safe default state at program exit?", answers: ["gpio.cleanup()", "gpio.cleanup", "cleanup()", "cleanup"] }
           ],
           q2b: [
             {
-              label: "1) Fix the error to control GPIO 22 (Physical Pin 15) — write the corrected line:",
+              label: "1) Fix the error to control GPIO 22 (Physical Pin 15) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BOARD)\nGPIO.setup(22, GPIO.OUT)\nGPIO.output(22, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(15,gpio.out)", "bcm", "15"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(15,gpio.out)", "gpio.bcm", "bcm", "15"]
             },
             {
               label: "2) Complete the missing library name in the import statement:",
@@ -860,7 +885,7 @@
           id: 5,
           q1a: [
             { prompt: "1) Ultrasonic sensor returns pulse duration = 500 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["8.5", "8.5cm"] },
-            { prompt: "2) Does Arduino Uno digital pin 4 support hardware PWM (Yes or No)?", answers: ["no"] },
+            { prompt: "2) Does Arduino Uno digital pin 4 support hardware PWM (Yes or No)?", answers: ["no", "n", "false"] },
             { prompt: "3) LM35 outputs 180 mV (0.18 V). What is the temperature in Celsius?", answers: ["18", "18c", "18.0"] }
           ],
           q1b: {
@@ -879,24 +904,24 @@
             ],
             blanks: [
               { answers: ["analogRead"] },
-              { answers: ["clear"] },
+              { answers: ["clear", "lcd.clear"] },
               { answers: ["analogWrite"] }
             ]
           },
           q2a: [
-            { prompt: "1) Does Raspberry Pi have built-in Analog Input pins like Arduino A0-A5 (Yes or No)?", answers: ["no"] },
-            { prompt: "2) What does GPIO stand for?", answers: ["generalpurposeinputoutput", "general-purposeinput/output", "generalpurposeinput/output"] }
+            { prompt: "1) Does Raspberry Pi have built-in Analog Input pins like Arduino A0-A5 (Yes or No)?", answers: ["no", "n", "false"] },
+            { prompt: "2) What does GPIO stand for?", answers: ["generalpurposeinputoutput", "general-purposeinput/output", "generalpurposeinput/output", "generalpurposeio"] }
           ],
           q2b: [
             {
-              label: "1) Fix the pin direction error so pin 23 can drive an LED — write the corrected line:",
+              label: "1) Fix the pin direction error so pin 23 can drive an LED — write the corrected line or constant:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(23, GPIO.IN)\nGPIO.output(23, GPIO.HIGH)",
               answers: ["gpio.setup(23,gpio.out)", "gpio.out", "out"]
             },
             {
               label: "2) Complete the line to toggle (invert) the LED state using gpiozero:",
               code: "from gpiozero import LED\nled = LED(23)\n# Toggle LED:",
-              answers: ["led.toggle()"]
+              answers: ["led.toggle()", "led.toggle", "toggle()", "toggle"]
             }
           ]
         },
@@ -934,12 +959,12 @@
             {
               label: "1) Fix the invalid constant in GPIO.output() to turn OFF GPIO 4:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(4, GPIO.OUT)\nGPIO.output(4, GPIO.OFF)",
-              answers: ["gpio.output(4,gpio.low)", "gpio.low", "low", "0", "false"]
+              answers: ["gpio.output(4,gpio.low)", "gpio.output(4,0)", "gpio.low", "low", "0", "false"]
             },
             {
               label: "2) Complete the line to turn ON an LED on GPIO 4 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(4)\n# Turn ON LED:",
-              answers: ["led.on()", "led.value=1", "led.value=true"]
+              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"]
             }
           ]
         },
@@ -947,7 +972,7 @@
           id: 7,
           q1a: [
             { prompt: "1) Ultrasonic sensor returns pulse duration = 3000 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["51", "51cm", "51.0"] },
-            { prompt: "2) Does Arduino Uno digital pin 9 support PWM (Yes or No)?", answers: ["yes"] },
+            { prompt: "2) Does Arduino Uno digital pin 9 support PWM (Yes or No)?", answers: ["yes", "y", "true"] },
             { prompt: "3) LM35 outputs 0.45 V. What is the temperature in Celsius?", answers: ["45", "45c", "45.0"] }
           ],
           q1b: {
@@ -966,25 +991,25 @@
               "}"
             ],
             blanks: [
-              { answers: ["lcd.begin"] },
+              { answers: ["lcd.begin", "begin"] },
               { answers: ["5.0", "5"] },
-              { answers: ["128", "127"] }
+              { answers: ["128", "127", "127.5"] }
             ]
           },
           q2a: [
-            { prompt: "1) Which board consumes much less power and is ideal for battery-powered sensor nodes: Arduino or Raspberry Pi?", answers: ["arduino"] },
+            { prompt: "1) Which board consumes much less power and is ideal for battery-powered sensor nodes: Arduino or Raspberry Pi?", answers: ["arduino", "arduinouno", "uno"] },
             { prompt: "2) How many GPIO header pins are on a modern Raspberry Pi (e.g., Pi 3 / Pi 4 / Pi 5)?", answers: ["40"] }
           ],
           q2b: [
             {
-              label: "1) Fix the error to control Physical Pin 12 (GPIO 18) — write the corrected line:",
+              label: "1) Fix the error to control Physical Pin 12 (GPIO 18) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(12, GPIO.OUT)\nGPIO.output(12, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.board)", "gpio.setup(18,gpio.out)", "board", "18"]
+              answers: ["gpio.setmode(gpio.board)", "gpio.setup(18,gpio.out)", "gpio.board", "board", "18"]
             },
             {
               label: "2) Complete the line to turn OFF an LED on GPIO 18 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(18)\n# Turn OFF LED:",
-              answers: ["led.off()", "led.value=0", "led.value=false"]
+              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"]
             }
           ]
         },
@@ -1010,25 +1035,25 @@
               "}"
             ],
             blanks: [
-              { answers: ["setCursor"] },
-              { answers: ["print"] },
+              { answers: ["setCursor", "lcd.setCursor"] },
+              { answers: ["print", "lcd.print"] },
               { answers: ["HIGH", "1", "true"] }
             ]
           },
           q2a: [
-            { prompt: "1) What is the primary programming language used with RPi.GPIO and gpiozero on Raspberry Pi?", answers: ["python"] },
-            { prompt: "2) What does BCM stand for in GPIO.BCM?", answers: ["broadcom", "broadcomsocchannel"] }
+            { prompt: "1) What is the primary programming language used with RPi.GPIO and gpiozero on Raspberry Pi?", answers: ["python", "py", "python3"] },
+            { prompt: "2) What does BCM stand for in GPIO.BCM?", answers: ["broadcom", "broadcomsocchannel", "broadcomchip"] }
           ],
           q2b: [
             {
-              label: "1) Fix the error to control GPIO 24 (Physical Pin 18) — write the corrected line:",
+              label: "1) Fix the error to control GPIO 24 (Physical Pin 18) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BOARD)\nGPIO.setup(24, GPIO.OUT)\nGPIO.output(24, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(18,gpio.out)", "bcm", "18"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(18,gpio.out)", "gpio.bcm", "bcm", "18"]
             },
             {
               label: "2) Complete the line to blink an LED on GPIO 24 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(24)\n# Blink LED:",
-              answers: ["led.blink()"]
+              answers: ["led.blink()", "led.blink", "blink()", "blink"]
             }
           ]
         },
@@ -1036,7 +1061,7 @@
           id: 9,
           q1a: [
             { prompt: "1) Ultrasonic sensor returns pulse duration = 2500 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["42.5", "42.5cm"] },
-            { prompt: "2) Does Arduino Uno digital pin 7 support PWM (Yes or No)?", answers: ["no"] },
+            { prompt: "2) Does Arduino Uno digital pin 7 support PWM (Yes or No)?", answers: ["no", "n", "false"] },
             { prompt: "3) LM35 measures 28 C. What is its output voltage in Volts (V)?", answers: ["0.28", "0.28v", ".28"] }
           ],
           q1b: {
@@ -1058,11 +1083,11 @@
             blanks: [
               { answers: ["OUTPUT"] },
               { answers: ["delayMicroseconds"] },
-              { answers: ["0.034"] }
+              { answers: ["0.034", ".034"] }
             ]
           },
           q2a: [
-            { prompt: "1) Which board has built-in analog-to-digital converters (ADC) on pins A0-A5: Arduino Uno or Raspberry Pi?", answers: ["arduino", "arduinouno"] },
+            { prompt: "1) Which board has built-in analog-to-digital converters (ADC) on pins A0-A5: Arduino Uno or Raspberry Pi?", answers: ["arduino", "arduinouno", "uno"] },
             { prompt: "2) In RPi.GPIO, which mode numbers pins sequentially from 1 to 40 based on physical location?", answers: ["gpio.board", "board"] }
           ],
           q2b: [
@@ -1074,7 +1099,7 @@
             {
               label: "2) Complete the line to turn ON an LED on GPIO 25 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(25)\n# Turn ON LED:",
-              answers: ["led.on()", "led.value=1", "led.value=true"]
+              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"]
             }
           ]
         },
@@ -1083,7 +1108,7 @@
           q1a: [
             { prompt: "1) Which Arduino function measures the duration of the HIGH pulse on the Ultrasonic Echo pin?", answers: ["pulsein", "pulsein()"] },
             { prompt: "2) If analogRead(A0) returns 512 on a 5V Arduino Uno, what is the input voltage in Volts (V)?", answers: ["2.5", "2.5v"] },
-            { prompt: "3) What does PWM stand for?", answers: ["pulsewidthmodulation"] }
+            { prompt: "3) What does PWM stand for?", answers: ["pulsewidthmodulation", "pulse-widthmodulation"] }
           ],
           q1b: {
             lines: [
@@ -1106,19 +1131,19 @@
             ]
           },
           q2a: [
-            { prompt: "1) Can Raspberry Pi run multiple applications simultaneously (multitasking) via an OS (Yes or No)?", answers: ["yes"] },
+            { prompt: "1) Can Raspberry Pi run multiple applications simultaneously (multitasking) via an OS (Yes or No)?", answers: ["yes", "y", "true"] },
             { prompt: "2) In gpiozero, does LED(17) refer to BCM or BOARD pin numbering?", answers: ["bcm", "gpio.bcm"] }
           ],
           q2b: [
             {
-              label: "1) Fix the error to control GPIO 5 (Physical Pin 29) — write the corrected line:",
+              label: "1) Fix the error to control GPIO 5 (Physical Pin 29) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BOARD)\nGPIO.setup(5, GPIO.OUT)\nGPIO.output(5, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(29,gpio.out)", "bcm", "29"]
+              answers: ["gpio.setmode(gpio.bcm)", "gpio.setup(29,gpio.out)", "gpio.bcm", "bcm", "29"]
             },
             {
               label: "2) Complete the line to turn OFF an LED on GPIO 5 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(5)\n# Turn OFF LED:",
-              answers: ["led.off()", "led.value=0", "led.value=false"]
+              answers: ["led.off()", "led.off", "off()", "off", "led.value=0", "led.value=false"]
             }
           ]
         },
@@ -1126,7 +1151,7 @@
           id: 11,
           q1a: [
             { prompt: "1) Ultrasonic sensor returns pulse duration = 800 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["13.6", "13.6cm"] },
-            { prompt: "2) Does Arduino Uno digital pin 6 support PWM (Yes or No)?", answers: ["yes"] },
+            { prompt: "2) Does Arduino Uno digital pin 6 support PWM (Yes or No)?", answers: ["yes", "y", "true"] },
             { prompt: "3) LM35 outputs 300 mV (0.3 V). What is the temperature in Celsius?", answers: ["30", "30c", "30.0"] }
           ],
           q1b: {
@@ -1145,7 +1170,7 @@
             ],
             blanks: [
               { answers: ["OUTPUT"] },
-              { answers: ["setCursor"] },
+              { answers: ["setCursor", "lcd.setCursor"] },
               { answers: ["LOW", "0", "false"] }
             ]
           },
@@ -1157,12 +1182,12 @@
             {
               label: "1) Fix the wrong function name used to write HIGH to GPIO 6 on line 3:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(6, GPIO.OUT)\nGPIO.write(6, GPIO.HIGH)",
-              answers: ["gpio.output(6,gpio.high)", "gpio.output", "output"]
+              answers: ["gpio.output(6,gpio.high)", "gpio.output(6,1)", "gpio.output", "output"]
             },
             {
               label: "2) Complete the line to toggle an LED on GPIO 6 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(6)\n# Toggle LED:",
-              answers: ["led.toggle()"]
+              answers: ["led.toggle()", "led.toggle", "toggle()", "toggle"]
             }
           ]
         },
@@ -1170,7 +1195,7 @@
           id: 12,
           q1a: [
             { prompt: "1) Ultrasonic sensor returns pulse duration = 1200 us. Calculate distance in cm (speed = 0.034 cm/us):", answers: ["20.4", "20.4cm"] },
-            { prompt: "2) Does Arduino Uno digital pin 11 support PWM (Yes or No)?", answers: ["yes"] },
+            { prompt: "2) Does Arduino Uno digital pin 11 support PWM (Yes or No)?", answers: ["yes", "y", "true"] },
             { prompt: "3) LM35 outputs 220 mV (0.22 V). What is the temperature in Celsius?", answers: ["22", "22c", "22.0"] }
           ],
           q1b: {
@@ -1189,23 +1214,23 @@
             blanks: [
               { answers: ["LiquidCrystal"] },
               { answers: ["analogRead"] },
-              { answers: ["128", "127"] }
+              { answers: ["128", "127", "127.5"] }
             ]
           },
           q2a: [
-            { prompt: "1) Which board boots directly into user firmware loop() without an Operating System: Arduino or Raspberry Pi?", answers: ["arduino"] },
+            { prompt: "1) Which board boots directly into user firmware loop() without an Operating System: Arduino or Raspberry Pi?", answers: ["arduino", "arduinouno", "uno"] },
             { prompt: "2) In RPi.GPIO, if you use Physical Pin 11, which setmode must be selected?", answers: ["gpio.board", "board"] }
           ],
           q2b: [
             {
-              label: "1) Fix the error to control Physical Pin 16 (GPIO 23) — write the corrected line:",
+              label: "1) Fix the error to control Physical Pin 16 (GPIO 23) — write the corrected line or mode:",
               code: "GPIO.setmode(GPIO.BCM)\nGPIO.setup(16, GPIO.OUT)\nGPIO.output(16, GPIO.HIGH)",
-              answers: ["gpio.setmode(gpio.board)", "gpio.setup(23,gpio.out)", "board", "23"]
+              answers: ["gpio.setmode(gpio.board)", "gpio.setup(23,gpio.out)", "gpio.board", "board", "23"]
             },
             {
               label: "2) Complete the line to turn ON an LED on GPIO 23 using gpiozero:",
               code: "from gpiozero import LED\nled = LED(23)\n# Turn ON LED:",
-              answers: ["led.on()", "led.value=1", "led.value=true"]
+              answers: ["led.on()", "led.on", "on()", "on", "led.value=1", "led.value=true"]
             }
           ]
         }
@@ -1305,6 +1330,8 @@
       // ---------------------------------------------------------
       // 3. ZERO-TOLERANCE ANTI-CHEATING LOCKDOWN ENGINE
       // ---------------------------------------------------------
+      const EXAM_DURATION_SECONDS = 8 * 60; // 8 Minutes
+
       let examState = {
         active: false,
         submitted: false,
@@ -1313,7 +1340,7 @@
         model: null,
         violations: 0,
         violationReason: "",
-        timeLeftSeconds: 10 * 60,
+        timeLeftSeconds: EXAM_DURATION_SECONDS,
         timerInterval: null,
         hasEnteredFullscreen: false,
         graceUntil: 0
@@ -1448,7 +1475,7 @@
           examState.model = assignedMix;
           examState.violations = 0;
           examState.violationReason = "";
-          examState.timeLeftSeconds = 10 * 60;
+          examState.timeLeftSeconds = EXAM_DURATION_SECONDS;
           examState.hasEnteredFullscreen = false;
           examState.graceUntil = Date.now() + 2000;
 
@@ -1476,6 +1503,12 @@
 
         document.getElementById("exam-student-display").textContent = examState.studentName;
         document.getElementById("exam-id-display").textContent = examState.academicId;
+
+        const timerEl = document.getElementById("exam-timer");
+        const timerBox = document.getElementById("timer-box");
+        timerEl.textContent = "08:00";
+        timerBox.classList.remove("bg-red-600", "timer-urgent");
+        timerBox.classList.add("bg-slate-900");
 
         const q1aList = document.getElementById("q1a-list");
         q1aList.innerHTML = m.q1a.map((item, idx) => `
@@ -1536,26 +1569,44 @@
 
           if (examState.timeLeftSeconds <= 0) {
             clearInterval(examState.timerInterval);
-            executeExamSubmit("انتهاء الوقت المحدد (10 دقائق)");
+            executeExamSubmit("انتهاء الوقت المحدد (8 دقائق)");
           }
         }, 1000);
       }
 
       // ---------------------------------------------------------
-      // 5. AUTO-GRADING & SUBMISSION PERSISTENCE
+      // 5. FLEXIBLE SHORT-ANSWER AUTO-GRADING & PERSISTENCE
       // ---------------------------------------------------------
       function normalizeAnswer(str) {
         return String(str || "")
           .trim()
           .toLowerCase()
           .replace(/\s+/g, "")
-          .replace(/;+$/g, "");
+          .replace(/;+$/g, "")
+          .replace(/\(\)$/g, "")
+          .replace(/°/g, "");
+      }
+
+      function stripTrailingUnits(normStr) {
+        return normStr.replace(/(cm|us|µs|mv|v|c|ms|bits|bit|levels)$/i, "");
       }
 
       function isAnswerMatch(userRaw, acceptedList) {
         const userNorm = normalizeAnswer(userRaw);
         if (!userNorm) return false;
-        return acceptedList.some((acc) => normalizeAnswer(acc) === userNorm);
+        const userNoUnit = stripTrailingUnits(userNorm);
+        const userNum = Number(userNoUnit);
+        const isUserNumeric = userNoUnit !== "" && !Number.isNaN(userNum);
+
+        return acceptedList.some((acc) => {
+          const accNorm = normalizeAnswer(acc);
+          const accNoUnit = stripTrailingUnits(accNorm);
+          if (accNorm === userNorm || accNoUnit === userNoUnit) return true;
+          if (isUserNumeric && accNoUnit !== "" && !Number.isNaN(Number(accNoUnit))) {
+            return Math.abs(userNum - Number(accNoUnit)) < 1e-6;
+          }
+          return false;
+        });
       }
 
       window.confirmManualSubmit = function () {
@@ -1701,8 +1752,10 @@
       }
 
       // ---------------------------------------------------------
-      // 6. ADMIN DASHBOARD, ENCRYPTED PIN, RESET & CSV EXPORT
+      // 6. ADMIN DASHBOARD, ENCRYPTED PIN, DELETE STUDENTS & CSV
       // ---------------------------------------------------------
+      let pendingDeleteAction = null; // { type: 'single', academicId: '...' } or { type: 'all' }
+
       function getInstructorPin() {
         const stored = localStorage.getItem(INSTRUCTOR_PIN_KEY);
         if (stored) {
@@ -1811,13 +1864,59 @@
                 <button onclick="viewSubmissionDetails('${escapeHTML(r.academicId)}')" class="text-xs bg-slate-800 hover:bg-slate-700 text-white font-bold px-3 py-1.5 rounded-lg transition">
                   الإجابات
                 </button>
-                <button onclick="resetStudentAttempt('${escapeHTML(r.academicId)}')" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-1.5 rounded-lg transition">
-                  إعادة تفعيل
+                <button onclick="openDeleteStudentModal('${escapeHTML(r.academicId)}')" class="text-xs bg-red-100 hover:bg-red-200 text-red-800 font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                  <span>حذف</span>
                 </button>
               </div>
             </td>
           </tr>
         `).join("");
+      };
+
+      window.openDeleteStudentModal = function (academicId) {
+        const record = submissionsCache[academicId];
+        if (!record) return;
+        pendingDeleteAction = { type: "single", academicId };
+        document.getElementById("delete-modal-title").textContent = "حذف سجل الطالب";
+        document.getElementById("delete-modal-desc").innerHTML = `هل تريد حذف الطالب <strong>${escapeHTML(record.studentName)}</strong> (${escapeHTML(academicId)}) نهائياً من السجل؟ سيتمكن الطالب بعد الحذف من الدخول وأداء الاختبار مرة أخرى.`;
+        document.getElementById("delete-confirm-modal").classList.remove("hidden");
+      };
+
+      window.openDeleteAllModal = function () {
+        const count = Object.keys(submissionsCache).length;
+        if (count === 0) {
+          showToast("السجل فارغ بالفعل، لا يوجد طلبة لحذفهم.", "error");
+          return;
+        }
+        pendingDeleteAction = { type: "all" };
+        document.getElementById("delete-modal-title").textContent = "حذف جميع الطلبة";
+        document.getElementById("delete-modal-desc").innerHTML = `تحذير: سيتم حذف جميع سجلات الطلبة وعددهم (<strong>${count}</strong>) نهائياً. هل أنت متأكد؟`;
+        document.getElementById("delete-confirm-modal").classList.remove("hidden");
+      };
+
+      window.closeDeleteConfirmModal = function () {
+        pendingDeleteAction = null;
+        document.getElementById("delete-confirm-modal").classList.add("hidden");
+      };
+
+      window.executeConfirmedDelete = function () {
+        if (!pendingDeleteAction) return;
+        if (pendingDeleteAction.type === "single") {
+          const id = pendingDeleteAction.academicId;
+          delete submissionsCache[id];
+          localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
+          renderInstructorDashboard();
+          showToast(`تم حذف سجل الطالب (${id}) بنجاح.`);
+        } else if (pendingDeleteAction.type === "all") {
+          submissionsCache = {};
+          localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
+          renderInstructorDashboard();
+          showToast("تم حذف جميع سجلات الطلبة بنجاح.");
+        }
+        closeDeleteConfirmModal();
       };
 
       window.viewSubmissionDetails = function (academicId) {
@@ -1848,13 +1947,6 @@
 
       window.closeDetailsModal = function () {
         document.getElementById("submission-details-modal").classList.add("hidden");
-      };
-
-      window.resetStudentAttempt = function (academicId) {
-        delete submissionsCache[academicId];
-        localStorage.setItem(LOCAL_SUBMISSIONS_KEY, JSON.stringify(submissionsCache));
-        renderInstructorDashboard();
-        showToast(`تم إعادة تفعيل الاختبار للطالب صاحب الرقم الأكاديمي ${academicId}.`);
       };
 
       window.exportCSV = function () {
