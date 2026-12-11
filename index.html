@@ -6,8 +6,2714 @@
   <title>مقدمة إنترنت الأشياء (Introduction to IoT) | بوابة الاختبارات</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Cairo for Arabic & JetBrains Mono for Code -->
-…    })();
+  <!-- Google Fonts: Cairo for Arabic, Inter for English, JetBrains Mono for Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Prevent pull-to-refresh and overscroll bounce on mobile */
+    html, body {
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: touch;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+    }
+    /* Block Saving as PDF / Printing Page Content */
+    @media print {
+      body * {
+        display: none !important;
+        visibility: hidden !important;
+      }
+      body::before {
+        content: "تنبيه أمني: طباعة أو حفظ صفحة الاختبار كملف PDF محظور تماماً بموجب سياسة حماية الاختبارات.";
+        display: block !important;
+        visibility: visible !important;
+        font-family: 'Cairo', sans-serif;
+        font-size: 22px;
+        font-weight: bold;
+        color: #b91c1c;
+        text-align: center;
+        padding: 80px 20px;
+      }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes pulse-fast {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.03); }
+    }
+    .timer-urgent {
+      animation: pulse-fast 1s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Anti-Inspect / DevTools Security Blocker Overlay -->
+  <div id="devtools-security-overlay" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[100] hidden flex items-center justify-center p-6 text-center">
+    <div class="max-w-md w-full bg-slate-900 border-2 border-red-500/60 rounded-2xl p-8 shadow-2xl space-y-4">
+      <div class="w-16 h-16 rounded-full bg-red-500/20 text-red-400 mx-auto flex items-center justify-center">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-extrabold text-white">تنبيه أمني — محاولة فحص أو تحميل الصفحة</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        تم رصد فتح أدوات المطورين (DevTools) أو محاولة فحص الكود المصدري للصفحة. يرجى إغلاق أدوات المطورين فوراً للمتابعة.
+      </p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header id="main-navbar" class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white p-1 shadow-sm flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="https://mnu.menofia.education/_next/image/?url=%2Fimages%2Flogo.png&w=256&q=75"
+            onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/ffffff?text=MNU';"
+            alt="شعار جامعة المنوفية الأهلية"
+            draggable="false"
+            class="w-full h-full object-contain pointer-events-none"
+          />
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold leading-tight">مقدمة إنترنت الأشياء (Introduction to IoT)</h1>
+          <p class="text-xs text-slate-300">كلية علوم الحاسب والذكاء الاصطناعي • جامعة المنوفية الأهلية</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="connection-badge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>متصل</span>
+        </span>
+        <button id="btn-open-instructor" type="button" onclick="openInstructorModal()" class="text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 font-bold font-en" dir="ltr">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Inline Alert Banner -->
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: STUDENT LOGIN & EXAM RULES                        -->
+    <!-- ========================================================= -->
+    <section id="view-login" class="max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Header Banner -->
+        <div class="bg-gradient-to-l from-slate-900 to-slate-800 p-6 text-white flex items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold mb-3">
+              <span>الفرقة الثانية • كلية علوم الحاسب والذكاء الاصطناعي</span>
+            </div>
+            <h2 class="text-2xl font-extrabold mb-1">كويز مقدمة إنترنت الأشياء (5 درجات)</h2>
+          </div>
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+            <img
+              src="https://mnu.menofia.education/_next/image/?url=%2Fimages%2Flogo.png&w=256&q=75"
+              onerror="this.onerror=null; this.src='https://placehold.co/100x100/0f172a/ffffff?text=MNU';"
+              alt="شعار جامعة المنوفية الأهلية"
+              draggable="false"
+              class="w-full h-full object-contain pointer-events-none"
+            />
+          </div>
+        </div>
+
+        <div class="p-6 space-y-5">
+          <!-- Zero-Tolerance Security Instructions -->
+          <div class="bg-red-50 border-2 border-red-300 rounded-xl p-4 text-sm text-red-950 space-y-2">
+            <div class="font-extrabold flex items-center gap-2 text-red-700">
+              <svg class="w-5 h-5 text-red-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <span>تنبيه صارم — حماية صفرية (0 محاولات خروج):</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-red-800 leading-relaxed">
+              النظام يعمل بحماية صفرية (0 محاولات خروج) — أي محاولة لتبديل التطبيق، فتح صفحة أخرى، سحب شريط الإشعارات، تقسيم الشاشة، أو قفل شاشة الموبايل ستؤدي لإغلاق الاختبار وتسليمه تلقائياً فوراً.
+            </p>
+            <ul class="list-disc list-inside space-y-1 text-xs text-red-900/90 pr-1 pt-1 border-t border-red-200">
+              <li>مدة الاختبار <strong>5 دقائق</strong> فقط ويُغلق تلقائياً عند انتهاء الوقت.</li>
+              <li>تم تعطيل زر الرجوع (Back) والسحب للتحديث والنسخ واللصق طوال فترة الاختبار.</li>
+              <li>يُسمح بمحاولة واحدة فقط لكل رقم أكاديمي.</li>
+            </ul>
+          </div>
+
+          <!-- Login Form -->
+          <form id="student-login-form" class="space-y-4">
+            <div>
+              <label for="student-name" class="block text-sm font-bold text-slate-700 mb-1.5">الاسم بالكامل (رباعي)</label>
+              <input type="text" id="student-name" required autocomplete="off" placeholder="مثال: أحمد محمد محمود علي"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition text-slate-900" />
+            </div>
+
+            <div>
+              <label for="student-id" class="block text-sm font-bold text-slate-700 mb-1.5">الرقم الأكاديمي (أرقام فقط)</label>
+              <input type="text" id="student-id" inputmode="numeric" pattern="[0-9]{4,15}" required autocomplete="off" placeholder="مثال: 20240158"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 outline-none transition font-mono text-left" dir="ltr" />
+              <p class="text-xs text-slate-500 mt-1">أدخل رقمك الأكاديمي بدقة (4 أرقام على الأقل).</p>
+            </div>
+
+            <div id="login-error-box" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-semibold"></div>
+
+            <button type="submit" id="btn-start-exam"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold py-3.5 px-6 rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-base">
+              <span>ابدأ الاختبار الآن (Start Exam)</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: ACTIVE LOCKDOWN EXAM INTERFACE                    -->
+    <!-- ========================================================= -->
+    <section id="view-exam" class="hidden exam-lockdown">
+      <!-- Sticky Exam Status & Timer Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 mb-6 sticky top-16 z-20 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <div>
+            <div id="exam-student-display" class="font-bold text-slate-800 text-sm sm:text-base"></div>
+            <div class="text-xs text-slate-500 font-mono" dir="ltr">ID: <span id="exam-id-display"></span></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-5 mr-auto">
+          <!-- Zero-Tolerance Shield Badge -->
+          <div class="flex items-center gap-1.5 bg-red-50 px-3 py-1.5 rounded-xl border border-red-200">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+            <span class="text-xs text-red-700 font-extrabold">حماية صفرية (0 محاولات)</span>
+          </div>
+
+          <!-- Countdown Timer (5 Minutes) -->
+          <div id="timer-box" class="flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-xl font-mono text-lg font-bold shadow-sm">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <span id="exam-timer">05:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Container (LTR Technical Content inside RTL Page) -->
+      <div id="exam-questions-container" class="space-y-6">
+        <!-- Question 1: Arduino Interfacing (3 Marks) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-teal-700 text-white px-6 py-4 flex items-center justify-between" dir="ltr">
+            <div>
+              <h3 class="font-en font-bold text-lg">Question 1: Arduino Interfacing & Code Completion</h3>
+              <p class="font-en text-xs text-teal-100">Sensors, PWM, Buzzer, and 16x2 LCD</p>
+            </div>
+            <span class="bg-white/20 px-3 py-1 rounded-lg font-en font-bold text-sm">3 Marks</span>
+          </div>
+
+          <div class="p-6 space-y-6 font-en" dir="ltr">
+            <!-- Part A -->
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                Part A: Short Technical Questions (1.5 Marks — 0.5 each)
+              </h4>
+              <div id="q1a-list" class="space-y-4"></div>
+            </div>
+
+            <!-- Part B -->
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                Part B: Complete the Missing Code Blanks (1.5 Marks — 0.5 each)
+              </h4>
+              <!-- Connected Hardware Banner -->
+              <div id="q1b-hardware-banner" class="mb-3 bg-teal-50 border border-teal-200 text-teal-950 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium flex items-center gap-2"></div>
+              <div id="q1b-block" class="bg-slate-900 text-slate-100 rounded-xl p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 2: Raspberry Pi & GPIO (2 Marks) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-rose-700 text-white px-6 py-4 flex items-center justify-between" dir="ltr">
+            <div>
+              <h3 class="font-en font-bold text-lg">Question 2: Raspberry Pi & GPIO Control</h3>
+              <p class="font-en text-xs text-rose-100">Architecture, Pin Numbering (BOARD/BCM), RPi.GPIO & gpiozero</p>
+            </div>
+            <span class="bg-white/20 px-3 py-1 rounded-lg font-en font-bold text-sm">2 Marks</span>
+          </div>
+
+          <div class="p-6 space-y-6 font-en" dir="ltr">
+            <!-- Part A -->
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                Part A: Short Conceptual Questions (1.0 Mark — 0.5 each)
+              </h4>
+              <div id="q2a-list" class="space-y-4"></div>
+            </div>
+
+            <!-- Part B -->
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3 pb-2 border-b border-slate-100">
+                Part B: Code Debugging & Completion (1.0 Mark — 0.5 each)
+              </h4>
+              <div id="q2b-list" class="space-y-4"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Action Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-sm text-slate-600">تأكد من مراجعة جميع إجاباتك قبل الضغط على زر التسليم النهائي.</p>
+          <button type="button" onclick="confirmManualSubmit()"
+            class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+            <span>تسليم الإجابات وإنهاء الاختبار</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: SUBMISSION RECEIPT & INSTANT SCORE                -->
+    <!-- ========================================================= -->
+    <section id="view-result" class="hidden max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden text-center p-6 sm:p-8 space-y-6">
+        <div id="result-icon-wrapper" class="w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-emerald-100 text-emerald-600">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <div>
+          <h2 id="result-title" class="text-2xl font-extrabold text-slate-900">تم استلام إجاباتك بنجاح!</h2>
+          <p id="result-subtitle" class="text-sm text-slate-500 mt-1">تم حفظ النتيجة وتوثيق المحاولة في سجل الدرجات.</p>
+        </div>
+
+        <!-- Score Card -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">الدرجة المستحقة</div>
+          <div class="text-4xl font-extrabold text-slate-900 font-mono" dir="ltr">
+            <span id="result-score">0</span> <span class="text-xl text-slate-400">/ 5</span>
+          </div>
+          <div id="result-status-pill" class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+            حالة التسليم: طبيعي (Clean)
+          </div>
+        </div>
+
+        <!-- Student Receipt Details -->
+        <div class="text-right bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-2">
+          <div class="flex justify-between">
+            <span class="text-slate-500">اسم الطالب:</span>
+            <span id="receipt-name" class="font-bold text-slate-800"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">الرقم الأكاديمي:</span>
+            <span id="receipt-id" class="font-mono font-bold text-slate-800"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">سبب / حالة الإغلاق:</span>
+            <span id="receipt-violations" class="font-bold text-slate-800 text-left"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500">وقت التسليم:</span>
+            <span id="receipt-time" class="font-mono text-xs text-slate-700" dir="ltr"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 4: ADMIN DASHBOARD                                   -->
+    <!-- ========================================================= -->
+    <section id="view-instructor" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">لوحة تحكم <span class="font-en">Admin</span></h2>
+          <p class="text-xs sm:text-sm text-slate-500">كلية علوم الحاسب والذكاء الاصطناعي • متابعة الدرجات وإدارة الطلبة وتصدير كشف Excel</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>تصدير الدرجات Excel (CSV)</span>
+          </button>
+          <button type="button" onclick="openDeleteAllModal()" class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            <span>حذف جميع الطلبة</span>
+          </button>
+          <button type="button" onclick="exitInstructorDashboard()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+            العودة لبوابة الطالب
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">إجمالي الطلاب الممتحنين</div>
+          <div id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1 font-mono">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">متوسط الدرجات (من 5)</div>
+          <div id="stat-avg" class="text-3xl font-extrabold text-emerald-600 mt-1 font-mono">0.00</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-xs font-bold text-slate-500">حالات مخالفة / غش مرصودة</div>
+          <div id="stat-flagged" class="text-3xl font-extrabold text-rose-600 mt-1 font-mono">0</div>
+        </div>
+      </div>
+
+      <!-- Anti-Cheating Settings & Filters -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <input type="text" id="search-submissions" oninput="renderSubmissionsTable()" placeholder="بحث بالاسم أو الرقم الأكاديمي..."
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-slate-600 outline-none w-full sm:w-64" />
+          <select id="filter-status" onchange="renderSubmissionsTable()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none">
+            <option value="all">جميع الحالات</option>
+            <option value="clean">تسليم طبيعي فقط</option>
+            <option value="flagged">حالات الإغلاق لمخالفة فقط</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+            <input type="password" id="new-instructor-pin" placeholder="كلمة مرور Admin جديدة" autocomplete="off"
+              class="w-36 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-mono text-center outline-none focus:border-slate-700" dir="ltr" />
+            <button type="button" onclick="updateInstructorPin()"
+              class="text-xs bg-slate-800 hover:bg-slate-700 text-white font-bold px-2.5 py-1 rounded-lg transition">
+              تحديث كلمة المرور
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 bg-red-50 px-3.5 py-2 rounded-xl border border-red-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+            <span class="text-xs font-extrabold text-red-800">وضع الحماية الصفرية مُفعّل (0 محاولات خروج)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submissions Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs uppercase">
+                <th class="py-3.5 px-4 font-bold">الرقم الأكاديمي</th>
+                <th class="py-3.5 px-4 font-bold">اسم الطالب</th>
+                <th class="py-3.5 px-4 font-bold">توقيع التشكيلة</th>
+                <th class="py-3.5 px-4 font-bold">الدرجة</th>
+                <th class="py-3.5 px-4 font-bold">الحالة وسبب الإغلاق</th>
+                <th class="py-3.5 px-4 font-bold">الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-tbody" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="6" class="py-8 text-center text-slate-400">لا توجد تسليمات مسجلة حتى الآن.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY 1: MANUAL SUBMIT CONFIRMATION MODAL               -->
+  <!-- ========================================================= -->
+  <div id="confirm-submit-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white rounded-2xl p-6 text-center shadow-xl space-y-4">
+      <h3 class="text-lg font-extrabold text-slate-900">تأكيد تسليم الاختبار</h3>
+      <p class="text-sm text-slate-600">هل أنت متأكد من رغبتك في تسليم إجاباتك الآن؟ لن تتمكن من التعديل أو الدخول مرة أخرى.</p>
+      <div class="flex items-center gap-3 pt-2">
+        <button type="button" onclick="closeConfirmSubmitModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl transition">
+          تراجع
+        </button>
+        <button type="button" onclick="executeExamSubmit('COMPLETED')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition">
+          نعم، تسليم نهائي
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY 2: ADMIN PIN MODAL                                -->
+  <!-- ========================================================= -->
+  <div id="instructor-pin-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">دخول لوحة <span class="font-en">Admin</span></h3>
+        <button type="button" onclick="closeInstructorModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500">أدخل كلمة مرور Admin للوصول إلى سجل الدرجات وإدارة الطلبة.</p>
+      <form id="instructor-pin-form" class="space-y-3">
+        <input type="password" id="instructor-pin-input" placeholder="••••••••" autocomplete="off" required
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest outline-none focus:border-slate-800" dir="ltr" />
+        <div id="pin-error-msg" class="hidden text-xs text-red-600 font-bold text-center">كلمة مرور Admin غير صحيحة!</div>
+        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl transition font-en">
+          Login as Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY 3: SUBMISSION DETAILS MODAL (ADMIN)               -->
+  <!-- ========================================================= -->
+  <div id="submission-details-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="detail-student-name" class="font-bold text-base"></h3>
+          <p id="detail-student-meta" class="text-xs text-slate-300 font-mono" dir="ltr"></p>
+        </div>
+        <button type="button" onclick="closeDetailsModal()" class="text-slate-300 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div id="detail-answers-body" class="p-6 overflow-y-auto space-y-3 font-en text-sm" dir="ltr"></div>
+      <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeDetailsModal()" class="bg-slate-800 text-white text-sm font-bold px-5 py-2 rounded-xl">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY 4: DELETE STUDENT / CLEAR ALL CONFIRMATION MODAL  -->
+  <!-- ========================================================= -->
+  <div id="delete-confirm-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white rounded-2xl p-6 text-center shadow-xl space-y-4">
+      <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <h3 id="delete-modal-title" class="text-lg font-extrabold text-slate-900">تأكيد الحذف</h3>
+      <p id="delete-modal-desc" class="text-sm text-slate-600"></p>
+      <div class="flex items-center gap-3 pt-2">
+        <button type="button" onclick="closeDeleteConfirmModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 rounded-xl transition">
+          إلغاء
+        </button>
+        <button type="button" onclick="executeConfirmedDelete()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition">
+          نعم، حذف نهائي
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & PRIVATE QUESTION VAULT (IIFE)         -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      "use strict";
+
+      // ---------------------------------------------------------
+      // 0. CONSTANTS, STORAGE KEYS & RUNTIME STATE
+      // ---------------------------------------------------------
+      const STORAGE_KEY_SUBMISSIONS = "mnu_iot_quiz_submissions_v3";
+      const STORAGE_KEY_ADMIN_PIN = "mnu_iot_quiz_admin_pin_v3";
+      const DEFAULT_ADMIN_PASSWORD = "2026";
+      const EXAM_DURATION_SECONDS = 300; // 5 minutes
+
+      let examState = {
+        active: false,
+        submitted: false,
+        studentName: "",
+        studentId: "",
+        signature: "",
+        paper: null,
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        timerInterval: null,
+        startTimeISO: ""
+      };
+
+      let pendingDeleteAction = null;
+
+      // ---------------------------------------------------------
+      // 1. ANTI-DOWNLOAD & ANTI-INSPECT SHIELD
+      // ---------------------------------------------------------
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+        return false;
+      }, true);
+
+      document.addEventListener("dragstart", function (e) {
+        e.preventDefault();
+        return false;
+      }, true);
+
+      document.addEventListener("keydown", function (e) {
+        const key = (e.key || "").toLowerCase();
+        const ctrlOrCmd = e.ctrlKey || e.metaKey;
+
+        const isSaveSourcePrint = ctrlOrCmd && ["s", "u", "p"].includes(key);
+        const isDevToolsShortcut =
+          e.key === "F12" ||
+          (ctrlOrCmd && e.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
+          (e.metaKey && e.altKey && ["i", "j", "c", "u"].includes(key));
+
+        if (isSaveSourcePrint || isDevToolsShortcut) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (examState.active && !examState.submitted) {
+            triggerZeroToleranceTermination("محاولة فتح أدوات المطورين أو حفظ/طباعة الصفحة");
+          } else {
+            showToast("هذا الإجراء محظور بموجب سياسة حماية الاختبار.", "error");
+          }
+          return false;
+        }
+
+        if (examState.active && !examState.submitted) {
+          if (ctrlOrCmd && ["c", "v", "x", "a"].includes(key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            showToast("تم حظر النسخ واللصق أثناء أداء الاختبار!", "error");
+            return false;
+          }
+        }
+      }, true);
+
+      window.addEventListener("beforeprint", function (e) {
+        e.preventDefault();
+        if (examState.active && !examState.submitted) {
+          triggerZeroToleranceTermination("محاولة طباعة أو حفظ الصفحة كـ PDF");
+        }
+      });
+
+      // DevTools Detection via debugger timing (safe across Windows DPI scaling & zoom)
+      let devToolsDetected = false;
+      function handleDevToolsState(isOpen) {
+        const overlay = document.getElementById("devtools-security-overlay");
+        if (!overlay) return;
+
+        if (isOpen) {
+          devToolsDetected = true;
+          overlay.classList.remove("hidden");
+          if (examState.active && !examState.submitted) {
+            triggerZeroToleranceTermination("رصد فتح أدوات المطورين (DevTools) أثناء الاختبار");
+          }
+        } else if (devToolsDetected) {
+          devToolsDetected = false;
+          overlay.classList.add("hidden");
+        }
+      }
+
+      setInterval(function () {
+        const t0 = performance.now();
+        (function () {}).constructor("debugger")();
+        const t1 = performance.now();
+        handleDevToolsState((t1 - t0) > 120);
+      }, 1500);
+
+      // Zero-Tolerance Tab/App Switch & Back Button Listeners
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden && examState.active && !examState.submitted) {
+          triggerZeroToleranceTermination("مغادرة تبويب أو شاشة الاختبار");
+        }
+      });
+
+      window.addEventListener("blur", function () {
+        if (examState.active && !examState.submitted) {
+          triggerZeroToleranceTermination("فقدان التركيز / تبديل التطبيق أثناء الاختبار");
+        }
+      });
+
+      window.addEventListener("pagehide", function () {
+        if (examState.active && !examState.submitted) {
+          triggerZeroToleranceTermination("إغلاق أو مغادرة صفحة الاختبار");
+        }
+      });
+
+      window.addEventListener("popstate", function () {
+        if (examState.active && !examState.submitted) {
+          history.pushState(null, "", location.href);
+          triggerZeroToleranceTermination("محاولة استخدام زر الرجوع (Back) أثناء الاختبار");
+        }
+      });
+
+      // ---------------------------------------------------------
+      // 2. SEALED 24-MODEL QUESTION VAULT (STRICT SYLLABUS)
+      //    - Single-step LM35 equation: analogRead(A0) * (500.0 / 1023.0)
+      //    - gpiozero LED ONLY uses led.on() and led.off()
+      //    - LiquidCrystal NEVER uses lcd.clear()
+      //    - Conflict tags (`requires` / `exposes`) prevent cross-question leaks
+      // ---------------------------------------------------------
+      const RAW_BANK = {
+        // 24 distinct items for Question 1 Part A (3 picked per student = 1.5 Marks)
+        q1a: [
+          {
+            id: "1A-01",
+            prompt: "An Ultrasonic sensor returns a pulse duration of 1000 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
+            answers: ["17", "17cm", "17.0", "17.0cm"],
+            requires: ["ultrasonic_math"],
+            exposes: ["speed_0.034"]
+          },
+          {
+            id: "1A-02",
+            prompt: "An Ultrasonic sensor returns a pulse duration of 2000 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
+            answers: ["34", "34cm", "34.0", "34.0cm"],
+            requires: ["ultrasonic_math"],
+            exposes: ["speed_0.034"]
+          },
+          {
+            id: "1A-03",
+            prompt: "An Ultrasonic sensor returns a pulse duration of 500 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
+            answers: ["8.5", "8.5cm"],
+            requires: ["ultrasonic_math"],
+            exposes: ["speed_0.034"]
+          },
+          {
+            id: "1A-04",
+            prompt: "An Ultrasonic sensor returns a pulse duration of 1500 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
+            answers: ["25.5", "25.5cm"],
+            requires: ["ultrasonic_math"],
+            exposes: ["speed_0.034"]
+          },
+          {
+            id: "1A-05",
+            prompt: "An Ultrasonic sensor returns a pulse duration of 3000 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
+            answers: ["51", "51cm", "51.0", "51.0cm"],
+            requires: ["ultrasonic_math"],
+            exposes: ["speed_0.034"]
+          },
+          {
+            id: "1A-06",
+            prompt: "An Ultrasonic sensor returns a pulse duration of 400 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
+            answers: ["6.8", "6.8cm"],
+            requires: ["ultrasonic_math"],
+            exposes: ["speed_0.034"]
+          },
+          {
+            id: "1A-07",
+            prompt: "An Ultrasonic sensor returns a pulse duration of 2500 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
+            answers: ["42.5", "42.5cm"],
+            requires: ["ultrasonic_math"],
+            exposes: ["speed_0.034"]
+          },
+          {
+            id: "1A-08",
+            prompt: "If an object is 17 cm away from an Ultrasonic sensor, what is the expected Echo pulse duration in µs?",
+            answers: ["1000", "1000us", "1000µs"],
+            requires: ["ultrasonic_math"],
+            exposes: []
+          },
+          {
+            id: "1A-09",
+            prompt: "What is the analogWrite() duty cycle value (0–255) on Arduino Uno for 50% LED brightness?",
+            answers: ["128", "127", "127.5"],
+            requires: ["pwm_50"],
+            exposes: ["analogWrite"]
+          },
+          {
+            id: "1A-10",
+            prompt: "What is the analogWrite() duty cycle value (0–255) on Arduino Uno for 25% LED brightness?",
+            answers: ["64", "63", "63.75"],
+            requires: ["pwm_25"],
+            exposes: ["analogWrite"]
+          },
+          {
+            id: "1A-11",
+            prompt: "What is the analogWrite() duty cycle value (0–255) on Arduino Uno for 100% full LED brightness?",
+            answers: ["255"],
+            requires: ["pwm_100"],
+            exposes: ["analogWrite"]
+          },
+          {
+            id: "1A-12",
+            prompt: "What is the analogWrite() duty cycle value (0–255) on Arduino Uno for ~75% LED brightness?",
+            answers: ["191", "192", "191.25"],
+            requires: ["pwm_75"],
+            exposes: ["analogWrite"]
+          },
+          {
+            id: "1A-13",
+            prompt: "Which Arduino built-in function is used to generate a PWM analog-like signal on a PWM digital pin?",
+            answers: ["analogWrite", "analogWrite()"],
+            requires: ["analogWrite"],
+            exposes: []
+          },
+          {
+            id: "1A-14",
+            prompt: "Which symbol is printed next to PWM-capable digital pins (3, 5, 6, 9, 10, 11) on an Arduino Uno board?",
+            answers: ["~", "tilde"],
+            requires: ["pwm_symbol"],
+            exposes: []
+          },
+          {
+            id: "1A-15",
+            prompt: "An LM35 temperature sensor outputs 250 mV (0.25 V). What is the measured temperature in °C?",
+            answers: ["25", "25c", "25°c", "25.0"],
+            requires: ["lm35_math"],
+            exposes: []
+          },
+          {
+            id: "1A-16",
+            prompt: "An LM35 temperature sensor outputs 320 mV (0.32 V). What is the measured temperature in °C?",
+            answers: ["32", "32c", "32°c", "32.0"],
+            requires: ["lm35_math"],
+            exposes: []
+          },
+          {
+            id: "1A-17",
+            prompt: "An LM35 temperature sensor outputs 180 mV (0.18 V). What is the measured temperature in °C?",
+            answers: ["18", "18c", "18°c", "18.0"],
+            requires: ["lm35_math"],
+            exposes: []
+          },
+          {
+            id: "1A-18",
+            prompt: "An LM35 temperature sensor outputs 0.45 V (450 mV). What is the measured temperature in °C?",
+            answers: ["45", "45c", "45°c", "45.0"],
+            requires: ["lm35_math"],
+            exposes: []
+          },
+          {
+            id: "1A-19",
+            prompt: "If an LM35 sensor measures 40 °C, what is its output voltage in millivolts (mV)?",
+            answers: ["400", "400mv"],
+            requires: ["lm35_math"],
+            exposes: []
+          },
+          {
+            id: "1A-20",
+            prompt: "What is the scale factor of the LM35 temperature sensor (how many mV per 1 °C)?",
+            answers: ["10", "10mv", "10mv/c", "10mv/°c"],
+            requires: ["lm35_scale"],
+            exposes: []
+          },
+          {
+            id: "1A-21",
+            prompt: "Which Arduino function measures the duration (in microseconds) of the HIGH pulse on the Ultrasonic Echo pin?",
+            answers: ["pulseIn", "pulseIn()"],
+            requires: ["pulseIn"],
+            exposes: []
+          },
+          {
+            id: "1A-22",
+            prompt: "How long (in microseconds) must the Trig pin be kept HIGH to trigger an HC-SR04 Ultrasonic measurement?",
+            answers: ["10", "10us", "10µs"],
+            requires: ["trig_10us"],
+            exposes: []
+          },
+          {
+            id: "1A-23",
+            prompt: "In lcd.begin(16, 2), how many columns and rows does the LCD have? (Write as: columns, rows)",
+            answers: ["16,2", "16x2", "16and2", "16columns,2rows", "16columnsand2rows"],
+            requires: ["lcd_dims"],
+            exposes: ["lcd.begin"]
+          },
+          {
+            id: "1A-24",
+            prompt: "Which type of Arduino pins (Analog or Digital) is used to read the LM35 temperature sensor output?",
+            answers: ["analog", "analogpins", "a0-a5", "a0"],
+            requires: ["analog_pins"],
+            exposes: []
+          }
+        ],
+
+        // 24 distinct Arduino code blocks for Question 1 Part B (1 picked per student = 1.5 Marks)
+        q1b: [
+          {
+            id: "1B-01",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, PWM LED (pin 9), and Buzzer (pin 8).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  {{0}}(16, 2); // 1. Initialize 16x2 LCD",
+              "  pinMode(9, OUTPUT);",
+              "  pinMode(8, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A0) * (500.0 / 1023.0);",
+              "  lcd.setCursor(0, 0);",
+              "  lcd.print(temp);",
+              "  if (temp > 30) {",
+              "    {{1}}(9, 128); // 2. Turn ON LED at 50% PWM brightness",
+              "    {{2}}(8, HIGH); // 3. Turn ON Buzzer",
+              "  }",
+              "}"
+            ],
+            blanks: [
+              { answers: ["lcd.begin", "begin"] },
+              { answers: ["analogWrite"] },
+              { answers: ["digitalWrite"] }
+            ],
+            requires: ["lcd.begin", "analogWrite", "digitalWrite"],
+            exposes: ["LiquidCrystal", "pinMode", "analogRead", "lm35_500", "lm35_1023", "lcd.setCursor", "lcd.print", "pwm_50", "HIGH"]
+          },
+          {
+            id: "1B-02",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 6).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(6, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A0) * ({{0}} / 1023.0); // 1. LM35 conversion numerator",
+              "  lcd.{{1}}(0, 1); // 2. Move cursor to column 0, row 1",
+              "  lcd.print(temp);",
+              "  analogWrite(6, {{2}}); // 3. Set LED to 50% brightness",
+              "}"
+            ],
+            blanks: [
+              { answers: ["500", "500.0", "100", "100.0"] },
+              { answers: ["setCursor", "lcd.setCursor"] },
+              { answers: ["128", "127"] }
+            ],
+            requires: ["lm35_500", "lcd.setCursor", "pwm_50"],
+            exposes: ["LiquidCrystal", "lcd.begin", "pinMode", "analogRead", "lm35_1023", "lcd.print", "analogWrite"]
+          },
+          {
+            id: "1B-03",
+            hardware: "LM35 Temperature Sensor (pin A1), 16x2 LCD, and Buzzer (pin 7).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  {{0}}(7, OUTPUT); // 1. Configure Buzzer pin as output",
+              "}",
+              "void loop() {",
+              "  float temp = {{1}}(A1) * (500.0 / 1023.0); // 2. Read analog pin A1",
+              "  lcd.setCursor(0, 0);",
+              "  lcd.{{2}}(temp); // 3. Display temperature on LCD",
+              "}"
+            ],
+            blanks: [
+              { answers: ["pinMode"] },
+              { answers: ["analogRead"] },
+              { answers: ["print", "lcd.print"] }
+            ],
+            requires: ["pinMode", "analogRead", "lcd.print"],
+            exposes: ["LiquidCrystal", "lcd.begin", "lm35_500", "lm35_1023", "lcd.setCursor"]
+          },
+          {
+            id: "1B-04",
+            hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 9, Echo on pin 10).",
+            lines: [
+              "const int trigPin = 9;",
+              "const int echoPin = 10;",
+              "void setup() {",
+              "  pinMode(trigPin, OUTPUT);",
+              "  pinMode(echoPin, {{0}}); // 1. Set Echo pin mode",
+              "}",
+              "void loop() {",
+              "  digitalWrite(trigPin, HIGH);",
+              "  delayMicroseconds(10);",
+              "  digitalWrite(trigPin, LOW);",
+              "  long duration = {{1}}(echoPin, HIGH); // 2. Measure Echo pulse duration",
+              "  float distance = (duration * 0.034) / {{2}}; // 3. Divide by round-trip factor",
+              "}"
+            ],
+            blanks: [
+              { answers: ["INPUT"] },
+              { answers: ["pulseIn"] },
+              { answers: ["2", "2.0"] }
+            ],
+            requires: ["INPUT", "pulseIn", "div_2"],
+            exposes: ["pinMode", "digitalWrite", "trig_10us", "speed_0.034"]
+          },
+          {
+            id: "1B-05",
+            hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 6, Echo on pin 7).",
+            lines: [
+              "const int trig = 6;",
+              "const int echo = 7;",
+              "void setup() {",
+              "  pinMode(trig, {{0}}); // 1. Set Trig pin mode",
+              "  pinMode(echo, INPUT);",
+              "}",
+              "void loop() {",
+              "  digitalWrite(trig, HIGH);",
+              "  {{1}}(10); // 2. Wait 10 microseconds",
+              "  digitalWrite(trig, LOW);",
+              "  long t = pulseIn(echo, HIGH);",
+              "  float d = (t * {{2}}) / 2.0; // 3. Speed of sound in cm/us",
+              "}"
+            ],
+            blanks: [
+              { answers: ["OUTPUT"] },
+              { answers: ["delayMicroseconds"] },
+              { answers: ["0.034", ".034"] }
+            ],
+            requires: ["OUTPUT", "delayMicroseconds", "speed_0.034"],
+            exposes: ["pinMode", "digitalWrite", "trig_10us", "pulseIn"]
+          },
+          {
+            id: "1B-06",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and LED (pin 5).",
+            lines: [
+              "#include <{{0}}.h> // 1. Include LCD header library",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(5, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A0) * (500.0 / {{1}}); // 2. 10-bit ADC max value",
+              "  lcd.setCursor(0, 0);",
+              "  lcd.print(temp);",
+              "  analogWrite(5, {{2}}); // 3. Set LED to 25% brightness",
+              "}"
+            ],
+            blanks: [
+              { answers: ["LiquidCrystal"] },
+              { answers: ["1023", "1023.0", "1024", "1024.0"] },
+              { answers: ["64", "63"] }
+            ],
+            requires: ["LiquidCrystal", "lm35_1023", "pwm_25"],
+            exposes: ["lcd.begin", "pinMode", "analogRead", "lm35_500", "lcd.setCursor", "lcd.print", "analogWrite"]
+          },
+          {
+            id: "1B-07",
+            hardware: "16x2 LCD, Buzzer (pin 7), and PWM LED (pin 5).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(7, {{0}}); // 1. Configure Buzzer pin",
+              "  pinMode(5, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  digitalWrite(7, {{1}}); // 2. Turn Buzzer OFF",
+              "  {{2}}(5, 255); // 3. Turn LED ON at 100% PWM",
+              "}"
+            ],
+            blanks: [
+              { answers: ["OUTPUT"] },
+              { answers: ["LOW", "0"] },
+              { answers: ["analogWrite"] }
+            ],
+            requires: ["OUTPUT", "LOW", "analogWrite"],
+            exposes: ["LiquidCrystal", "lcd.begin", "pinMode", "digitalWrite", "pwm_100"]
+          },
+          {
+            id: "1B-08",
+            hardware: "LM35 Temperature Sensor (pin A2), 16x2 LCD, and PWM LED (pin 10).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  {{0}}(16, 2); // 1. Initialize LCD columns and rows",
+              "  pinMode(10, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = {{1}}(A2) * (500.0 / 1023.0); // 2. Read analog sensor A2",
+              "  lcd.setCursor(0, 0);",
+              "  lcd.print(temp);",
+              "  analogWrite(10, {{2}}); // 3. Set PWM to ~75% brightness",
+              "}"
+            ],
+            blanks: [
+              { answers: ["lcd.begin", "begin"] },
+              { answers: ["analogRead"] },
+              { answers: ["191", "192"] }
+            ],
+            requires: ["lcd.begin", "analogRead", "pwm_75"],
+            exposes: ["LiquidCrystal", "pinMode", "lm35_500", "lm35_1023", "lcd.setCursor", "lcd.print", "analogWrite"]
+          },
+          {
+            id: "1B-09",
+            hardware: "16x2 LCD and Buzzer (pin 8).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(8, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  lcd.{{0}}(0, 0); // 1. Set cursor to top-left",
+              "  lcd.{{1}}(\"Alert!\"); // 2. Print text message on LCD",
+              "  digitalWrite(8, {{2}}); // 3. Activate Buzzer",
+              "}"
+            ],
+            blanks: [
+              { answers: ["setCursor", "lcd.setCursor"] },
+              { answers: ["print", "lcd.print"] },
+              { answers: ["HIGH", "1"] }
+            ],
+            requires: ["lcd.setCursor", "lcd.print", "HIGH"],
+            exposes: ["LiquidCrystal", "lcd.begin", "pinMode", "digitalWrite"]
+          },
+          {
+            id: "1B-10",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 11).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(11, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A0) * ({{0}} / 1023.0); // 1. LM35 multiplier",
+              "  lcd.setCursor(0, 0);",
+              "  lcd.print(temp);",
+              "  {{1}}(11, 128); // 2. Set 50% PWM brightness on pin 11",
+              "  {{2}}(500); // 3. Delay 500 milliseconds",
+              "}"
+            ],
+            blanks: [
+              { answers: ["500", "500.0", "100", "100.0"] },
+              { answers: ["analogWrite"] },
+              { answers: ["delay"] }
+            ],
+            requires: ["lm35_500", "analogWrite", "delay"],
+            exposes: ["LiquidCrystal", "lcd.begin", "pinMode", "analogRead", "lm35_1023", "lcd.setCursor", "lcd.print", "pwm_50"]
+          },
+          {
+            id: "1B-11",
+            hardware: "16x2 LCD and Buzzer (pin 4).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(4, {{0}}); // 1. Configure Buzzer pin 4",
+              "}",
+              "void loop() {",
+              "  lcd.setCursor(0, {{1}}); // 2. Select second row (index 1)",
+              "  lcd.print(\"Temp OK\");",
+              "  digitalWrite(4, {{2}}); // 3. Turn OFF Buzzer",
+              "}"
+            ],
+            blanks: [
+              { answers: ["OUTPUT"] },
+              { answers: ["1"] },
+              { answers: ["LOW", "0"] }
+            ],
+            requires: ["OUTPUT", "lcd_row1", "LOW"],
+            exposes: ["LiquidCrystal", "lcd.begin", "pinMode", "lcd.setCursor", "lcd.print", "digitalWrite"]
+          },
+          {
+            id: "1B-12",
+            hardware: "LM35 Temperature Sensor (pin A3), 16x2 LCD, and PWM LED (pin 6).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "{{0}} lcd(12, 11, 5, 4, 3, 2); // 1. Declare LCD object type",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(6, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = {{1}}(A3) * (500.0 / 1023.0); // 2. Read LM35 on A3",
+              "  lcd.print(temp);",
+              "  analogWrite(6, {{2}}); // 3. Turn LED completely OFF via PWM",
+              "}"
+            ],
+            blanks: [
+              { answers: ["LiquidCrystal"] },
+              { answers: ["analogRead"] },
+              { answers: ["0"] }
+            ],
+            requires: ["LiquidCrystal", "analogRead", "pwm_0"],
+            exposes: ["lcd.begin", "pinMode", "lm35_500", "lm35_1023", "lcd.print", "analogWrite"]
+          },
+          {
+            id: "1B-13",
+            hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 8, Echo on pin 9) and Buzzer (pin 4).",
+            lines: [
+              "void setup() {",
+              "  pinMode(8, OUTPUT);",
+              "  pinMode(9, {{0}}); // 1. Echo pin mode",
+              "  pinMode(4, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  digitalWrite(8, HIGH);",
+              "  delayMicroseconds(10);",
+              "  digitalWrite(8, LOW);",
+              "  long dur = {{1}}(9, HIGH); // 2. Read echo pulse width",
+              "  float dist = (dur * 0.034) / 2.0;",
+              "  if (dist < 15) digitalWrite(4, {{2}}); // 3. Turn Buzzer ON",
+              "}"
+            ],
+            blanks: [
+              { answers: ["INPUT"] },
+              { answers: ["pulseIn"] },
+              { answers: ["HIGH", "1"] }
+            ],
+            requires: ["INPUT", "pulseIn", "HIGH"],
+            exposes: ["pinMode", "digitalWrite", "trig_10us", "speed_0.034"]
+          },
+          {
+            id: "1B-14",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 3).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(3, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A0) * (500.0 / {{0}}); // 1. ADC resolution max index",
+              "  lcd.{{1}}(0, 0); // 2. Position cursor at top-left",
+              "  lcd.print(temp);",
+              "  analogWrite(3, {{2}}); // 3. Full PWM brightness",
+              "}"
+            ],
+            blanks: [
+              { answers: ["1023", "1023.0", "1024", "1024.0"] },
+              { answers: ["setCursor", "lcd.setCursor"] },
+              { answers: ["255"] }
+            ],
+            requires: ["lm35_1023", "lcd.setCursor", "pwm_100"],
+            exposes: ["LiquidCrystal", "lcd.begin", "pinMode", "analogRead", "lm35_500", "lcd.print", "analogWrite"]
+          },
+          {
+            id: "1B-15",
+            hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 10, Echo on pin 11) and 16x2 LCD.",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  {{0}}(16, 2); // 1. Start 16x2 LCD",
+              "  pinMode(10, OUTPUT);",
+              "  pinMode(11, INPUT);",
+              "}",
+              "void loop() {",
+              "  digitalWrite(10, HIGH);",
+              "  {{1}}(10); // 2. 10us trigger pulse",
+              "  digitalWrite(10, LOW);",
+              "  long d = (pulseIn(11, HIGH) * {{2}}) / 2.0; // 3. Speed of sound",
+              "}"
+            ],
+            blanks: [
+              { answers: ["lcd.begin", "begin"] },
+              { answers: ["delayMicroseconds"] },
+              { answers: ["0.034", ".034"] }
+            ],
+            requires: ["lcd.begin", "delayMicroseconds", "speed_0.034"],
+            exposes: ["LiquidCrystal", "pinMode", "digitalWrite", "trig_10us", "pulseIn"]
+          },
+          {
+            id: "1B-16",
+            hardware: "LM35 Temperature Sensor (pin A1), 16x2 LCD, and Buzzer (pin 9).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  {{0}}(9, OUTPUT); // 1. Set pin 9 direction",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A1) * ({{1}} / 1023.0); // 2. LM35 scaling factor",
+              "  lcd.setCursor(0, 0);",
+              "  lcd.{{2}}(temp); // 3. Write temp to LCD",
+              "}"
+            ],
+            blanks: [
+              { answers: ["pinMode"] },
+              { answers: ["500", "500.0", "100", "100.0"] },
+              { answers: ["print", "lcd.print"] }
+            ],
+            requires: ["pinMode", "lm35_500", "lcd.print"],
+            exposes: ["LiquidCrystal", "lcd.begin", "analogRead", "lm35_1023", "lcd.setCursor"]
+          },
+          {
+            id: "1B-17",
+            hardware: "PWM LED (pin 9) and Buzzer (pin 8).",
+            lines: [
+              "void setup() {",
+              "  pinMode(9, {{0}}); // 1. LED pin mode",
+              "  pinMode(8, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  {{1}}(9, 64); // 2. Set LED to 25% PWM brightness",
+              "  digitalWrite(8, {{2}}); // 3. Silence the buzzer",
+              "}"
+            ],
+            blanks: [
+              { answers: ["OUTPUT"] },
+              { answers: ["analogWrite"] },
+              { answers: ["LOW", "0"] }
+            ],
+            requires: ["OUTPUT", "analogWrite", "LOW"],
+            exposes: ["pinMode", "pwm_25", "digitalWrite"]
+          },
+          {
+            id: "1B-18",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 6).",
+            lines: [
+              "#include <{{0}}.h> // 1. LCD library name",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(6, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = {{1}}(A0) * (500.0 / 1023.0); // 2. Read analog channel A0",
+              "  analogWrite(6, {{2}}); // 3. Set 50% PWM duty cycle",
+              "}"
+            ],
+            blanks: [
+              { answers: ["LiquidCrystal"] },
+              { answers: ["analogRead"] },
+              { answers: ["128", "127"] }
+            ],
+            requires: ["LiquidCrystal", "analogRead", "pwm_50"],
+            exposes: ["lcd.begin", "pinMode", "lm35_500", "lm35_1023", "analogWrite"]
+          },
+          {
+            id: "1B-19",
+            hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 5, Echo on pin 6).",
+            lines: [
+              "void setup() {",
+              "  pinMode(5, OUTPUT);",
+              "  pinMode(6, {{0}}); // 1. Configure Echo pin",
+              "}",
+              "void loop() {",
+              "  {{1}}(5, HIGH); // 2. Set Trig HIGH",
+              "  delayMicroseconds(10);",
+              "  digitalWrite(5, LOW);",
+              "  long duration = pulseIn(6, HIGH);",
+              "  float cm = (duration * 0.034) / {{2}}; // 3. Divide by 2",
+              "}"
+            ],
+            blanks: [
+              { answers: ["INPUT"] },
+              { answers: ["digitalWrite"] },
+              { answers: ["2", "2.0"] }
+            ],
+            requires: ["INPUT", "digitalWrite", "div_2"],
+            exposes: ["pinMode", "trig_10us", "pulseIn", "speed_0.034"]
+          },
+          {
+            id: "1B-20",
+            hardware: "LM35 Temperature Sensor (pin A2), 16x2 LCD, and Buzzer (pin 7).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(7, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A2) * (500.0 / {{0}}); // 1. 10-bit ADC denominator",
+              "  lcd.{{1}}(0, 1); // 2. Move cursor to second row",
+              "  lcd.print(temp);",
+              "  digitalWrite(7, {{2}}); // 3. Turn ON Buzzer",
+              "}"
+            ],
+            blanks: [
+              { answers: ["1023", "1023.0", "1024", "1024.0"] },
+              { answers: ["setCursor", "lcd.setCursor"] },
+              { answers: ["HIGH", "1"] }
+            ],
+            requires: ["lm35_1023", "lcd.setCursor", "HIGH"],
+            exposes: ["LiquidCrystal", "lcd.begin", "pinMode", "analogRead", "lm35_500", "lcd.print", "digitalWrite"]
+          },
+          {
+            id: "1B-21",
+            hardware: "16x2 LCD and PWM LED (pin 11).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  {{0}}(16, 2); // 1. Initialize LCD",
+              "  pinMode(11, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  lcd.{{1}}(\"PWM Active\"); // 2. Display string on LCD",
+              "  {{2}}(11, 191); // 3. Output ~75% PWM signal",
+              "}"
+            ],
+            blanks: [
+              { answers: ["lcd.begin", "begin"] },
+              { answers: ["print", "lcd.print"] },
+              { answers: ["analogWrite"] }
+            ],
+            requires: ["lcd.begin", "lcd.print", "analogWrite"],
+            exposes: ["LiquidCrystal", "pinMode", "pwm_75"]
+          },
+          {
+            id: "1B-22",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and LED (pin 9).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  {{0}}(9, OUTPUT); // 1. Configure pin 9",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A0) * ({{1}} / 1023.0); // 2. LM35 numerator",
+              "  if (temp > 28) digitalWrite(9, {{2}}); // 3. Turn ON LED",
+              "}"
+            ],
+            blanks: [
+              { answers: ["pinMode"] },
+              { answers: ["500", "500.0", "100", "100.0"] },
+              { answers: ["HIGH", "1"] }
+            ],
+            requires: ["pinMode", "lm35_500", "HIGH"],
+            exposes: ["LiquidCrystal", "lcd.begin", "analogRead", "lm35_1023", "digitalWrite"]
+          },
+          {
+            id: "1B-23",
+            hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 3, Echo on pin 4) and LED (pin 13).",
+            lines: [
+              "void setup() {",
+              "  pinMode(3, OUTPUT);",
+              "  pinMode(4, INPUT);",
+              "  pinMode(13, {{0}}); // 1. LED pin mode",
+              "}",
+              "void loop() {",
+              "  digitalWrite(3, HIGH);",
+              "  {{1}}(10); // 2. Microsecond delay",
+              "  digitalWrite(3, LOW);",
+              "  long t = {{2}}(4, HIGH); // 3. Measure echo pulse",
+              "}"
+            ],
+            blanks: [
+              { answers: ["OUTPUT"] },
+              { answers: ["delayMicroseconds"] },
+              { answers: ["pulseIn"] }
+            ],
+            requires: ["OUTPUT", "delayMicroseconds", "pulseIn"],
+            exposes: ["pinMode", "digitalWrite", "trig_10us"]
+          },
+          {
+            id: "1B-24",
+            hardware: "LM35 Temperature Sensor (pin A1), 16x2 LCD, and PWM LED (pin 5).",
+            lines: [
+              "#include <LiquidCrystal.h>",
+              "{{0}} lcd(12, 11, 5, 4, 3, 2); // 1. LCD class name",
+              "void setup() {",
+              "  lcd.begin(16, 2);",
+              "  pinMode(5, OUTPUT);",
+              "}",
+              "void loop() {",
+              "  float temp = analogRead(A1) * (500.0 / {{1}}); // 2. ADC max index",
+              "  analogWrite(5, {{2}}); // 3. Set LED to 100% PWM",
+              "}"
+            ],
+            blanks: [
+              { answers: ["LiquidCrystal"] },
+              { answers: ["1023", "1023.0", "1024", "1024.0"] },
+              { answers: ["255"] }
+            ],
+            requires: ["LiquidCrystal", "lm35_1023", "pwm_100"],
+            exposes: ["lcd.begin", "pinMode", "analogRead", "lm35_500", "analogWrite"]
+          }
+        ],
+
+        // 24 distinct items for Question 2 Part A (2 picked per student = 1.0 Mark)
+        q2a: [
+          {
+            id: "2A-01",
+            prompt: "Which board is a Microcontroller (MCU) and which is a Single-Board Computer / Microprocessor (SBC): Arduino or Raspberry Pi?",
+            answers: ["arduinomcuraspberrypisbc", "arduinomicrocontrollerraspberrypimicroprocessor", "arduinomicrocontrollerraspberrypisbc", "mcuandsbc"],
+            requires: ["mcu_vs_sbc"],
+            exposes: []
+          },
+          {
+            id: "2A-02",
+            prompt: "Which numbering mode in RPi.GPIO uses the physical pin numbers (1 to 40) on the Raspberry Pi header?",
+            answers: ["GPIO.BOARD", "BOARD"],
+            requires: ["gpio_board"],
+            exposes: ["RPi.GPIO"]
+          },
+          {
+            id: "2A-03",
+            prompt: "Which numbering mode in RPi.GPIO uses the Broadcom SoC GPIO channel numbers (e.g., GPIO 17, GPIO 18)?",
+            answers: ["GPIO.BCM", "BCM"],
+            requires: ["gpio_bcm"],
+            exposes: ["RPi.GPIO"]
+          },
+          {
+            id: "2A-04",
+            prompt: "What is the default pin numbering mode used by the gpiozero library (BCM or BOARD)?",
+            answers: ["BCM", "GPIO.BCM"],
+            requires: ["gpiozero_bcm"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2A-05",
+            prompt: "Which board is better suited for strict real-time hardware control without Operating System delays: Arduino or Raspberry Pi?",
+            answers: ["arduino"],
+            requires: ["realtime_arduino"],
+            exposes: []
+          },
+          {
+            id: "2A-06",
+            prompt: "In RPi.GPIO, which function resets used GPIO pins back to a safe input state at the end of a script?",
+            answers: ["GPIO.cleanup", "GPIO.cleanup()", "cleanup", "cleanup()"],
+            requires: ["gpio_cleanup"],
+            exposes: ["RPi.GPIO"]
+          },
+          {
+            id: "2A-07",
+            prompt: "Does Raspberry Pi have built-in Analog Input pins (like Arduino's A0–A5)? Answer Yes or No.",
+            answers: ["no"],
+            requires: ["rpi_no_analog"],
+            exposes: []
+          },
+          {
+            id: "2A-08",
+            prompt: "What does GPIO stand for in Raspberry Pi?",
+            answers: ["generalpurposeinputoutput", "generalpurposeinput/output"],
+            requires: ["gpio_acronym"],
+            exposes: []
+          },
+          {
+            id: "2A-09",
+            prompt: "Which Python library is higher-level and simpler for beginners to control an LED: RPi.GPIO or gpiozero?",
+            answers: ["gpiozero"],
+            requires: ["gpiozero_highlevel"],
+            exposes: ["RPi.GPIO"]
+          },
+          {
+            id: "2A-10",
+            prompt: "Which board requires a full Operating System (such as Raspberry Pi OS) to boot and run programs: Arduino or Raspberry Pi?",
+            answers: ["raspberrypi", "rpi"],
+            requires: ["rpi_os"],
+            exposes: []
+          },
+          {
+            id: "2A-11",
+            prompt: "In RPi.GPIO, if an LED is connected to Physical Pin 7 (which is GPIO 4), what pin number do you pass to GPIO.setup() when using GPIO.BCM?",
+            answers: ["4", "gpio4"],
+            requires: ["bcm_pin4"],
+            exposes: ["RPi.GPIO", "GPIO.BCM"]
+          },
+          {
+            id: "2A-12",
+            prompt: "In RPi.GPIO, if an LED is connected to Physical Pin 11 (which is GPIO 17), what pin number do you pass to GPIO.setup() when using GPIO.BOARD?",
+            answers: ["11", "pin11"],
+            requires: ["board_pin11"],
+            exposes: ["RPi.GPIO", "GPIO.BOARD"]
+          },
+          {
+            id: "2A-13",
+            prompt: "Which board consumes significantly less power and is ideal for simple battery-powered sensor nodes: Arduino or Raspberry Pi?",
+            answers: ["arduino"],
+            requires: ["low_power_arduino"],
+            exposes: []
+          },
+          {
+            id: "2A-14",
+            prompt: "What does BCM stand for in GPIO.BCM?",
+            answers: ["broadcom", "broadcomsoc", "broadcomsocchannel"],
+            requires: ["bcm_acronym"],
+            exposes: ["GPIO.BCM"]
+          },
+          {
+            id: "2A-15",
+            prompt: "In RPi.GPIO, which constant is passed to GPIO.setup(pin, ...) to configure a pin for driving an LED?",
+            answers: ["GPIO.OUT", "OUT"],
+            requires: ["gpio_out"],
+            exposes: ["RPi.GPIO"]
+          },
+          {
+            id: "2A-16",
+            prompt: "In RPi.GPIO, which constant is passed to GPIO.output(pin, ...) to set a pin to 3.3V (ON)?",
+            answers: ["GPIO.HIGH", "HIGH", "1", "True"],
+            requires: ["gpio_high"],
+            exposes: ["RPi.GPIO"]
+          },
+          {
+            id: "2A-17",
+            prompt: "In RPi.GPIO, which constant is passed to GPIO.output(pin, ...) to set a pin to 0V (OFF)?",
+            answers: ["GPIO.LOW", "LOW", "0", "False"],
+            requires: ["gpio_low"],
+            exposes: ["RPi.GPIO"]
+          },
+          {
+            id: "2A-18",
+            prompt: "Which programming language is most commonly used with RPi.GPIO and gpiozero on Raspberry Pi?",
+            answers: ["python", "python3"],
+            requires: ["rpi_python"],
+            exposes: ["RPi.GPIO", "gpiozero"]
+          },
+          {
+            id: "2A-19",
+            prompt: "What is the logic voltage level of Raspberry Pi GPIO pins (3.3V or 5V)?",
+            answers: ["3.3", "3.3v"],
+            requires: ["rpi_3v3"],
+            exposes: []
+          },
+          {
+            id: "2A-20",
+            prompt: "How many pins are on the standard modern Raspberry Pi GPIO header (26 or 40)?",
+            answers: ["40", "40pins"],
+            requires: ["rpi_40pins"],
+            exposes: []
+          },
+          {
+            id: "2A-21",
+            prompt: "In gpiozero, if you write led = LED(17), does 17 refer to BCM or BOARD numbering?",
+            answers: ["BCM", "GPIO.BCM"],
+            requires: ["gpiozero_bcm"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2A-22",
+            prompt: "Which method in gpiozero turns an LED on (led.on() or led.off())?",
+            answers: ["led.on", "led.on()", "on", "on()"],
+            requires: ["gpiozero_on"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2A-23",
+            prompt: "Which method in gpiozero turns an LED off (led.on() or led.off())?",
+            answers: ["led.off", "led.off()", "off", "off()"],
+            requires: ["gpiozero_off"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2A-24",
+            prompt: "Which function in RPi.GPIO must be called BEFORE GPIO.setup() to select pin numbering?",
+            answers: ["GPIO.setmode", "GPIO.setmode()", "setmode", "setmode()"],
+            requires: ["gpio_setmode"],
+            exposes: ["RPi.GPIO"]
+          }
+        ],
+
+        // 24 distinct items for Question 2 Part B (2 picked per student = 1.0 Mark)
+        // Strictly uses ONLY led.on() and led.off() for gpiozero!
+        q2b: [
+          {
+            id: "2B-01",
+            prompt: "Spot and fix the error to turn ON an LED on GPIO 17 (Physical Pin 11):",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BOARD)",
+              "GPIO.setup(17, GPIO.OUT)",
+              "GPIO.output(17, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.setmode(GPIO.BCM)", "GPIO.BCM", "BCM", "GPIO.setup(11,GPIO.OUT)", "11"],
+            requires: ["gpio_bcm"],
+            exposes: ["RPi.GPIO", "GPIO.BOARD", "GPIO.OUT", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-02",
+            prompt: "Complete the missing line to turn ON an LED on GPIO 17 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(17)",
+              "____________________  # Turn ON the LED"
+            ],
+            answers: ["led.on()", "led.on"],
+            requires: ["gpiozero_on"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2B-03",
+            prompt: "Spot and fix the error to turn ON an LED on Physical Pin 13 (GPIO 27):",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(13, GPIO.OUT)",
+              "GPIO.output(13, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.setmode(GPIO.BOARD)", "GPIO.BOARD", "BOARD", "GPIO.setup(27,GPIO.OUT)", "27"],
+            requires: ["gpio_board"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.OUT", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-04",
+            prompt: "Complete the missing line to turn OFF an LED on GPIO 27 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(27)",
+              "____________________  # Turn OFF the LED"
+            ],
+            answers: ["led.off()", "led.off"],
+            requires: ["gpiozero_off"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2B-05",
+            prompt: "Spot and fix the ordering bug in this RPi.GPIO script:",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setup(18, GPIO.OUT)",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.output(18, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.setmode(GPIO.BCM)beforeGPIO.setup", "setmodebefore", "callGPIO.setmodebeforeGPIO.setup", "GPIO.setmode(GPIO.BCM)"],
+            requires: ["gpio_setmode"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.OUT", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-06",
+            prompt: "Complete the missing library name in the import statement:",
+            code: [
+              "from ____________ import LED",
+              "led = LED(18)",
+              "led.on()"
+            ],
+            answers: ["gpiozero"],
+            requires: ["gpiozero_lib"],
+            exposes: ["gpiozero_on"]
+          },
+          {
+            id: "2B-07",
+            prompt: "Spot and fix the pin direction error in this RPi.GPIO code:",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(23, GPIO.IN)",
+              "GPIO.output(23, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.OUT", "OUT", "GPIO.setup(23,GPIO.OUT)"],
+            requires: ["gpio_out"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-08",
+            prompt: "Spot and fix the invalid output constant to turn OFF an LED on GPIO 4:",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(4, GPIO.OUT)",
+              "GPIO.output(4, GPIO.OFF)"
+            ],
+            answers: ["GPIO.LOW", "LOW", "0", "False", "GPIO.output(4,GPIO.LOW)"],
+            requires: ["gpio_low"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.OUT"]
+          },
+          {
+            id: "2B-09",
+            prompt: "Complete the missing line to turn ON an LED on GPIO 4 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(4)",
+              "____________________  # Turn ON the LED"
+            ],
+            answers: ["led.on()", "led.on"],
+            requires: ["gpiozero_on"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2B-10",
+            prompt: "Complete the missing line to turn OFF an LED on GPIO 18 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(18)",
+              "____________________  # Turn OFF the LED"
+            ],
+            answers: ["led.off()", "led.off"],
+            requires: ["gpiozero_off"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2B-11",
+            prompt: "Spot and fix the invalid direction constant in this RPi.GPIO script:",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(25, GPIO.OUTPUT)",
+              "GPIO.output(25, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.OUT", "OUT", "GPIO.setup(25,GPIO.OUT)"],
+            requires: ["gpio_out"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-12",
+            prompt: "Spot and fix the invalid function name in this RPi.GPIO script:",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(6, GPIO.OUT)",
+              "GPIO.write(6, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.output", "output", "GPIO.output(6,GPIO.HIGH)"],
+            requires: ["gpio_output_fn"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.OUT", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-13",
+            prompt: "Complete the missing line to turn ON an LED on GPIO 25 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(25)",
+              "____________________  # Turn ON the LED"
+            ],
+            answers: ["led.on()", "led.on"],
+            requires: ["gpiozero_on"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2B-14",
+            prompt: "Complete the missing line to turn OFF an LED on GPIO 5 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(5)",
+              "____________________  # Turn OFF the LED"
+            ],
+            answers: ["led.off()", "led.off"],
+            requires: ["gpiozero_off"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2B-15",
+            prompt: "Spot and fix the error to turn ON an LED connected to Physical Pin 12 (GPIO 18):",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(12, GPIO.OUT)",
+              "GPIO.output(12, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.setmode(GPIO.BOARD)", "GPIO.BOARD", "BOARD", "GPIO.setup(18,GPIO.OUT)", "18"],
+            requires: ["gpio_board"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.OUT", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-16",
+            prompt: "Spot and fix the error to turn ON an LED on GPIO 22 (Physical Pin 15):",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BOARD)",
+              "GPIO.setup(22, GPIO.OUT)",
+              "GPIO.output(22, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.setmode(GPIO.BCM)", "GPIO.BCM", "BCM", "GPIO.setup(15,GPIO.OUT)", "15"],
+            requires: ["gpio_bcm"],
+            exposes: ["RPi.GPIO", "GPIO.BOARD", "GPIO.OUT", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-17",
+            prompt: "Complete the missing cleanup call at the end of an RPi.GPIO program:",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(17, GPIO.OUT)",
+              "____________________()  # Reset GPIO pins safely"
+            ],
+            answers: ["GPIO.cleanup", "GPIO.cleanup()", "cleanup", "cleanup()"],
+            requires: ["gpio_cleanup"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.OUT"]
+          },
+          {
+            id: "2B-18",
+            prompt: "Spot and fix the invalid output value to turn ON an LED on GPIO 17:",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(17, GPIO.OUT)",
+              "GPIO.output(17, GPIO.ON)"
+            ],
+            answers: ["GPIO.HIGH", "HIGH", "1", "True", "GPIO.output(17,GPIO.HIGH)"],
+            requires: ["gpio_high"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.OUT"]
+          },
+          {
+            id: "2B-19",
+            prompt: "Complete the missing line to turn ON an LED on GPIO 23 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(23)",
+              "____________________  # Turn ON the LED"
+            ],
+            answers: ["led.on()", "led.on"],
+            requires: ["gpiozero_on"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2B-20",
+            prompt: "Complete the missing line to turn OFF an LED on GPIO 6 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(6)",
+              "____________________  # Turn OFF the LED"
+            ],
+            answers: ["led.off()", "led.off"],
+            requires: ["gpiozero_off"],
+            exposes: ["gpiozero"]
+          },
+          {
+            id: "2B-21",
+            prompt: "Spot and fix the error to turn ON an LED connected to Physical Pin 16 (GPIO 23):",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BCM)",
+              "GPIO.setup(16, GPIO.OUT)",
+              "GPIO.output(16, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.setmode(GPIO.BOARD)", "GPIO.BOARD", "BOARD", "GPIO.setup(23,GPIO.OUT)", "23"],
+            requires: ["gpio_board"],
+            exposes: ["RPi.GPIO", "GPIO.BCM", "GPIO.OUT", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-22",
+            prompt: "Spot and fix the error to turn ON an LED on GPIO 5 (Physical Pin 29):",
+            code: [
+              "import RPi.GPIO as GPIO",
+              "GPIO.setmode(GPIO.BOARD)",
+              "GPIO.setup(5, GPIO.OUT)",
+              "GPIO.output(5, GPIO.HIGH)"
+            ],
+            answers: ["GPIO.setmode(GPIO.BCM)", "GPIO.BCM", "BCM", "GPIO.setup(29,GPIO.OUT)", "29"],
+            requires: ["gpio_bcm"],
+            exposes: ["RPi.GPIO", "GPIO.BOARD", "GPIO.OUT", "GPIO.HIGH"]
+          },
+          {
+            id: "2B-23",
+            prompt: "Complete the missing class name to control an LED in gpiozero:",
+            code: [
+              "from gpiozero import ________",
+              "led = LED(17)",
+              "led.off()"
+            ],
+            answers: ["LED"],
+            requires: ["gpiozero_led_cls"],
+            exposes: ["gpiozero", "gpiozero_off"]
+          },
+          {
+            id: "2B-24",
+            prompt: "Complete the missing line to turn OFF an LED on GPIO 12 using gpiozero:",
+            code: [
+              "from gpiozero import LED",
+              "led = LED(12)",
+              "____________________  # Turn OFF the LED"
+            ],
+            answers: ["led.off()", "led.off"],
+            requires: ["gpiozero_off"],
+            exposes: ["gpiozero"]
+          }
+        ]
+      };
+
+      // Seal the question bank inside an XOR byte buffer so plain text isn't sitting in memory
+      const VAULT_XOR_KEY = [0x5A, 0xA5, 0x3C, 0xC3, 0x7E, 0x81, 0x19, 0x91];
+      function sealObject(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        const sealed = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i++) {
+          sealed[i] = bytes[i] ^ VAULT_XOR_KEY[i % VAULT_XOR_KEY.length];
+        }
+        return sealed;
+      }
+      function unsealObject(sealedBytes) {
+        const plain = new Uint8Array(sealedBytes.length);
+        for (let i = 0; i < sealedBytes.length; i++) {
+          plain[i] = sealedBytes[i] ^ VAULT_XOR_KEY[i % VAULT_XOR_KEY.length];
+        }
+        return JSON.parse(new TextDecoder().decode(plain));
+      }
+
+      const SEALED_BANK = sealObject(RAW_BANK);
+      // Wipe plain-text RAW_BANK properties immediately
+      delete RAW_BANK.q1a;
+      delete RAW_BANK.q1b;
+      delete RAW_BANK.q2a;
+      delete RAW_BANK.q2b;
+
+      // ---------------------------------------------------------
+      // 3. CONFLICT-FREE RANDOM EXAM ASSEMBLER (24-MODEL POOL)
+      // ---------------------------------------------------------
+      function pickRandomSubset(arr, count) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy.slice(0, count);
+      }
+
+      function isSelectionConflictFree(q1aList, q1bItem, q2aList, q2bList) {
+        const allItems = [...q1aList, q1bItem, ...q2aList, ...q2bList];
+        const allRequires = new Set();
+
+        for (let i = 0; i < allItems.length; i++) {
+          const reqs = allItems[i].requires || [];
+          for (let r = 0; r < reqs.length; r++) {
+            // Prevent testing the exact same concept twice in one exam
+            if (allRequires.has(reqs[r])) return false;
+            allRequires.add(reqs[r]);
+          }
+        }
+
+        // Prevent any question/code snippet from exposing an answer required by another question
+        for (let i = 0; i < allItems.length; i++) {
+          const item = allItems[i];
+          const itemReqs = item.requires || [];
+          for (let j = 0; j < allItems.length; j++) {
+            if (i === j) continue;
+            const otherExposes = allItems[j].exposes || [];
+            for (let k = 0; k < itemReqs.length; k++) {
+              if (otherExposes.includes(itemReqs[k])) {
+                return false;
+              }
+            }
+          }
+        }
+        return true;
+      }
+
+      function assembleConflictFreeExam() {
+        const bank = unsealObject(SEALED_BANK);
+        let chosen = null;
+
+        for (let attempt = 0; attempt < 400; attempt++) {
+          const q1a = pickRandomSubset(bank.q1a, 3);
+          const q1b = pickRandomSubset(bank.q1b, 1)[0];
+          const q2a = pickRandomSubset(bank.q2a, 2);
+          const q2b = pickRandomSubset(bank.q2b, 2);
+
+          if (isSelectionConflictFree(q1a, q1b, q2a, q2b)) {
+            chosen = { q1a, q1b, q2a, q2b };
+            break;
+          }
+        }
+
+        // Fallback if random search hits limit
+        if (!chosen) {
+          chosen = {
+            q1a: [bank.q1a[0], bank.q1a[8], bank.q1a[14]],
+            q1b: bank.q1b[0],
+            q2a: [bank.q2a[0], bank.q2a[1]],
+            q2b: [bank.q2b[0], bank.q2b[1]]
+          };
+        }
+
+        const signature = [
+          chosen.q1a.map(x => x.id).join("+"),
+          chosen.q1b.id,
+          chosen.q2a.map(x => x.id).join("+"),
+          chosen.q2b.map(x => x.id).join("+")
+        ].join(" | ");
+
+        return { paper: chosen, signature };
+      }
+
+      // ---------------------------------------------------------
+      // 4. FLEXIBLE ANSWER NORMALIZATION & AUTO-GRADING
+      // ---------------------------------------------------------
+      function convertArabicDigitsToEnglish(str) {
+        const arabicNums = "٠١٢٣٤٥٦٧٨٩";
+        return str.replace(/[٠-٩]/g, function (d) {
+          return String(arabicNums.indexOf(d));
+        });
+      }
+
+      function normalizeAnswer(raw) {
+        if (!raw) return "";
+        let s = convertArabicDigitsToEnglish(String(raw)).trim().toLowerCase();
+        // Remove trailing semicolons and whitespace
+        s = s.replace(/;+$/g, "").replace(/\s+/g, "");
+        return s;
+      }
+
+      function isAnswerMatch(userRaw, acceptedList) {
+        const userNorm = normalizeAnswer(userRaw);
+        if (!userNorm) return false;
+
+        // Also create a version without empty trailing parentheses () e.g., led.on() -> led.on
+        const userNoParens = userNorm.replace(/\(\)$/, "");
+        // Also strip common trailing units (cm, mv, us, µs, v, c, °c)
+        const userNoUnit = userNoParens.replace(/(cm|mv|us|µs|v|°c|c)$/, "");
+
+        for (let i = 0; i < acceptedList.length; i++) {
+          const accNorm = normalizeAnswer(acceptedList[i]);
+          const accNoParens = accNorm.replace(/\(\)$/, "");
+          const accNoUnit = accNoParens.replace(/(cm|mv|us|µs|v|°c|c)$/, "");
+
+          if (
+            userNorm === accNorm ||
+            userNoParens === accNoParens ||
+            (userNoUnit.length > 0 && userNoUnit === accNoUnit)
+          ) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      // ---------------------------------------------------------
+      // 5. UI HELPERS, TOASTS & STORAGE
+      // ---------------------------------------------------------
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(message, type) {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+        const toast = document.createElement("div");
+        const bgClass = type === "error"
+          ? "bg-red-600 text-white border-red-700"
+          : type === "success"
+          ? "bg-emerald-600 text-white border-emerald-700"
+          : "bg-slate-900 text-white border-slate-700";
+
+        toast.className = "pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-bold transition-all duration-300 " + bgClass;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = "0";
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 300);
+        }, 3200);
+      }
+
+      function getSubmissions() {
+        try {
+          const data = localStorage.getItem(STORAGE_KEY_SUBMISSIONS);
+          return data ? JSON.parse(data) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveSubmissions(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY_SUBMISSIONS, JSON.stringify(list));
+        } catch (e) {
+          showToast("تعذر الحفظ في ذاكرة المتصفح.", "error");
+        }
+      }
+
+      function getAdminPin() {
+        try {
+          return localStorage.getItem(STORAGE_KEY_ADMIN_PIN) || DEFAULT_ADMIN_PASSWORD;
+        } catch (e) {
+          return DEFAULT_ADMIN_PASSWORD;
+        }
+      }
+
+      function switchView(viewId) {
+        ["view-login", "view-exam", "view-result", "view-instructor"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden");
+        });
+        const target = document.getElementById(viewId);
+        if (target) target.classList.remove("hidden");
+      }
+
+      // ---------------------------------------------------------
+      // 6. EXAM RENDERING & TIMER
+      // ---------------------------------------------------------
+      function renderExamPaper(paper) {
+        // Question 1 Part A
+        const q1aContainer = document.getElementById("q1a-list");
+        q1aContainer.innerHTML = paper.q1a.map(function (item, idx) {
+          return (
+            '<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">' +
+              '<label for="ans-q1a-' + idx + '" class="block text-sm font-semibold text-slate-800">' +
+                '<span class="inline-block bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded mr-2">' + (idx + 1) + '</span>' +
+                escapeHTML(item.prompt) +
+              '</label>' +
+              '<input type="text" id="ans-q1a-' + idx + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="" ' +
+                'class="w-full sm:w-80 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none" />' +
+            '</div>'
+          );
+        }).join("");
+
+        // Question 1 Part B (Hardware Banner + Code Blanks)
+        const hwBanner = document.getElementById("q1b-hardware-banner");
+        hwBanner.innerHTML =
+          '<svg class="w-5 h-5 text-teal-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />' +
+          '</svg>' +
+          '<span><strong>Connected Hardware:</strong> ' + escapeHTML(paper.q1b.hardware) + '</span>';
+
+        const q1bContainer = document.getElementById("q1b-block");
+        const renderedLines = paper.q1b.lines.map(function (line) {
+          let escaped = escapeHTML(line);
+          escaped = escaped.replace(/\{\{(\d)\}\}/g, function (_, blankIdx) {
+            return (
+              '<input type="text" id="ans-q1b-' + blankIdx + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="" ' +
+              'class="inline-block w-36 sm:w-44 mx-1 px-2 py-0.5 rounded bg-slate-800 border-2 border-amber-400/80 text-amber-300 font-mono text-xs sm:text-sm focus:border-emerald-400 outline-none text-center" />'
+            );
+          });
+          return '<div class="whitespace-pre">' + escaped + '</div>';
+        }).join("");
+        q1bContainer.innerHTML = renderedLines;
+
+        // Question 2 Part A
+        const q2aContainer = document.getElementById("q2a-list");
+        q2aContainer.innerHTML = paper.q2a.map(function (item, idx) {
+          return (
+            '<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">' +
+              '<label for="ans-q2a-' + idx + '" class="block text-sm font-semibold text-slate-800">' +
+                '<span class="inline-block bg-rose-700 text-white text-xs font-bold px-2 py-0.5 rounded mr-2">' + (idx + 1) + '</span>' +
+                escapeHTML(item.prompt) +
+              '</label>' +
+              '<input type="text" id="ans-q2a-' + idx + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="" ' +
+                'class="w-full sm:w-80 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none" />' +
+            '</div>'
+          );
+        }).join("");
+
+        // Question 2 Part B
+        const q2bContainer = document.getElementById("q2b-list");
+        q2bContainer.innerHTML = paper.q2b.map(function (item, idx) {
+          const codeHtml = item.code.map(function (cLine) {
+            return '<div class="whitespace-pre">' + escapeHTML(cLine) + '</div>';
+          }).join("");
+
+          return (
+            '<div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">' +
+              '<div class="text-sm font-semibold text-slate-800">' +
+                '<span class="inline-block bg-rose-700 text-white text-xs font-bold px-2 py-0.5 rounded mr-2">' + (idx + 1) + '</span>' +
+                escapeHTML(item.prompt) +
+              '</div>' +
+              '<div class="bg-slate-900 text-slate-100 rounded-lg p-3.5 font-mono text-xs sm:text-sm overflow-x-auto">' + codeHtml + '</div>' +
+              '<input type="text" id="ans-q2b-' + idx + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="" ' +
+                'class="w-full sm:w-96 px-3.5 py-2 rounded-lg border border-slate-300 bg-white font-mono text-sm focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20 outline-none" />' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function updateTimerDisplay() {
+        const mins = Math.floor(examState.remainingSeconds / 60);
+        const secs = examState.remainingSeconds % 60;
+        const formatted = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+        const timerEl = document.getElementById("exam-timer");
+        const timerBox = document.getElementById("timer-box");
+        if (timerEl) timerEl.textContent = formatted;
+
+        if (timerBox && examState.remainingSeconds <= 60) {
+          timerBox.classList.remove("bg-slate-900");
+          timerBox.classList.add("bg-red-600", "timer-urgent");
+        }
+      }
+
+      function startExamTimer() {
+        if (examState.timerInterval) clearInterval(examState.timerInterval);
+        updateTimerDisplay();
+
+        examState.timerInterval = setInterval(function () {
+          if (!examState.active || examState.submitted) {
+            clearInterval(examState.timerInterval);
+            return;
+          }
+          examState.remainingSeconds -= 1;
+          updateTimerDisplay();
+
+          if (examState.remainingSeconds <= 0) {
+            clearInterval(examState.timerInterval);
+            executeExamSubmit("TIME_EXPIRED", "انتهاء وقت الاختبار (5 دقائق)");
+          }
+        }, 1000);
+      }
+
+      // ---------------------------------------------------------
+      // 7. START EXAM, SUBMIT & GRADING LOGIC
+      // ---------------------------------------------------------
+      const studentLoginForm = document.getElementById("student-login-form");
+      if (studentLoginForm) {
+        studentLoginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById("student-name");
+          const idInput = document.getElementById("student-id");
+          const errorBox = document.getElementById("login-error-box");
+
+          const name = (nameInput.value || "").trim();
+          const id = convertArabicDigitsToEnglish((idInput.value || "").trim());
+
+          errorBox.classList.add("hidden");
+
+          if (name.length < 3) {
+            errorBox.textContent = "يرجى إدخال الاسم بالكامل بشكل صحيح.";
+            errorBox.classList.remove("hidden");
+            return;
+          }
+
+          if (!/^\d{4,15}$/.test(id)) {
+            errorBox.textContent = "الرقم الأكاديمي يجب أن يتكون من 4 إلى 15 رقماً فقط.";
+            errorBox.classList.remove("hidden");
+            return;
+          }
+
+          // Check single-attempt enforcement
+          const existing = getSubmissions().find(function (s) { return s.studentId === id; });
+          if (existing) {
+            errorBox.textContent = "عفواً، تم تسجيل محاولة سابقة لهذا الرقم الأكاديمي (" + id + "). لا يُسمح بإعادة الاختبار.";
+            errorBox.classList.remove("hidden");
+            return;
+          }
+
+          // Assemble conflict-free random exam from the 24-model vault
+          const assembled = assembleConflictFreeExam();
+
+          examState.active = true;
+          examState.submitted = false;
+          examState.studentName = name;
+          examState.studentId = id;
+          examState.paper = assembled.paper;
+          examState.signature = assembled.signature;
+          examState.remainingSeconds = EXAM_DURATION_SECONDS;
+          examState.startTimeISO = new Date().toISOString();
+
+          document.getElementById("exam-student-display").textContent = name;
+          document.getElementById("exam-id-display").textContent = id;
+          document.getElementById("btn-open-instructor").classList.add("hidden");
+
+          // Push state to trap back button
+          try {
+            history.pushState(null, "", location.href);
+          } catch (err) {}
+
+          renderExamPaper(assembled.paper);
+          switchView("view-exam");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          startExamTimer();
+        });
+      }
+
+      window.confirmManualSubmit = function () {
+        if (!examState.active || examState.submitted) return;
+        const modal = document.getElementById("confirm-submit-modal");
+        if (modal) modal.classList.remove("hidden");
+      };
+
+      window.closeConfirmSubmitModal = function () {
+        const modal = document.getElementById("confirm-submit-modal");
+        if (modal) modal.classList.add("hidden");
+      };
+
+      function triggerZeroToleranceTermination(reasonText) {
+        if (!examState.active || examState.submitted) return;
+        closeConfirmSubmitModal();
+        executeExamSubmit("FLAGGED_EXIT", reasonText);
+      }
+
+      window.executeExamSubmit = function (statusCode, reasonText) {
+        if (!examState.active || examState.submitted) return;
+        examState.submitted = true;
+        examState.active = false;
+
+        if (examState.timerInterval) clearInterval(examState.timerInterval);
+        closeConfirmSubmitModal();
+
+        const paper = examState.paper;
+        let totalScore = 0;
+        const breakdown = [];
+
+        // Grade Q1 Part A (3 items * 0.5 = 1.5)
+        paper.q1a.forEach(function (item, idx) {
+          const el = document.getElementById("ans-q1a-" + idx);
+          const userVal = el ? el.value : "";
+          const correct = isAnswerMatch(userVal, item.answers);
+          if (correct) totalScore += 0.5;
+          breakdown.push({
+            section: "Q1-A (" + (idx + 1) + ")",
+            question: item.prompt,
+            userAnswer: userVal || "(فارغ)",
+            expected: item.answers[0],
+            correct: correct
+          });
+        });
+
+        // Grade Q1 Part B (3 blanks * 0.5 = 1.5)
+        paper.q1b.blanks.forEach(function (blank, idx) {
+          const el = document.getElementById("ans-q1b-" + idx);
+          const userVal = el ? el.value : "";
+          const correct = isAnswerMatch(userVal, blank.answers);
+          if (correct) totalScore += 0.5;
+          breakdown.push({
+            section: "Q1-B Blank (" + (idx + 1) + ")",
+            question: "Code Blank #" + (idx + 1),
+            userAnswer: userVal || "(فارغ)",
+            expected: blank.answers[0],
+            correct: correct
+          });
+        });
+
+        // Grade Q2 Part A (2 items * 0.5 = 1.0)
+        paper.q2a.forEach(function (item, idx) {
+          const el = document.getElementById("ans-q2a-" + idx);
+          const userVal = el ? el.value : "";
+          const correct = isAnswerMatch(userVal, item.answers);
+          if (correct) totalScore += 0.5;
+          breakdown.push({
+            section: "Q2-A (" + (idx + 1) + ")",
+            question: item.prompt,
+            userAnswer: userVal || "(فارغ)",
+            expected: item.answers[0],
+            correct: correct
+          });
+        });
+
+        // Grade Q2 Part B (2 items * 0.5 = 1.0)
+        paper.q2b.forEach(function (item, idx) {
+          const el = document.getElementById("ans-q2b-" + idx);
+          const userVal = el ? el.value : "";
+          const correct = isAnswerMatch(userVal, item.answers);
+          if (correct) totalScore += 0.5;
+          breakdown.push({
+            section: "Q2-B (" + (idx + 1) + ")",
+            question: item.prompt,
+            userAnswer: userVal || "(فارغ)",
+            expected: item.answers[0],
+            correct: correct
+          });
+        });
+
+        // Round cleanly to 1 decimal place
+        totalScore = Math.round(totalScore * 10) / 10;
+
+        const isFlagged = statusCode === "FLAGGED_EXIT";
+        const finalReason = isFlagged
+          ? "إغلاق تلقائي لمخالفة: " + (reasonText || "محاولة خروج")
+          : statusCode === "TIME_EXPIRED"
+          ? "تسليم تلقائي لانتهاء الوقت (5 دقائق)"
+          : "تسليم يدوي طبيعي";
+
+        const submittedAt = new Date().toLocaleString("en-GB", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+
+        const record = {
+          studentId: examState.studentId,
+          studentName: examState.studentName,
+          signature: examState.signature,
+          score: totalScore,
+          flagged: isFlagged,
+          reason: finalReason,
+          submittedAt: submittedAt,
+          breakdown: breakdown
+        };
+
+        const submissions = getSubmissions();
+        submissions.push(record);
+        saveSubmissions(submissions);
+
+        // Wipe active paper from memory after grading
+        examState.paper = null;
+
+        // Render Receipt View
+        const iconWrapper = document.getElementById("result-icon-wrapper");
+        const resultTitle = document.getElementById("result-title");
+        const resultSubtitle = document.getElementById("result-subtitle");
+        const statusPill = document.getElementById("result-status-pill");
+
+        if (isFlagged) {
+          iconWrapper.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-red-100 text-red-600";
+          iconWrapper.innerHTML =
+            '<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">' +
+              '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />' +
+            '</svg>';
+          resultTitle.textContent = "تم إغلاق الاختبار وتسليمه تلقائياً!";
+          resultSubtitle.textContent = "رصد نظام الحماية الصفرية محاولة خروج من شاشة الاختبار.";
+          statusPill.className = "inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800";
+          statusPill.textContent = "حالة التسليم: مخالفة / إغلاق تلقائي (Flagged)";
+        } else {
+          iconWrapper.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center bg-emerald-100 text-emerald-600";
+          resultTitle.textContent = "تم استلام إجاباتك بنجاح!";
+          resultSubtitle.textContent = "تم حفظ النتيجة وتوثيق المحاولة في سجل الدرجات.";
+          statusPill.className = "inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+          statusPill.textContent = "حالة التسليم: طبيعي (Clean)";
+        }
+
+        document.getElementById("result-score").textContent = totalScore;
+        document.getElementById("receipt-name").textContent = record.studentName;
+        document.getElementById("receipt-id").textContent = record.studentId;
+        document.getElementById("receipt-violations").textContent = record.reason;
+        document.getElementById("receipt-time").textContent = record.submittedAt;
+
+        document.getElementById("btn-open-instructor").classList.remove("hidden");
+        switchView("view-result");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      // ---------------------------------------------------------
+      // 8. ADMIN DASHBOARD, DELETE CONTROLS & CSV EXPORT
+      // ---------------------------------------------------------
+      window.openInstructorModal = function () {
+        if (examState.active && !examState.submitted) return;
+        const modal = document.getElementById("instructor-pin-modal");
+        const input = document.getElementById("instructor-pin-input");
+        const err = document.getElementById("pin-error-msg");
+        if (err) err.classList.add("hidden");
+        if (input) input.value = "";
+        if (modal) {
+          modal.classList.remove("hidden");
+          setTimeout(function () { if (input) input.focus(); }, 50);
+        }
+      };
+
+      window.closeInstructorModal = function () {
+        const modal = document.getElementById("instructor-pin-modal");
+        if (modal) modal.classList.add("hidden");
+      };
+
+      const adminPinForm = document.getElementById("instructor-pin-form");
+      if (adminPinForm) {
+        adminPinForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const input = document.getElementById("instructor-pin-input");
+          const err = document.getElementById("pin-error-msg");
+          const entered = (input.value || "").trim();
+
+          if (entered === getAdminPin()) {
+            closeInstructorModal();
+            renderSubmissionsTable();
+            switchView("view-instructor");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            err.classList.remove("hidden");
+          }
+        });
+      }
+
+      window.exitInstructorDashboard = function () {
+        switchView("view-login");
+      };
+
+      window.updateInstructorPin = function () {
+        const input = document.getElementById("new-instructor-pin");
+        const newPin = (input.value || "").trim();
+        if (newPin.length < 4) {
+          showToast("كلمة المرور يجب أن تكون 4 أحرف/أرقام على الأقل.", "error");
+          return;
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY_ADMIN_PIN, newPin);
+          input.value = "";
+          showToast("تم تحديث كلمة مرور Admin بنجاح!", "success");
+        } catch (e) {
+          showToast("تعذر حفظ كلمة المرور الجديدة.", "error");
+        }
+      };
+
+      window.renderSubmissionsTable = function () {
+        const all = getSubmissions();
+        const query = (document.getElementById("search-submissions").value || "").trim().toLowerCase();
+        const statusFilter = document.getElementById("filter-status").value;
+
+        // Update stats
+        document.getElementById("stat-total").textContent = all.length;
+        const avg = all.length > 0
+          ? (all.reduce(function (acc, item) { return acc + Number(item.score || 0); }, 0) / all.length).toFixed(2)
+          : "0.00";
+        document.getElementById("stat-avg").textContent = avg;
+        const flaggedCount = all.filter(function (item) { return item.flagged; }).length;
+        document.getElementById("stat-flagged").textContent = flaggedCount;
+
+        const filtered = all.filter(function (item) {
+          const matchesQuery =
+            item.studentName.toLowerCase().includes(query) ||
+            item.studentId.toLowerCase().includes(query);
+          const matchesStatus =
+            statusFilter === "all" ||
+            (statusFilter === "clean" && !item.flagged) ||
+            (statusFilter === "flagged" && item.flagged);
+          return matchesQuery && matchesStatus;
+        });
+
+        const tbody = document.getElementById("submissions-tbody");
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">لا توجد نتائج مطابقة.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (item) {
+          const badge = item.flagged
+            ? '<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700">' + escapeHTML(item.reason) + '</span>'
+            : '<span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">' + escapeHTML(item.reason) + '</span>';
+
+          return (
+            '<tr class="hover:bg-slate-50 transition">' +
+              '<td class="py-3.5 px-4 font-mono font-bold text-slate-800">' + escapeHTML(item.studentId) + '</td>' +
+              '<td class="py-3.5 px-4 font-bold text-slate-900">' + escapeHTML(item.studentName) + '</td>' +
+              '<td class="py-3.5 px-4 font-mono text-xs text-slate-500" dir="ltr">' + escapeHTML(item.signature || "-") + '</td>' +
+              '<td class="py-3.5 px-4 font-mono font-extrabold text-base text-slate-900" dir="ltr">' + item.score + ' / 5</td>' +
+              '<td class="py-3.5 px-4">' + badge + '</td>' +
+              '<td class="py-3.5 px-4">' +
+                '<div class="flex items-center gap-2">' +
+                  '<button type="button" onclick="openDetailsModal(\'' + escapeHTML(item.studentId) + '\')" class="text-xs bg-slate-800 hover:bg-slate-700 text-white font-bold px-3 py-1.5 rounded-lg transition">التفاصيل</button>' +
+                  '<button type="button" onclick="openDeleteSingleModal(\'' + escapeHTML(item.studentId) + '\')" class="text-xs bg-red-100 hover:bg-red-600 text-red-700 hover:text-white font-bold px-3 py-1.5 rounded-lg transition">حذف</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      };
+
+      window.openDetailsModal = function (studentId) {
+        const record = getSubmissions().find(function (s) { return s.studentId === studentId; });
+        if (!record) return;
+
+        document.getElementById("detail-student-name").textContent = record.studentName + " (" + record.studentId + ")";
+        document.getElementById("detail-student-meta").textContent = "Score: " + record.score + "/5 | Signature: " + (record.signature || "-");
+
+        const body = document.getElementById("detail-answers-body");
+        body.innerHTML = (record.breakdown || []).map(function (b) {
+          const borderClass = b.correct ? "border-emerald-200 bg-emerald-50/60" : "border-red-200 bg-red-50/60";
+          const statusTag = b.correct
+            ? '<span class="text-xs font-bold text-emerald-700">✓ +0.5</span>'
+            : '<span class="text-xs font-bold text-red-700">✗ 0.0</span>';
+
+          return (
+            '<div class="p-3.5 rounded-xl border ' + borderClass + ' space-y-1">' +
+              '<div class="flex items-center justify-between">' +
+                '<span class="text-xs font-bold text-slate-600">' + escapeHTML(b.section) + '</span>' +
+                statusTag +
+              '</div>' +
+              '<div class="text-xs text-slate-700">' + escapeHTML(b.question) + '</div>' +
+              '<div class="text-xs font-mono pt-1">' +
+                '<span class="text-slate-500">Student:</span> <strong class="text-slate-900">' + escapeHTML(b.userAnswer) + '</strong> ' +
+                '<span class="text-slate-400 mx-1">|</span> ' +
+                '<span class="text-slate-500">Key:</span> <strong class="text-emerald-800">' + escapeHTML(b.expected) + '</strong>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        document.getElementById("submission-details-modal").classList.remove("hidden");
+      };
+
+      window.closeDetailsModal = function () {
+        document.getElementById("submission-details-modal").classList.add("hidden");
+      };
+
+      window.openDeleteSingleModal = function (studentId) {
+        const record = getSubmissions().find(function (s) { return s.studentId === studentId; });
+        if (!record) return;
+        pendingDeleteAction = { type: "single", studentId: studentId };
+        document.getElementById("delete-modal-title").textContent = "حذف سجل طالب";
+        document.getElementById("delete-modal-desc").textContent =
+          "هل أنت متأكد من حذف الطالب (" + record.studentName + " - " + record.studentId + ") نهائياً؟ سيتمكن الطالب من الدخول مجدداً بعد الحذف.";
+        document.getElementById("delete-confirm-modal").classList.remove("hidden");
+      };
+
+      window.openDeleteAllModal = function () {
+        const all = getSubmissions();
+        if (all.length === 0) {
+          showToast("السجل فارغ بالفعل.", "info");
+          return;
+        }
+        pendingDeleteAction = { type: "all" };
+        document.getElementById("delete-modal-title").textContent = "حذف جميع الطلبة";
+        document.getElementById("delete-modal-desc").textContent =
+          "هل أنت متأكد من مسح جميع سجلات الطلبة (" + all.length + " طالب) نهائياً؟ لا يمكن التراجع عن هذا الإجراء.";
+        document.getElementById("delete-confirm-modal").classList.remove("hidden");
+      };
+
+      window.closeDeleteConfirmModal = function () {
+        pendingDeleteAction = null;
+        document.getElementById("delete-confirm-modal").classList.add("hidden");
+      };
+
+      window.executeConfirmedDelete = function () {
+        if (!pendingDeleteAction) return;
+        if (pendingDeleteAction.type === "single") {
+          const updated = getSubmissions().filter(function (s) {
+            return s.studentId !== pendingDeleteAction.studentId;
+          });
+          saveSubmissions(updated);
+          showToast("تم حذف سجل الطالب بنجاح.", "success");
+        } else if (pendingDeleteAction.type === "all") {
+          saveSubmissions([]);
+          showToast("تم حذف جميع سجلات الطلبة بنجاح.", "success");
+        }
+        closeDeleteConfirmModal();
+        renderSubmissionsTable();
+      };
+
+      window.exportCSV = function () {
+        const all = getSubmissions();
+        if (all.length === 0) {
+          showToast("لا توجد درجات لتصديرها حالياً.", "error");
+          return;
+        }
+
+        const headers = ["Academic ID", "Student Name", "Score (out of 5)", "Status & Reason", "Exam Signature", "Submitted At"];
+        const rows = all.map(function (s) {
+          return [
+            '"' + String(s.studentId).replace(/"/g, '""') + '"',
+            '"' + String(s.studentName).replace(/"/g, '""') + '"',
+            s.score,
+            '"' + String(s.reason).replace(/"/g, '""') + '"',
+            '"' + String(s.signature || "").replace(/"/g, '""') + '"',
+            '"' + String(s.submittedAt).replace(/"/g, '""') + '"'
+          ].join(",");
+        });
+
+        const csvContent = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "MNU_IoT_Quiz_Grades_" + new Date().toISOString().slice(0, 10) + ".csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast("تم تصدير ملف الدرجات بنجاح!", "success");
+      };
+    })();
   </script>
 </body>
 </html>
