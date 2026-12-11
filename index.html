@@ -634,7 +634,7 @@
         }
       });
 
-      // DevTools Detection via debugger timing (safe across Windows DPI scaling & zoom)
+      // DevTools Detection via window dimension delta (CSP-safe across all hosts)
       let devToolsDetected = false;
       function handleDevToolsState(isOpen) {
         const overlay = document.getElementById("devtools-security-overlay");
@@ -653,10 +653,13 @@
       }
 
       setInterval(function () {
-        const t0 = performance.now();
-        (function () {}).constructor("debugger")();
-        const t1 = performance.now();
-        handleDevToolsState((t1 - t0) > 120);
+        const isTopWindow = (function () {
+          try { return window.self === window.top; } catch (e) { return false; }
+        })();
+        if (!isTopWindow) return;
+        const widthDiff = window.outerWidth - window.innerWidth > 220;
+        const heightDiff = window.outerHeight - window.innerHeight > 220;
+        handleDevToolsState(widthDiff || heightDiff);
       }, 1500);
 
       // Zero-Tolerance Tab/App Switch & Back Button Listeners
