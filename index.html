@@ -690,16 +690,18 @@
 
       // ---------------------------------------------------------
       // 2. SEALED 24-MODEL QUESTION VAULT (STRICT SYLLABUS)
+      //    - Zero inline code comments/hints next to code lines
       //    - Single-step LM35 equation: analogRead(A0) * (500.0 / 1023.0)
       //    - gpiozero LED ONLY uses led.on() and led.off()
       //    - LiquidCrystal NEVER uses lcd.clear()
-      //    - Conflict tags (`requires` / `exposes`) prevent cross-question leaks
+      //    - Topic & conflict tags prevent repeated questions or leaks
       // ---------------------------------------------------------
       const RAW_BANK = {
         // 24 distinct items for Question 1 Part A (3 picked per student = 1.5 Marks)
         q1a: [
           {
             id: "1A-01",
+            topic: "ultrasonic_calc",
             prompt: "An Ultrasonic sensor returns a pulse duration of 1000 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
             answers: ["17", "17cm", "17.0", "17.0cm"],
             requires: ["ultrasonic_math"],
@@ -707,6 +709,7 @@
           },
           {
             id: "1A-02",
+            topic: "ultrasonic_calc",
             prompt: "An Ultrasonic sensor returns a pulse duration of 2000 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
             answers: ["34", "34cm", "34.0", "34.0cm"],
             requires: ["ultrasonic_math"],
@@ -714,6 +717,7 @@
           },
           {
             id: "1A-03",
+            topic: "ultrasonic_calc",
             prompt: "An Ultrasonic sensor returns a pulse duration of 500 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
             answers: ["8.5", "8.5cm"],
             requires: ["ultrasonic_math"],
@@ -721,6 +725,7 @@
           },
           {
             id: "1A-04",
+            topic: "ultrasonic_calc",
             prompt: "An Ultrasonic sensor returns a pulse duration of 1500 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
             answers: ["25.5", "25.5cm"],
             requires: ["ultrasonic_math"],
@@ -728,6 +733,7 @@
           },
           {
             id: "1A-05",
+            topic: "ultrasonic_calc",
             prompt: "An Ultrasonic sensor returns a pulse duration of 3000 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
             answers: ["51", "51cm", "51.0", "51.0cm"],
             requires: ["ultrasonic_math"],
@@ -735,6 +741,7 @@
           },
           {
             id: "1A-06",
+            topic: "ultrasonic_calc",
             prompt: "An Ultrasonic sensor returns a pulse duration of 400 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
             answers: ["6.8", "6.8cm"],
             requires: ["ultrasonic_math"],
@@ -742,6 +749,7 @@
           },
           {
             id: "1A-07",
+            topic: "ultrasonic_calc",
             prompt: "An Ultrasonic sensor returns a pulse duration of 2500 µs. Calculate the distance in cm (Speed of sound = 0.034 cm/µs).",
             answers: ["42.5", "42.5cm"],
             requires: ["ultrasonic_math"],
@@ -749,6 +757,7 @@
           },
           {
             id: "1A-08",
+            topic: "ultrasonic_calc",
             prompt: "If an object is 17 cm away from an Ultrasonic sensor, what is the expected Echo pulse duration in µs?",
             answers: ["1000", "1000us", "1000µs"],
             requires: ["ultrasonic_math"],
@@ -756,6 +765,7 @@
           },
           {
             id: "1A-09",
+            topic: "pwm_duty_calc",
             prompt: "What is the analogWrite() duty cycle value (0–255) on Arduino Uno for 50% LED brightness?",
             answers: ["128", "127", "127.5"],
             requires: ["pwm_50"],
@@ -763,6 +773,7 @@
           },
           {
             id: "1A-10",
+            topic: "pwm_duty_calc",
             prompt: "What is the analogWrite() duty cycle value (0–255) on Arduino Uno for 25% LED brightness?",
             answers: ["64", "63", "63.75"],
             requires: ["pwm_25"],
@@ -770,6 +781,7 @@
           },
           {
             id: "1A-11",
+            topic: "pwm_duty_calc",
             prompt: "What is the analogWrite() duty cycle value (0–255) on Arduino Uno for 100% full LED brightness?",
             answers: ["255"],
             requires: ["pwm_100"],
@@ -777,6 +789,7 @@
           },
           {
             id: "1A-12",
+            topic: "pwm_duty_calc",
             prompt: "What is the analogWrite() duty cycle value (0–255) on Arduino Uno for ~75% LED brightness?",
             answers: ["191", "192", "191.25"],
             requires: ["pwm_75"],
@@ -784,6 +797,7 @@
           },
           {
             id: "1A-13",
+            topic: "pwm_api",
             prompt: "Which Arduino built-in function is used to generate a PWM analog-like signal on a PWM digital pin?",
             answers: ["analogWrite", "analogWrite()"],
             requires: ["analogWrite"],
@@ -791,6 +805,7 @@
           },
           {
             id: "1A-14",
+            topic: "pwm_api",
             prompt: "Which symbol is printed next to PWM-capable digital pins (3, 5, 6, 9, 10, 11) on an Arduino Uno board?",
             answers: ["~", "tilde"],
             requires: ["pwm_symbol"],
@@ -798,6 +813,7 @@
           },
           {
             id: "1A-15",
+            topic: "lm35_calc",
             prompt: "An LM35 temperature sensor outputs 250 mV (0.25 V). What is the measured temperature in °C?",
             answers: ["25", "25c", "25°c", "25.0"],
             requires: ["lm35_math"],
@@ -805,6 +821,7 @@
           },
           {
             id: "1A-16",
+            topic: "lm35_calc",
             prompt: "An LM35 temperature sensor outputs 320 mV (0.32 V). What is the measured temperature in °C?",
             answers: ["32", "32c", "32°c", "32.0"],
             requires: ["lm35_math"],
@@ -812,6 +829,7 @@
           },
           {
             id: "1A-17",
+            topic: "lm35_calc",
             prompt: "An LM35 temperature sensor outputs 180 mV (0.18 V). What is the measured temperature in °C?",
             answers: ["18", "18c", "18°c", "18.0"],
             requires: ["lm35_math"],
@@ -819,6 +837,7 @@
           },
           {
             id: "1A-18",
+            topic: "lm35_calc",
             prompt: "An LM35 temperature sensor outputs 0.45 V (450 mV). What is the measured temperature in °C?",
             answers: ["45", "45c", "45°c", "45.0"],
             requires: ["lm35_math"],
@@ -826,6 +845,7 @@
           },
           {
             id: "1A-19",
+            topic: "lm35_calc",
             prompt: "If an LM35 sensor measures 40 °C, what is its output voltage in millivolts (mV)?",
             answers: ["400", "400mv"],
             requires: ["lm35_math"],
@@ -833,6 +853,7 @@
           },
           {
             id: "1A-20",
+            topic: "lm35_calc",
             prompt: "What is the scale factor of the LM35 temperature sensor (how many mV per 1 °C)?",
             answers: ["10", "10mv", "10mv/c", "10mv/°c"],
             requires: ["lm35_scale"],
@@ -840,6 +861,7 @@
           },
           {
             id: "1A-21",
+            topic: "ultrasonic_hw",
             prompt: "Which Arduino function measures the duration (in microseconds) of the HIGH pulse on the Ultrasonic Echo pin?",
             answers: ["pulseIn", "pulseIn()"],
             requires: ["pulseIn"],
@@ -847,6 +869,7 @@
           },
           {
             id: "1A-22",
+            topic: "ultrasonic_hw",
             prompt: "How long (in microseconds) must the Trig pin be kept HIGH to trigger an HC-SR04 Ultrasonic measurement?",
             answers: ["10", "10us", "10µs"],
             requires: ["trig_10us"],
@@ -854,6 +877,7 @@
           },
           {
             id: "1A-23",
+            topic: "lcd_hw",
             prompt: "In lcd.begin(16, 2), how many columns and rows does the LCD have? (Write as: columns, rows)",
             answers: ["16,2", "16x2", "16and2", "16columns,2rows", "16columnsand2rows"],
             requires: ["lcd_dims"],
@@ -861,6 +885,7 @@
           },
           {
             id: "1A-24",
+            topic: "arduino_analog_pins",
             prompt: "Which type of Arduino pins (Analog or Digital) is used to read the LM35 temperature sensor output?",
             answers: ["analog", "analogpins", "a0-a5", "a0"],
             requires: ["analog_pins"],
@@ -869,15 +894,17 @@
         ],
 
         // 24 distinct Arduino code blocks for Question 1 Part B (1 picked per student = 1.5 Marks)
+        // NO inline hints/comments next to code!
         q1b: [
           {
             id: "1B-01",
+            topic: "q1b_code",
             hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, PWM LED (pin 9), and Buzzer (pin 8).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
-              "  {{0}}(16, 2); // 1. Initialize 16x2 LCD",
+              "  {{0}}(16, 2);",
               "  pinMode(9, OUTPUT);",
               "  pinMode(8, OUTPUT);",
               "}",
@@ -886,8 +913,8 @@
               "  lcd.setCursor(0, 0);",
               "  lcd.print(temp);",
               "  if (temp > 30) {",
-              "    {{1}}(9, 128); // 2. Turn ON LED at 50% PWM brightness",
-              "    {{2}}(8, HIGH); // 3. Turn ON Buzzer",
+              "    {{1}}(9, 128);",
+              "    {{2}}(8, HIGH);",
               "  }",
               "}"
             ],
@@ -901,7 +928,8 @@
           },
           {
             id: "1B-02",
-            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 6).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 6, set to 50% brightness).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -910,10 +938,10 @@
               "  pinMode(6, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = analogRead(A0) * ({{0}} / 1023.0); // 1. LM35 conversion numerator",
-              "  lcd.{{1}}(0, 1); // 2. Move cursor to column 0, row 1",
+              "  float temp = analogRead(A0) * ({{0}} / 1023.0);",
+              "  lcd.{{1}}(0, 1);",
               "  lcd.print(temp);",
-              "  analogWrite(6, {{2}}); // 3. Set LED to 50% brightness",
+              "  analogWrite(6, {{2}});",
               "}"
             ],
             blanks: [
@@ -926,18 +954,19 @@
           },
           {
             id: "1B-03",
+            topic: "q1b_code",
             hardware: "LM35 Temperature Sensor (pin A1), 16x2 LCD, and Buzzer (pin 7).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
-              "  {{0}}(7, OUTPUT); // 1. Configure Buzzer pin as output",
+              "  {{0}}(7, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = {{1}}(A1) * (500.0 / 1023.0); // 2. Read analog pin A1",
+              "  float temp = {{1}}(A1) * (500.0 / 1023.0);",
               "  lcd.setCursor(0, 0);",
-              "  lcd.{{2}}(temp); // 3. Display temperature on LCD",
+              "  lcd.{{2}}(temp);",
               "}"
             ],
             blanks: [
@@ -950,20 +979,21 @@
           },
           {
             id: "1B-04",
+            topic: "q1b_code",
             hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 9, Echo on pin 10).",
             lines: [
               "const int trigPin = 9;",
               "const int echoPin = 10;",
               "void setup() {",
               "  pinMode(trigPin, OUTPUT);",
-              "  pinMode(echoPin, {{0}}); // 1. Set Echo pin mode",
+              "  pinMode(echoPin, {{0}});",
               "}",
               "void loop() {",
               "  digitalWrite(trigPin, HIGH);",
               "  delayMicroseconds(10);",
               "  digitalWrite(trigPin, LOW);",
-              "  long duration = {{1}}(echoPin, HIGH); // 2. Measure Echo pulse duration",
-              "  float distance = (duration * 0.034) / {{2}}; // 3. Divide by round-trip factor",
+              "  long duration = {{1}}(echoPin, HIGH);",
+              "  float distance = (duration * 0.034) / {{2}};",
               "}"
             ],
             blanks: [
@@ -976,20 +1006,21 @@
           },
           {
             id: "1B-05",
+            topic: "q1b_code",
             hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 6, Echo on pin 7).",
             lines: [
               "const int trig = 6;",
               "const int echo = 7;",
               "void setup() {",
-              "  pinMode(trig, {{0}}); // 1. Set Trig pin mode",
+              "  pinMode(trig, {{0}});",
               "  pinMode(echo, INPUT);",
               "}",
               "void loop() {",
               "  digitalWrite(trig, HIGH);",
-              "  {{1}}(10); // 2. Wait 10 microseconds",
+              "  {{1}}(10);",
               "  digitalWrite(trig, LOW);",
               "  long t = pulseIn(echo, HIGH);",
-              "  float d = (t * {{2}}) / 2.0; // 3. Speed of sound in cm/us",
+              "  float d = (t * {{2}}) / 2.0;",
               "}"
             ],
             blanks: [
@@ -1002,19 +1033,20 @@
           },
           {
             id: "1B-06",
-            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and LED (pin 5).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 5, set to 25% brightness).",
             lines: [
-              "#include <{{0}}.h> // 1. Include LCD header library",
+              "#include <{{0}}.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
               "  pinMode(5, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = analogRead(A0) * (500.0 / {{1}}); // 2. 10-bit ADC max value",
+              "  float temp = analogRead(A0) * (500.0 / {{1}});",
               "  lcd.setCursor(0, 0);",
               "  lcd.print(temp);",
-              "  analogWrite(5, {{2}}); // 3. Set LED to 25% brightness",
+              "  analogWrite(5, {{2}});",
               "}"
             ],
             blanks: [
@@ -1027,18 +1059,19 @@
           },
           {
             id: "1B-07",
-            hardware: "16x2 LCD, Buzzer (pin 7), and PWM LED (pin 5).",
+            topic: "q1b_code",
+            hardware: "16x2 LCD, Buzzer (pin 7, turned OFF), and PWM LED (pin 5, 100% brightness).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
-              "  pinMode(7, {{0}}); // 1. Configure Buzzer pin",
+              "  pinMode(7, {{0}});",
               "  pinMode(5, OUTPUT);",
               "}",
               "void loop() {",
-              "  digitalWrite(7, {{1}}); // 2. Turn Buzzer OFF",
-              "  {{2}}(5, 255); // 3. Turn LED ON at 100% PWM",
+              "  digitalWrite(7, {{1}});",
+              "  {{2}}(5, 255);",
               "}"
             ],
             blanks: [
@@ -1051,19 +1084,20 @@
           },
           {
             id: "1B-08",
-            hardware: "LM35 Temperature Sensor (pin A2), 16x2 LCD, and PWM LED (pin 10).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A2), 16x2 LCD, and PWM LED (pin 10, set to ~75% brightness).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
-              "  {{0}}(16, 2); // 1. Initialize LCD columns and rows",
+              "  {{0}}(16, 2);",
               "  pinMode(10, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = {{1}}(A2) * (500.0 / 1023.0); // 2. Read analog sensor A2",
+              "  float temp = {{1}}(A2) * (500.0 / 1023.0);",
               "  lcd.setCursor(0, 0);",
               "  lcd.print(temp);",
-              "  analogWrite(10, {{2}}); // 3. Set PWM to ~75% brightness",
+              "  analogWrite(10, {{2}});",
               "}"
             ],
             blanks: [
@@ -1076,7 +1110,8 @@
           },
           {
             id: "1B-09",
-            hardware: "16x2 LCD and Buzzer (pin 8).",
+            topic: "q1b_code",
+            hardware: "16x2 LCD and Buzzer (pin 8, turned ON).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -1085,9 +1120,9 @@
               "  pinMode(8, OUTPUT);",
               "}",
               "void loop() {",
-              "  lcd.{{0}}(0, 0); // 1. Set cursor to top-left",
-              "  lcd.{{1}}(\"Alert!\"); // 2. Print text message on LCD",
-              "  digitalWrite(8, {{2}}); // 3. Activate Buzzer",
+              "  lcd.{{0}}(0, 0);",
+              "  lcd.{{1}}(\"Alert!\");",
+              "  digitalWrite(8, {{2}});",
               "}"
             ],
             blanks: [
@@ -1100,6 +1135,7 @@
           },
           {
             id: "1B-10",
+            topic: "q1b_code",
             hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 11).",
             lines: [
               "#include <LiquidCrystal.h>",
@@ -1109,11 +1145,11 @@
               "  pinMode(11, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = analogRead(A0) * ({{0}} / 1023.0); // 1. LM35 multiplier",
+              "  float temp = analogRead(A0) * ({{0}} / 1023.0);",
               "  lcd.setCursor(0, 0);",
               "  lcd.print(temp);",
-              "  {{1}}(11, 128); // 2. Set 50% PWM brightness on pin 11",
-              "  {{2}}(500); // 3. Delay 500 milliseconds",
+              "  {{1}}(11, 128);",
+              "  {{2}}(500);",
               "}"
             ],
             blanks: [
@@ -1126,18 +1162,19 @@
           },
           {
             id: "1B-11",
-            hardware: "16x2 LCD and Buzzer (pin 4).",
+            topic: "q1b_code",
+            hardware: "16x2 LCD (display on second row) and Buzzer (pin 4, turned OFF).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
-              "  pinMode(4, {{0}}); // 1. Configure Buzzer pin 4",
+              "  pinMode(4, {{0}});",
               "}",
               "void loop() {",
-              "  lcd.setCursor(0, {{1}}); // 2. Select second row (index 1)",
+              "  lcd.setCursor(0, {{1}});",
               "  lcd.print(\"Temp OK\");",
-              "  digitalWrite(4, {{2}}); // 3. Turn OFF Buzzer",
+              "  digitalWrite(4, {{2}});",
               "}"
             ],
             blanks: [
@@ -1150,18 +1187,19 @@
           },
           {
             id: "1B-12",
-            hardware: "LM35 Temperature Sensor (pin A3), 16x2 LCD, and PWM LED (pin 6).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A3), 16x2 LCD, and PWM LED (pin 6, turned OFF).",
             lines: [
               "#include <LiquidCrystal.h>",
-              "{{0}} lcd(12, 11, 5, 4, 3, 2); // 1. Declare LCD object type",
+              "{{0}} lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
               "  pinMode(6, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = {{1}}(A3) * (500.0 / 1023.0); // 2. Read LM35 on A3",
+              "  float temp = {{1}}(A3) * (500.0 / 1023.0);",
               "  lcd.print(temp);",
-              "  analogWrite(6, {{2}}); // 3. Turn LED completely OFF via PWM",
+              "  analogWrite(6, {{2}});",
               "}"
             ],
             blanks: [
@@ -1174,20 +1212,21 @@
           },
           {
             id: "1B-13",
-            hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 8, Echo on pin 9) and Buzzer (pin 4).",
+            topic: "q1b_code",
+            hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 8, Echo on pin 9) and Buzzer (pin 4, turned ON when dist < 15).",
             lines: [
               "void setup() {",
               "  pinMode(8, OUTPUT);",
-              "  pinMode(9, {{0}}); // 1. Echo pin mode",
+              "  pinMode(9, {{0}});",
               "  pinMode(4, OUTPUT);",
               "}",
               "void loop() {",
               "  digitalWrite(8, HIGH);",
               "  delayMicroseconds(10);",
               "  digitalWrite(8, LOW);",
-              "  long dur = {{1}}(9, HIGH); // 2. Read echo pulse width",
+              "  long dur = {{1}}(9, HIGH);",
               "  float dist = (dur * 0.034) / 2.0;",
-              "  if (dist < 15) digitalWrite(4, {{2}}); // 3. Turn Buzzer ON",
+              "  if (dist < 15) digitalWrite(4, {{2}});",
               "}"
             ],
             blanks: [
@@ -1200,7 +1239,8 @@
           },
           {
             id: "1B-14",
-            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 3).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 3, set to 100% brightness).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -1209,10 +1249,10 @@
               "  pinMode(3, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = analogRead(A0) * (500.0 / {{0}}); // 1. ADC resolution max index",
-              "  lcd.{{1}}(0, 0); // 2. Position cursor at top-left",
+              "  float temp = analogRead(A0) * (500.0 / {{0}});",
+              "  lcd.{{1}}(0, 0);",
               "  lcd.print(temp);",
-              "  analogWrite(3, {{2}}); // 3. Full PWM brightness",
+              "  analogWrite(3, {{2}});",
               "}"
             ],
             blanks: [
@@ -1225,20 +1265,21 @@
           },
           {
             id: "1B-15",
+            topic: "q1b_code",
             hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 10, Echo on pin 11) and 16x2 LCD.",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
-              "  {{0}}(16, 2); // 1. Start 16x2 LCD",
+              "  {{0}}(16, 2);",
               "  pinMode(10, OUTPUT);",
               "  pinMode(11, INPUT);",
               "}",
               "void loop() {",
               "  digitalWrite(10, HIGH);",
-              "  {{1}}(10); // 2. 10us trigger pulse",
+              "  {{1}}(10);",
               "  digitalWrite(10, LOW);",
-              "  long d = (pulseIn(11, HIGH) * {{2}}) / 2.0; // 3. Speed of sound",
+              "  long d = (pulseIn(11, HIGH) * {{2}}) / 2.0;",
               "}"
             ],
             blanks: [
@@ -1251,18 +1292,19 @@
           },
           {
             id: "1B-16",
+            topic: "q1b_code",
             hardware: "LM35 Temperature Sensor (pin A1), 16x2 LCD, and Buzzer (pin 9).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
-              "  {{0}}(9, OUTPUT); // 1. Set pin 9 direction",
+              "  {{0}}(9, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = analogRead(A1) * ({{1}} / 1023.0); // 2. LM35 scaling factor",
+              "  float temp = analogRead(A1) * ({{1}} / 1023.0);",
               "  lcd.setCursor(0, 0);",
-              "  lcd.{{2}}(temp); // 3. Write temp to LCD",
+              "  lcd.{{2}}(temp);",
               "}"
             ],
             blanks: [
@@ -1275,15 +1317,16 @@
           },
           {
             id: "1B-17",
-            hardware: "PWM LED (pin 9) and Buzzer (pin 8).",
+            topic: "q1b_code",
+            hardware: "PWM LED (pin 9, 25% brightness) and Buzzer (pin 8, turned OFF).",
             lines: [
               "void setup() {",
-              "  pinMode(9, {{0}}); // 1. LED pin mode",
+              "  pinMode(9, {{0}});",
               "  pinMode(8, OUTPUT);",
               "}",
               "void loop() {",
-              "  {{1}}(9, 64); // 2. Set LED to 25% PWM brightness",
-              "  digitalWrite(8, {{2}}); // 3. Silence the buzzer",
+              "  {{1}}(9, 64);",
+              "  digitalWrite(8, {{2}});",
               "}"
             ],
             blanks: [
@@ -1296,17 +1339,18 @@
           },
           {
             id: "1B-18",
-            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 6).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and PWM LED (pin 6, set to 50% brightness).",
             lines: [
-              "#include <{{0}}.h> // 1. LCD library name",
+              "#include <{{0}}.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
               "  pinMode(6, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = {{1}}(A0) * (500.0 / 1023.0); // 2. Read analog channel A0",
-              "  analogWrite(6, {{2}}); // 3. Set 50% PWM duty cycle",
+              "  float temp = {{1}}(A0) * (500.0 / 1023.0);",
+              "  analogWrite(6, {{2}});",
               "}"
             ],
             blanks: [
@@ -1319,18 +1363,19 @@
           },
           {
             id: "1B-19",
+            topic: "q1b_code",
             hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 5, Echo on pin 6).",
             lines: [
               "void setup() {",
               "  pinMode(5, OUTPUT);",
-              "  pinMode(6, {{0}}); // 1. Configure Echo pin",
+              "  pinMode(6, {{0}});",
               "}",
               "void loop() {",
-              "  {{1}}(5, HIGH); // 2. Set Trig HIGH",
+              "  {{1}}(5, HIGH);",
               "  delayMicroseconds(10);",
               "  digitalWrite(5, LOW);",
               "  long duration = pulseIn(6, HIGH);",
-              "  float cm = (duration * 0.034) / {{2}}; // 3. Divide by 2",
+              "  float cm = (duration * 0.034) / {{2}};",
               "}"
             ],
             blanks: [
@@ -1343,7 +1388,8 @@
           },
           {
             id: "1B-20",
-            hardware: "LM35 Temperature Sensor (pin A2), 16x2 LCD, and Buzzer (pin 7).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A2), 16x2 LCD, and Buzzer (pin 7, turned ON).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
@@ -1352,10 +1398,10 @@
               "  pinMode(7, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = analogRead(A2) * (500.0 / {{0}}); // 1. 10-bit ADC denominator",
-              "  lcd.{{1}}(0, 1); // 2. Move cursor to second row",
+              "  float temp = analogRead(A2) * (500.0 / {{0}});",
+              "  lcd.{{1}}(0, 1);",
               "  lcd.print(temp);",
-              "  digitalWrite(7, {{2}}); // 3. Turn ON Buzzer",
+              "  digitalWrite(7, {{2}});",
               "}"
             ],
             blanks: [
@@ -1368,17 +1414,18 @@
           },
           {
             id: "1B-21",
-            hardware: "16x2 LCD and PWM LED (pin 11).",
+            topic: "q1b_code",
+            hardware: "16x2 LCD and PWM LED (pin 11, ~75% brightness).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
-              "  {{0}}(16, 2); // 1. Initialize LCD",
+              "  {{0}}(16, 2);",
               "  pinMode(11, OUTPUT);",
               "}",
               "void loop() {",
-              "  lcd.{{1}}(\"PWM Active\"); // 2. Display string on LCD",
-              "  {{2}}(11, 191); // 3. Output ~75% PWM signal",
+              "  lcd.{{1}}(\"PWM Active\");",
+              "  {{2}}(11, 191);",
               "}"
             ],
             blanks: [
@@ -1391,17 +1438,18 @@
           },
           {
             id: "1B-22",
-            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and LED (pin 9).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A0), 16x2 LCD, and LED (pin 9, turned ON when temp > 28).",
             lines: [
               "#include <LiquidCrystal.h>",
               "LiquidCrystal lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
-              "  {{0}}(9, OUTPUT); // 1. Configure pin 9",
+              "  {{0}}(9, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = analogRead(A0) * ({{1}} / 1023.0); // 2. LM35 numerator",
-              "  if (temp > 28) digitalWrite(9, {{2}}); // 3. Turn ON LED",
+              "  float temp = analogRead(A0) * ({{1}} / 1023.0);",
+              "  if (temp > 28) digitalWrite(9, {{2}});",
               "}"
             ],
             blanks: [
@@ -1414,18 +1462,19 @@
           },
           {
             id: "1B-23",
+            topic: "q1b_code",
             hardware: "HC-SR04 Ultrasonic Sensor (Trig on pin 3, Echo on pin 4) and LED (pin 13).",
             lines: [
               "void setup() {",
               "  pinMode(3, OUTPUT);",
               "  pinMode(4, INPUT);",
-              "  pinMode(13, {{0}}); // 1. LED pin mode",
+              "  pinMode(13, {{0}});",
               "}",
               "void loop() {",
               "  digitalWrite(3, HIGH);",
-              "  {{1}}(10); // 2. Microsecond delay",
+              "  {{1}}(10);",
               "  digitalWrite(3, LOW);",
-              "  long t = {{2}}(4, HIGH); // 3. Measure echo pulse",
+              "  long t = {{2}}(4, HIGH);",
               "}"
             ],
             blanks: [
@@ -1438,17 +1487,18 @@
           },
           {
             id: "1B-24",
-            hardware: "LM35 Temperature Sensor (pin A1), 16x2 LCD, and PWM LED (pin 5).",
+            topic: "q1b_code",
+            hardware: "LM35 Temperature Sensor (pin A1), 16x2 LCD, and PWM LED (pin 5, set to 100% brightness).",
             lines: [
               "#include <LiquidCrystal.h>",
-              "{{0}} lcd(12, 11, 5, 4, 3, 2); // 1. LCD class name",
+              "{{0}} lcd(12, 11, 5, 4, 3, 2);",
               "void setup() {",
               "  lcd.begin(16, 2);",
               "  pinMode(5, OUTPUT);",
               "}",
               "void loop() {",
-              "  float temp = analogRead(A1) * (500.0 / {{1}}); // 2. ADC max index",
-              "  analogWrite(5, {{2}}); // 3. Set LED to 100% PWM",
+              "  float temp = analogRead(A1) * (500.0 / {{1}});",
+              "  analogWrite(5, {{2}});",
               "}"
             ],
             blanks: [
@@ -1465,6 +1515,7 @@
         q2a: [
           {
             id: "2A-01",
+            topic: "board_arch",
             prompt: "Which board is a Microcontroller (MCU) and which is a Single-Board Computer / Microprocessor (SBC): Arduino or Raspberry Pi?",
             answers: ["arduinomcuraspberrypisbc", "arduinomicrocontrollerraspberrypimicroprocessor", "arduinomicrocontrollerraspberrypisbc", "mcuandsbc"],
             requires: ["mcu_vs_sbc"],
@@ -1472,6 +1523,7 @@
           },
           {
             id: "2A-02",
+            topic: "rpi_pin_numbering",
             prompt: "Which numbering mode in RPi.GPIO uses the physical pin numbers (1 to 40) on the Raspberry Pi header?",
             answers: ["GPIO.BOARD", "BOARD"],
             requires: ["gpio_board"],
@@ -1479,6 +1531,7 @@
           },
           {
             id: "2A-03",
+            topic: "rpi_pin_numbering",
             prompt: "Which numbering mode in RPi.GPIO uses the Broadcom SoC GPIO channel numbers (e.g., GPIO 17, GPIO 18)?",
             answers: ["GPIO.BCM", "BCM"],
             requires: ["gpio_bcm"],
@@ -1486,6 +1539,7 @@
           },
           {
             id: "2A-04",
+            topic: "gpiozero_basics",
             prompt: "What is the default pin numbering mode used by the gpiozero library (BCM or BOARD)?",
             answers: ["BCM", "GPIO.BCM"],
             requires: ["gpiozero_bcm"],
@@ -1493,6 +1547,7 @@
           },
           {
             id: "2A-05",
+            topic: "board_arch",
             prompt: "Which board is better suited for strict real-time hardware control without Operating System delays: Arduino or Raspberry Pi?",
             answers: ["arduino"],
             requires: ["realtime_arduino"],
@@ -1500,6 +1555,7 @@
           },
           {
             id: "2A-06",
+            topic: "rpi_gpio_api",
             prompt: "In RPi.GPIO, which function resets used GPIO pins back to a safe input state at the end of a script?",
             answers: ["GPIO.cleanup", "GPIO.cleanup()", "cleanup", "cleanup()"],
             requires: ["gpio_cleanup"],
@@ -1507,6 +1563,7 @@
           },
           {
             id: "2A-07",
+            topic: "rpi_hw_specs",
             prompt: "Does Raspberry Pi have built-in Analog Input pins (like Arduino's A0–A5)? Answer Yes or No.",
             answers: ["no"],
             requires: ["rpi_no_analog"],
@@ -1514,6 +1571,7 @@
           },
           {
             id: "2A-08",
+            topic: "rpi_hw_specs",
             prompt: "What does GPIO stand for in Raspberry Pi?",
             answers: ["generalpurposeinputoutput", "generalpurposeinput/output"],
             requires: ["gpio_acronym"],
@@ -1521,6 +1579,7 @@
           },
           {
             id: "2A-09",
+            topic: "gpiozero_basics",
             prompt: "Which Python library is higher-level and simpler for beginners to control an LED: RPi.GPIO or gpiozero?",
             answers: ["gpiozero"],
             requires: ["gpiozero_highlevel"],
@@ -1528,6 +1587,7 @@
           },
           {
             id: "2A-10",
+            topic: "board_arch",
             prompt: "Which board requires a full Operating System (such as Raspberry Pi OS) to boot and run programs: Arduino or Raspberry Pi?",
             answers: ["raspberrypi", "rpi"],
             requires: ["rpi_os"],
@@ -1535,6 +1595,7 @@
           },
           {
             id: "2A-11",
+            topic: "rpi_pin_numbering",
             prompt: "In RPi.GPIO, if an LED is connected to Physical Pin 7 (which is GPIO 4), what pin number do you pass to GPIO.setup() when using GPIO.BCM?",
             answers: ["4", "gpio4"],
             requires: ["bcm_pin4"],
@@ -1542,6 +1603,7 @@
           },
           {
             id: "2A-12",
+            topic: "rpi_pin_numbering",
             prompt: "In RPi.GPIO, if an LED is connected to Physical Pin 11 (which is GPIO 17), what pin number do you pass to GPIO.setup() when using GPIO.BOARD?",
             answers: ["11", "pin11"],
             requires: ["board_pin11"],
@@ -1549,6 +1611,7 @@
           },
           {
             id: "2A-13",
+            topic: "board_arch",
             prompt: "Which board consumes significantly less power and is ideal for simple battery-powered sensor nodes: Arduino or Raspberry Pi?",
             answers: ["arduino"],
             requires: ["low_power_arduino"],
@@ -1556,6 +1619,7 @@
           },
           {
             id: "2A-14",
+            topic: "rpi_pin_numbering",
             prompt: "What does BCM stand for in GPIO.BCM?",
             answers: ["broadcom", "broadcomsoc", "broadcomsocchannel"],
             requires: ["bcm_acronym"],
@@ -1563,6 +1627,7 @@
           },
           {
             id: "2A-15",
+            topic: "rpi_gpio_api",
             prompt: "In RPi.GPIO, which constant is passed to GPIO.setup(pin, ...) to configure a pin for driving an LED?",
             answers: ["GPIO.OUT", "OUT"],
             requires: ["gpio_out"],
@@ -1570,6 +1635,7 @@
           },
           {
             id: "2A-16",
+            topic: "rpi_gpio_api",
             prompt: "In RPi.GPIO, which constant is passed to GPIO.output(pin, ...) to set a pin to 3.3V (ON)?",
             answers: ["GPIO.HIGH", "HIGH", "1", "True"],
             requires: ["gpio_high"],
@@ -1577,6 +1643,7 @@
           },
           {
             id: "2A-17",
+            topic: "rpi_gpio_api",
             prompt: "In RPi.GPIO, which constant is passed to GPIO.output(pin, ...) to set a pin to 0V (OFF)?",
             answers: ["GPIO.LOW", "LOW", "0", "False"],
             requires: ["gpio_low"],
@@ -1584,6 +1651,7 @@
           },
           {
             id: "2A-18",
+            topic: "rpi_hw_specs",
             prompt: "Which programming language is most commonly used with RPi.GPIO and gpiozero on Raspberry Pi?",
             answers: ["python", "python3"],
             requires: ["rpi_python"],
@@ -1591,6 +1659,7 @@
           },
           {
             id: "2A-19",
+            topic: "rpi_hw_specs",
             prompt: "What is the logic voltage level of Raspberry Pi GPIO pins (3.3V or 5V)?",
             answers: ["3.3", "3.3v"],
             requires: ["rpi_3v3"],
@@ -1598,6 +1667,7 @@
           },
           {
             id: "2A-20",
+            topic: "rpi_hw_specs",
             prompt: "How many pins are on the standard modern Raspberry Pi GPIO header (26 or 40)?",
             answers: ["40", "40pins"],
             requires: ["rpi_40pins"],
@@ -1605,6 +1675,7 @@
           },
           {
             id: "2A-21",
+            topic: "gpiozero_basics",
             prompt: "In gpiozero, if you write led = LED(17), does 17 refer to BCM or BOARD numbering?",
             answers: ["BCM", "GPIO.BCM"],
             requires: ["gpiozero_bcm"],
@@ -1612,6 +1683,7 @@
           },
           {
             id: "2A-22",
+            topic: "gpiozero_basics",
             prompt: "Which method in gpiozero turns an LED on (led.on() or led.off())?",
             answers: ["led.on", "led.on()", "on", "on()"],
             requires: ["gpiozero_on"],
@@ -1619,6 +1691,7 @@
           },
           {
             id: "2A-23",
+            topic: "gpiozero_basics",
             prompt: "Which method in gpiozero turns an LED off (led.on() or led.off())?",
             answers: ["led.off", "led.off()", "off", "off()"],
             requires: ["gpiozero_off"],
@@ -1626,6 +1699,7 @@
           },
           {
             id: "2A-24",
+            topic: "rpi_gpio_api",
             prompt: "Which function in RPi.GPIO must be called BEFORE GPIO.setup() to select pin numbering?",
             answers: ["GPIO.setmode", "GPIO.setmode()", "setmode", "setmode()"],
             requires: ["gpio_setmode"],
@@ -1634,10 +1708,11 @@
         ],
 
         // 24 distinct items for Question 2 Part B (2 picked per student = 1.0 Mark)
-        // Strictly uses ONLY led.on() and led.off() for gpiozero!
+        // NO inline hints/comments next to code! Strictly uses ONLY led.on() and led.off()
         q2b: [
           {
             id: "2B-01",
+            topic: "q2b_board_bcm_bug",
             prompt: "Spot and fix the error to turn ON an LED on GPIO 17 (Physical Pin 11):",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1651,11 +1726,12 @@
           },
           {
             id: "2B-02",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn ON an LED on GPIO 17 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(17)",
-              "____________________  # Turn ON the LED"
+              "____________________"
             ],
             answers: ["led.on()", "led.on"],
             requires: ["gpiozero_on"],
@@ -1663,6 +1739,7 @@
           },
           {
             id: "2B-03",
+            topic: "q2b_board_bcm_bug",
             prompt: "Spot and fix the error to turn ON an LED on Physical Pin 13 (GPIO 27):",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1676,11 +1753,12 @@
           },
           {
             id: "2B-04",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn OFF an LED on GPIO 27 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(27)",
-              "____________________  # Turn OFF the LED"
+              "____________________"
             ],
             answers: ["led.off()", "led.off"],
             requires: ["gpiozero_off"],
@@ -1688,6 +1766,7 @@
           },
           {
             id: "2B-05",
+            topic: "q2b_rpigpio_bug",
             prompt: "Spot and fix the ordering bug in this RPi.GPIO script:",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1701,6 +1780,7 @@
           },
           {
             id: "2B-06",
+            topic: "q2b_gpiozero_import",
             prompt: "Complete the missing library name in the import statement:",
             code: [
               "from ____________ import LED",
@@ -1713,6 +1793,7 @@
           },
           {
             id: "2B-07",
+            topic: "q2b_rpigpio_bug",
             prompt: "Spot and fix the pin direction error in this RPi.GPIO code:",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1726,6 +1807,7 @@
           },
           {
             id: "2B-08",
+            topic: "q2b_rpigpio_bug",
             prompt: "Spot and fix the invalid output constant to turn OFF an LED on GPIO 4:",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1739,11 +1821,12 @@
           },
           {
             id: "2B-09",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn ON an LED on GPIO 4 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(4)",
-              "____________________  # Turn ON the LED"
+              "____________________"
             ],
             answers: ["led.on()", "led.on"],
             requires: ["gpiozero_on"],
@@ -1751,11 +1834,12 @@
           },
           {
             id: "2B-10",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn OFF an LED on GPIO 18 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(18)",
-              "____________________  # Turn OFF the LED"
+              "____________________"
             ],
             answers: ["led.off()", "led.off"],
             requires: ["gpiozero_off"],
@@ -1763,6 +1847,7 @@
           },
           {
             id: "2B-11",
+            topic: "q2b_rpigpio_bug",
             prompt: "Spot and fix the invalid direction constant in this RPi.GPIO script:",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1776,6 +1861,7 @@
           },
           {
             id: "2B-12",
+            topic: "q2b_rpigpio_bug",
             prompt: "Spot and fix the invalid function name in this RPi.GPIO script:",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1789,11 +1875,12 @@
           },
           {
             id: "2B-13",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn ON an LED on GPIO 25 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(25)",
-              "____________________  # Turn ON the LED"
+              "____________________"
             ],
             answers: ["led.on()", "led.on"],
             requires: ["gpiozero_on"],
@@ -1801,11 +1888,12 @@
           },
           {
             id: "2B-14",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn OFF an LED on GPIO 5 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(5)",
-              "____________________  # Turn OFF the LED"
+              "____________________"
             ],
             answers: ["led.off()", "led.off"],
             requires: ["gpiozero_off"],
@@ -1813,6 +1901,7 @@
           },
           {
             id: "2B-15",
+            topic: "q2b_board_bcm_bug",
             prompt: "Spot and fix the error to turn ON an LED connected to Physical Pin 12 (GPIO 18):",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1826,6 +1915,7 @@
           },
           {
             id: "2B-16",
+            topic: "q2b_board_bcm_bug",
             prompt: "Spot and fix the error to turn ON an LED on GPIO 22 (Physical Pin 15):",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1839,12 +1929,13 @@
           },
           {
             id: "2B-17",
+            topic: "q2b_rpigpio_bug",
             prompt: "Complete the missing cleanup call at the end of an RPi.GPIO program:",
             code: [
               "import RPi.GPIO as GPIO",
               "GPIO.setmode(GPIO.BCM)",
               "GPIO.setup(17, GPIO.OUT)",
-              "____________________()  # Reset GPIO pins safely"
+              "____________________()"
             ],
             answers: ["GPIO.cleanup", "GPIO.cleanup()", "cleanup", "cleanup()"],
             requires: ["gpio_cleanup"],
@@ -1852,6 +1943,7 @@
           },
           {
             id: "2B-18",
+            topic: "q2b_rpigpio_bug",
             prompt: "Spot and fix the invalid output value to turn ON an LED on GPIO 17:",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1865,11 +1957,12 @@
           },
           {
             id: "2B-19",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn ON an LED on GPIO 23 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(23)",
-              "____________________  # Turn ON the LED"
+              "____________________"
             ],
             answers: ["led.on()", "led.on"],
             requires: ["gpiozero_on"],
@@ -1877,11 +1970,12 @@
           },
           {
             id: "2B-20",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn OFF an LED on GPIO 6 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(6)",
-              "____________________  # Turn OFF the LED"
+              "____________________"
             ],
             answers: ["led.off()", "led.off"],
             requires: ["gpiozero_off"],
@@ -1889,6 +1983,7 @@
           },
           {
             id: "2B-21",
+            topic: "q2b_board_bcm_bug",
             prompt: "Spot and fix the error to turn ON an LED connected to Physical Pin 16 (GPIO 23):",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1902,6 +1997,7 @@
           },
           {
             id: "2B-22",
+            topic: "q2b_board_bcm_bug",
             prompt: "Spot and fix the error to turn ON an LED on GPIO 5 (Physical Pin 29):",
             code: [
               "import RPi.GPIO as GPIO",
@@ -1915,6 +2011,7 @@
           },
           {
             id: "2B-23",
+            topic: "q2b_gpiozero_import",
             prompt: "Complete the missing class name to control an LED in gpiozero:",
             code: [
               "from gpiozero import ________",
@@ -1927,11 +2024,12 @@
           },
           {
             id: "2B-24",
+            topic: "q2b_gpiozero_action",
             prompt: "Complete the missing line to turn OFF an LED on GPIO 12 using gpiozero:",
             code: [
               "from gpiozero import LED",
               "led = LED(12)",
-              "____________________  # Turn OFF the LED"
+              "____________________"
             ],
             answers: ["led.off()", "led.off"],
             requires: ["gpiozero_off"],
@@ -1982,13 +2080,36 @@
       function isSelectionConflictFree(q1aList, q1bItem, q2aList, q2bList) {
         const allItems = [...q1aList, q1bItem, ...q2aList, ...q2bList];
         const allRequires = new Set();
+        const usedTopics = new Set();
+
+        // Related topic pairs that should never appear together in the same exam
+        const conflictingTopicPairs = [
+          ["ultrasonic_calc", "ultrasonic_hw"],
+          ["pwm_duty_calc", "pwm_api"],
+          ["rpi_pin_numbering", "q2b_board_bcm_bug"],
+          ["gpiozero_basics", "q2b_gpiozero_action"],
+          ["gpiozero_basics", "q2b_gpiozero_import"],
+          ["rpi_gpio_api", "q2b_rpigpio_bug"]
+        ];
 
         for (let i = 0; i < allItems.length; i++) {
+          const topic = allItems[i].topic;
+          if (topic) {
+            if (usedTopics.has(topic)) return false;
+            usedTopics.add(topic);
+          }
+
           const reqs = allItems[i].requires || [];
           for (let r = 0; r < reqs.length; r++) {
-            // Prevent testing the exact same concept twice in one exam
             if (allRequires.has(reqs[r])) return false;
             allRequires.add(reqs[r]);
+          }
+        }
+
+        for (let p = 0; p < conflictingTopicPairs.length; p++) {
+          const [t1, t2] = conflictingTopicPairs[p];
+          if (usedTopics.has(t1) && usedTopics.has(t2)) {
+            return false;
           }
         }
 
